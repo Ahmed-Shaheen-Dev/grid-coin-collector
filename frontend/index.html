@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grid Coin Collector — AI Pathfinding Studio</title>
+  <title>Grid Coin Collector | BFS &amp; UCS Visualizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23121620'/%3E%3Cpath d='M12 4L19 8V16L12 20L5 16V8L12 4Z' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2.8' fill='%230d9468'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,7 +12,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <div class="logo-mark" aria-hidden="true">
@@ -22,20 +22,21 @@
         </div>
         <div>
           <h1>Grid Coin Collector</h1>
-          <p class="tagline">State-Space Search Studio • Live <strong>BFS</strong> vs <strong>UCS</strong></p>
+          <p class="tagline">State-Space Search Visualizer | <strong>BFS</strong> vs <strong>UCS</strong></p>
         </div>
       </div>
 
-      <!-- Scenario Tabs + Random Generator -->
       <nav class="preset-tabs" aria-label="Preset Maps">
         <button class="tab-btn active" data-preset="mud_trap">Mud Trap</button>
         <button class="tab-btn" data-preset="dead_ends">Dead Ends</button>
         <button class="tab-btn" data-preset="maze_5">5-Coin Maze</button>
         <button class="tab-btn" data-preset="empty">Sandbox</button>
-        <button id="random-map-btn" class="tab-btn tab-random" title="Generate Solvable Random Maze (Shortcut: M)">🎲 Random</button>
+        <button id="random-map-btn" class="tab-btn tab-random" title="Generate Random Solvable Map (M)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
+          <span>Random</span>
+        </button>
       </nav>
 
-      <!-- Audio Mixer, Share & Theme Controls -->
       <div class="top-actions">
         <button id="music-toggle" class="pill-btn active" title="Toggle Background Music">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -47,11 +48,13 @@
         </button>
 
         <div class="mixer-wrap">
-          <button id="mixer-toggle" class="pill-btn icon-only" title="Audio Volume Mixer" aria-label="Audio Mixer">🎚</button>
+          <button id="mixer-toggle" class="pill-btn icon-only" title="Audio Volume Mixer" aria-label="Audio Mixer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </button>
           <div id="audio-popover" class="audio-popover hidden">
             <label class="vol-row">
               <span>Music</span>
-              <input id="bgm-vol" type="range" min="0" max="100" value="18" />
+              <input id="bgm-vol" type="range" min="0" max="100" value="16" />
             </label>
             <label class="vol-row">
               <span>SFX</span>
@@ -60,19 +63,19 @@
           </div>
         </div>
 
-        <button id="share-map-btn" class="pill-btn icon-only" title="Export / Import Map Code" aria-label="Share Map">📋</button>
+        <button id="share-map-btn" class="pill-btn icon-only" title="Export or Import Map" aria-label="Export or Import Map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        </button>
         <button id="theme-toggle" class="pill-btn icon-only" title="Switch Light / Dark Theme" aria-label="Switch Theme">☾</button>
       </div>
     </header>
 
-    <!-- Main 2-Column Workspace -->
     <main class="main-layout">
-      <!-- Left: Tactile Game Board -->
       <section class="board-card">
         <div class="board-top">
           <div class="board-title-group">
             <span class="live-dot" id="live-dot"></span>
-            <span id="scenario-title" class="scenario-name">Mud Trap — Classic BFS vs UCS</span>
+            <span id="scenario-title" class="scenario-name">Mud Trap: BFS vs UCS</span>
           </div>
           <div id="tile-inspector" class="tile-inspector">Hover any tile to inspect (r, c)</div>
         </div>
@@ -89,17 +92,15 @@
                 <div id="path-labels-layer" class="path-labels-layer" aria-hidden="true"></div>
                 <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
-                <!-- Primary & Comparison Robot Actors -->
                 <div id="robot-ucs" class="rover-actor" aria-hidden="true"></div>
                 <div id="robot-bfs" class="rover-actor hidden" aria-hidden="true"></div>
 
-                <!-- Stage Cleared Modal with Live 3-Star Efficiency Rating -->
                 <div id="victory-overlay" class="victory-overlay hidden" role="dialog" aria-label="Stage Cleared">
                   <div class="victory-box">
                     <button id="vic-close-btn" class="vic-x" aria-label="Close">×</button>
                     <div id="vic-stars" class="vic-stars" aria-label="Star Rating">★★★</div>
                     <span id="vic-efficiency" class="vic-tag">CHECKING OPTIMALITY...</span>
-                    <h2>All Coins Collected!</h2>
+                    <h2>All Coins Collected</h2>
                     <div class="vic-nums">
                       <div><span>YOUR STEPS</span><strong id="vic-steps">0</strong></div>
                       <div><span>YOUR COST</span><strong id="vic-cost">0</strong></div>
@@ -115,7 +116,6 @@
           </div>
         </div>
 
-        <!-- Bottom Dock: Terrain Editor + Undo + Interactive Step-Through Move Log -->
         <div class="board-dock">
           <div class="editor-dock" role="toolbar" aria-label="Terrain Editor">
             <span class="dock-label">Draw</span>
@@ -128,20 +128,18 @@
           </div>
           <div class="move-log">
             <span id="move-count-pill" class="move-badge">0 MOVES</span>
-            <div id="stepper-controls" class="stepper-controls hidden" title="Step Backward / Forward Through AI Solution">
+            <div id="stepper-controls" class="stepper-controls hidden" title="Step Backward or Forward">
               <button id="step-prev-btn" class="step-mini" aria-label="Previous Step">◀</button>
               <span id="step-pos-label" class="step-mini-lbl">0/0</span>
               <button id="step-next-btn" class="step-mini" aria-label="Next Step">▶</button>
             </div>
-            <div id="path-strip" class="move-track">Arrows / WASD Move • Z Undo • H Hint • R Reset • M Random</div>
+            <div id="path-strip" class="move-track">Arrows/WASD Move | Z Undo | H Hint | R Reset | M Random</div>
             <span id="state-readout" class="state-chip">(1,1)</span>
           </div>
         </div>
       </section>
 
-      <!-- Right: Studio Control Deck -->
       <aside class="side-panel">
-        <!-- 1. Algorithm Selection -->
         <div class="card">
           <div class="card-head">
             <h2>Search Strategy</h2>
@@ -154,8 +152,8 @@
                 <span class="mc-pill ucs">UCS</span>
                 <span class="mc-check">Active</span>
               </div>
-              <strong>Uniform Cost Search — Optimal Cost</strong>
-              <p>Detours around Mud (3×) whenever a cheaper path exists.</p>
+              <strong>Uniform Cost Search (Lowest Cost)</strong>
+              <p>Detours around Mud (cost 3) whenever a cheaper path exists.</p>
             </button>
 
             <button class="mode-card bfs-card" data-mode="BFS">
@@ -163,8 +161,8 @@
                 <span class="mc-pill bfs">BFS</span>
                 <span class="mc-check">Select</span>
               </div>
-              <strong>Breadth-First Search — Fewest Steps</strong>
-              <p>Minimizes steps only, trudging straight through slow Mud.</p>
+              <strong>Breadth-First Search (Fewest Steps)</strong>
+              <p>Minimizes step count only, ignoring terrain movement costs.</p>
             </button>
 
             <button class="mode-card race-card" data-mode="RACE">
@@ -172,16 +170,15 @@
                 <span class="mc-pill race">BFS vs UCS</span>
                 <span class="mc-check">Select</span>
               </div>
-              <strong>Real-Time Cost Race (BFS vs UCS)</strong>
-              <p>Mud slows robots 3× — watch UCS overtake BFS live!</p>
+              <strong>Head-to-Head Cost Race</strong>
+              <p>Run both algorithms simultaneously with 3× mud slowdown.</p>
             </button>
           </div>
         </div>
 
-        <!-- 2. Execution & Playback Pace -->
         <div class="card">
           <div class="card-head">
-            <h2>Playback Pace</h2>
+            <h2>Playback Speed</h2>
             <div class="speed-pills" role="group" aria-label="Playback Speed">
               <button class="sp-btn" data-speed="360">Slow</button>
               <button class="sp-btn active" data-speed="170">Normal</button>
@@ -195,15 +192,14 @@
             <button id="pause-btn" class="btn btn-pause hidden" title="Pause or Resume (Space)">⏸ Pause</button>
           </div>
           <div class="secondary-actions">
-            <button id="hint-btn" class="btn btn-soft">💡 Hint (+1)</button>
+            <button id="hint-btn" class="btn btn-soft">Hint (+1 Step)</button>
             <button id="reset-btn" class="btn btn-soft">↺ Reset Board</button>
           </div>
         </div>
 
-        <!-- 3. Telemetry & Scoreboard -->
         <div class="card results-card">
           <div class="card-head">
-            <h2>Telemetry</h2>
+            <h2>Metrics</h2>
             <span id="mode-badge" class="status-chip">IDLE</span>
           </div>
 
@@ -222,7 +218,7 @@
             </div>
             <div class="kpi">
               <span>Expanded</span>
-              <strong id="stat-expanded">—</strong>
+              <strong id="stat-expanded">-</strong>
             </div>
           </div>
 
@@ -247,25 +243,24 @@
 
           <div id="status-banner" class="toast info">
             <span class="toast-dot"></span>
-            <span id="status-text">Ready! Step into Mud to feel the 3× slowdown & muddy tracks.</span>
+            <span id="status-text">Ready. Move with Arrow Keys or run a search algorithm.</span>
           </div>
         </div>
       </aside>
     </main>
   </div>
 
-  <!-- Export / Import Map Modal -->
-  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-label="Share Map">
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-label="Export or Import Map">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Export / Import Arena</h3>
+        <h3>Export / Import Grid</h3>
         <button id="share-close-btn" class="vic-x" aria-label="Close">×</button>
       </div>
-      <p class="modal-sub">Copy this code to save your map, or paste a map code below to load it.</p>
+      <p class="modal-sub">Copy the 8×8 grid text below to save it, or paste a grid to load it.</p>
       <textarea id="share-textarea" rows="8" spellcheck="false"></textarea>
       <div class="modal-actions">
-        <button id="share-copy-btn" class="btn btn-race">Copy Code</button>
-        <button id="share-load-btn" class="btn btn-soft">Load Map</button>
+        <button id="share-copy-btn" class="btn btn-race">Copy Grid</button>
+        <button id="share-load-btn" class="btn btn-soft">Load Grid</button>
       </div>
     </div>
   </div>

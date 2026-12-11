@@ -2,14 +2,14 @@
 
 
 class CoinCollectorProblem:
-    """Defines the grid environment, valid moves, step costs, and goal condition.
+    """Grid environment definition, movement transitions, terrain costs, and goal check.
 
-    Grid legend:
-        '.' : Normal floor (step cost = 1)
-        '~' : Mud / rough terrain (step cost = 3)
-        '#' : Wall (impassable)
-        'S' : Robot starting position (step cost = 1)
-        'C' : Coin to collect (step cost = 1)
+    Tile legend:
+        '.' : Normal floor (cost = 1)
+        '~' : Mud terrain (cost = 3)
+        '#' : Impassable wall
+        'S' : Start position (cost = 1)
+        'C' : Coin target (cost = 1)
     """
 
     ACTIONS: dict[str, tuple[int, int]] = {
@@ -24,9 +24,15 @@ class CoinCollectorProblem:
         grid: list[list[str]],
         initial_state: GameState | None = None,
     ) -> None:
+        if not grid or not grid[0]:
+            raise ValueError("Grid cannot be empty.")
+
         self.grid: list[list[str]] = grid
         self.rows: int = len(grid)
-        self.cols: int = len(grid[0]) if self.rows > 0 else 0
+        self.cols: int = len(grid[0])
+
+        if any(len(row) != self.cols for row in grid):
+            raise ValueError("All grid rows must have the same length.")
 
         start_pos: tuple[int, int] | None = None
         coins: set[tuple[int, int]] = set()
@@ -42,6 +48,8 @@ class CoinCollectorProblem:
         self.target_coins: frozenset[tuple[int, int]] = frozenset(coins)
 
         if initial_state is not None:
+            if not (0 <= initial_state.row < self.rows and 0 <= initial_state.col < self.cols):
+                raise ValueError("Initial state coordinates are out of grid bounds.")
             self.initial_state = initial_state
         else:
             if start_pos is None:
@@ -49,15 +57,11 @@ class CoinCollectorProblem:
             self.initial_state = GameState(start_pos[0], start_pos[1], ())
 
     def is_goal(self, state: GameState) -> bool:
-        """Returns True when all coins on the grid have been collected."""
+        """Return True once all coins on the grid have been collected."""
         return state.collected_coins == self.target_coins
 
     def get_successors(self, state: GameState) -> list[tuple[str, GameState, int]]:
-        """Generates all valid next states from the current state.
-
-        Returns:
-            A list of tuples: (action_name, next_state, step_cost).
-        """
+        """Return valid transitions from the given state as (action, next_state, cost)."""
         successors: list[tuple[str, GameState, int]] = []
 
         for action_name, (dr, dc) in self.ACTIONS.items():

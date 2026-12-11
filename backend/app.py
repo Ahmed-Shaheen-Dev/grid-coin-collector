@@ -20,20 +20,30 @@ app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
 
 @app.get("/")
 def serve_index() -> Response:
-    """Serves the main frontend GUI page."""
+    """Serve the main frontend page."""
     return app.send_static_file("index.html")
+
+
+@app.get("/favicon.ico")
+def favicon() -> tuple[str, int]:
+    """Avoid 404 noise in local server logs."""
+    return "", 204
 
 
 @app.post("/api/solve")
 def solve_grid() -> tuple[Response, int]:
-    """Receives a grid configuration and algorithm name, and returns the AI solution."""
+    """Run BFS or UCS on the submitted grid and return the search result."""
     data: dict[str, Any] | None = request.get_json(silent=True)
     if not data or "grid" not in data:
         return jsonify({"error": "Request body must contain a valid 'grid'."}), 400
 
     grid: list[list[str]] = data["grid"]
-    if not isinstance(grid, list) or len(grid) == 0 or not isinstance(grid[0], list):
-        return jsonify({"error": "Grid must be a non-empty 2D list."}), 400
+    if (
+        not isinstance(grid, list)
+        or len(grid) == 0
+        or not all(isinstance(row, list) and len(row) == len(grid[0]) for row in grid)
+    ):
+        return jsonify({"error": "Grid must be a non-empty rectangular 2D list."}), 400
 
     coin_count = sum(row.count("C") for row in grid)
     if coin_count > MAX_COINS:
@@ -41,16 +51,21 @@ def solve_grid() -> tuple[Response, int]:
 
     initial_state: GameState | None = None
     raw_state = data.get("current_state")
-    if isinstance(raw_state, dict):
-        collected = [
-            (int(coord[0]), int(coord[1]))
-            for coord in raw_state.get("collected_coins", [])
-        ]
-        initial_state = GameState(
-            row=int(raw_state["row"]),
-            col=int(raw_state["col"]),
-            collected_coins=collected,
-        )
+    if raw_state is not None:
+        if not isinstance(raw_state, dict):
+            return jsonify({"error": "Invalid 'current_state' payload."}), 400
+        try:
+            collected = [
+                (int(coord[0]), int(coord[1]))
+                for coord in raw_state.get("collected_coins", [])
+            ]
+            initial_state = GameState(
+                row=int(raw_state["row"]),
+                col=int(raw_state["col"]),
+                collected_coins=collected,
+            )
+        except (KeyError, TypeError, ValueError, IndexError):
+            return jsonify({"error": "Malformed 'current_state' coordinates."}), 400
 
     try:
         problem = CoinCollectorProblem(grid=grid, initial_state=initial_state)

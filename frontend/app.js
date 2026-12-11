@@ -4,29 +4,24 @@ const DIR_ARROW = { UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→" };
 
 const STAR_ICON_SVG = `<svg viewBox="0 0 24 24" width="100%" height="100%"><polygon points="12,1.5 15,8.5 22.5,9.3 16.8,14.2 18.5,21.5 12,17.6 5.5,21.5 7.2,14.2 1.5,9.3 9,8.5" fill="#FACC15" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
-// Twin Serrated Muddy Tank Tread SVG Stamped onto Floor Behind Muddy Robot
 const MUD_TREAD_SVG = `
 <svg viewBox="0 0 44 44" width="100%" height="100%" fill="none">
-  <!-- Left Muddy Track -->
   <rect x="7" y="4" width="8.5" height="5" rx="1.6" fill="#6E3314"/>
   <rect x="7" y="12" width="8.5" height="5" rx="1.6" fill="#7A3A18"/>
   <rect x="7" y="20" width="8.5" height="5" rx="1.6" fill="#632D10"/>
   <rect x="7" y="28" width="8.5" height="5" rx="1.6" fill="#7A3A18"/>
   <rect x="7" y="36" width="8.5" height="4.5" rx="1.6" fill="#6E3314"/>
-  <!-- Right Muddy Track -->
   <rect x="28.5" y="4" width="8.5" height="5" rx="1.6" fill="#7A3A18"/>
   <rect x="28.5" y="12" width="8.5" height="5" rx="1.6" fill="#632D10"/>
   <rect x="28.5" y="20" width="8.5" height="5" rx="1.6" fill="#7A3A18"/>
   <rect x="28.5" y="28" width="8.5" height="5" rx="1.6" fill="#6E3314"/>
   <rect x="28.5" y="36" width="8.5" height="4.5" rx="1.6" fill="#632D10"/>
-  <!-- Scattered Mud Clods & Splatters -->
   <circle cx="20" cy="14" r="2.3" fill="#7C3B17"/>
   <circle cx="24" cy="28" r="1.9" fill="#5E290D"/>
   <ellipse cx="21" cy="36" rx="2.6" ry="1.5" fill="#7C3B17"/>
   <circle cx="17.5" cy="7" r="1.4" fill="#8C461F"/>
 </svg>`;
 
-// Realistic 3D-Shaded Explorer Robot + 3-Layer Heavy Mud Splatters + Dizzy Stars
 function buildRoverSVG(accentColor, badgeText, badgeClass) {
   const id = badgeClass;
   return `
@@ -59,14 +54,10 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
         </radialGradient>
       </defs>
 
-      <!-- Ground Shadow -->
       <ellipse cx="32" cy="57.5" rx="19" ry="4" fill="#0F172A" opacity="0.22"/>
-
-      <!-- Antenna -->
       <line x1="43" y1="7" x2="41" y2="14" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
       <circle cx="43.3" cy="6.2" r="2.4" fill="${accentColor}"/>
 
-      <!-- Left & Right Motorized Treads -->
       <rect x="8.5" y="37" width="8.5" height="19" rx="4" fill="url(#darkMetal_${id})" stroke="#0F172A" stroke-width="1.3"/>
       <line x1="9.5" y1="42" x2="16" y2="42" stroke="#64748B" stroke-width="1.2"/>
       <line x1="9.5" y1="46.5" x2="16" y2="46.5" stroke="#64748B" stroke-width="1.2"/>
@@ -77,7 +68,6 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
       <line x1="48" y1="46.5" x2="54.5" y2="46.5" stroke="#64748B" stroke-width="1.2"/>
       <line x1="48" y1="51" x2="54.5" y2="51" stroke="#64748B" stroke-width="1.2"/>
 
-      <!-- Torso Chassis -->
       <rect x="17" y="35" width="30" height="19" rx="6" fill="url(#metal_${id})" stroke="#334155" stroke-width="1.5"/>
       <rect x="21" y="38.5" width="22" height="11.5" rx="3.5" fill="#1E293B"/>
       <circle cx="32" cy="44.2" r="4.2" fill="url(#core_${id})"/>
@@ -86,28 +76,23 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
       <rect x="37.5" y="42.5" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
       <rect x="37.5" y="45" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
 
-      <!-- Neck & Sculpted Metallic Head -->
       <rect x="26" y="31" width="12" height="4.5" rx="1.5" fill="#334155"/>
       <rect x="13" y="11" width="38" height="22" rx="9.5" fill="url(#metal_${id})" stroke="#334155" stroke-width="1.6"/>
       <rect x="10" y="17.5" width="3.5" height="9" rx="1.7" fill="${accentColor}"/>
       <rect x="50.5" y="17.5" width="3.5" height="9" rx="1.7" fill="${accentColor}"/>
 
-      <!-- Dark Glass Visor -->
       <rect x="17.5" y="15" width="29" height="14" rx="6" fill="url(#visor_${id})" stroke="#475569" stroke-width="1"/>
       <path d="M21 16.5 L28 16.5 L23 27.5 L19.5 27.5 Z" fill="#FFFFFF" opacity="0.14"/>
 
-      <!-- Normal Optical Eyes -->
       <g class="bot-optics" style="transition: transform 0.14s ease-out, opacity 0.12s ease;">
         <circle cx="25.5" cy="22" r="3.8" fill="${accentColor}" opacity="0.28"/>
         <circle cx="25.5" cy="22" r="2.7" fill="${accentColor}"/>
         <circle cx="26.3" cy="21.1" r="1" fill="#FFFFFF"/>
-
         <circle cx="38.5" cy="22" r="3.8" fill="${accentColor}" opacity="0.28"/>
         <circle cx="38.5" cy="22" r="2.7" fill="${accentColor}"/>
         <circle cx="39.3" cy="21.1" r="1" fill="#FFFFFF"/>
       </g>
 
-      <!-- Dizzy X-Eyes -->
       <g class="bot-dizzy-eyes" stroke="#FACC15" stroke-width="2.3" stroke-linecap="round">
         <line x1="22.8" y1="19.3" x2="28.2" y2="24.7"/>
         <line x1="28.2" y1="19.3" x2="22.8" y2="24.7"/>
@@ -115,7 +100,6 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
         <line x1="41.2" y1="19.3" x2="35.8" y2="24.7"/>
       </g>
 
-      <!-- LAYER 1: Heavy Caked Mud on Treads & Underneath -->
       <g class="bot-mud-treads">
         <ellipse cx="32" cy="56.5" rx="22" ry="4.5" fill="#6E3212" opacity="0.72"/>
         <path d="M7.5 44 Q12.5 39 17.5 45 L17.5 55 Q12.5 58 7.5 55 Z" fill="#6E3212" stroke="#3E1907" stroke-width="1"/>
@@ -124,7 +108,6 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
         <circle cx="52" cy="50" r="2.4" fill="#9A4E22"/>
       </g>
 
-      <!-- LAYER 2: Thick Mud Splatters Across Chassis & Chest -->
       <g class="bot-mud-body">
         <path d="M16 49 Q22 44 28 49 Q34 53 41 47 Q46 44 48 51 Q40 56 26 55 Q18 55 16 49 Z" fill="#7A3815" stroke="#451D09" stroke-width="0.9"/>
         <ellipse cx="22" cy="42" rx="4.2" ry="3.2" fill="#6E3212"/>
@@ -133,11 +116,9 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
         <circle cx="36" cy="47" r="1.6" fill="#A6582B"/>
       </g>
 
-      <!-- LAYER 3: Dripping Mud Splats on Head, Cheeks & Glass Visor! -->
       <g class="bot-mud-face">
         <path d="M13 24 Q17 21 21 25 Q22.5 29 19 32 Q14 33 13 28 Z" fill="#7A3815" stroke="#451D09" stroke-width="0.9"/>
         <path d="M42 14 Q47 13 49 18 Q48 22 44 21 Q41 19 42 14 Z" fill="#6E3212"/>
-        <!-- Drip sliding down right side of visor -->
         <path d="M44 20 Q45.5 24 44.2 28 Q42.5 27.5 43 22 Z" fill="#8C441D"/>
         <circle cx="18.5" cy="18.5" r="2.3" fill="#8C441D"/>
         <circle cx="24" cy="30.5" r="1.8" fill="#6E3212"/>
@@ -177,7 +158,7 @@ const MUD_TOPO_SVG = `
 
 const PRESETS = {
   mud_trap: {
-    title: "Mud Trap — Classic BFS vs UCS",
+    title: "Mud Trap: BFS vs UCS",
     grid: [
       ["#", "#", "#", "#", "#", "#", "#", "#"],
       ["#", "S", "~", "~", "~", "~", "C", "#"],
@@ -190,7 +171,7 @@ const PRESETS = {
     ],
   },
   dead_ends: {
-    title: "Dead-End Corridors — State Revisiting",
+    title: "Dead-End Corridors",
     grid: [
       ["#", "#", "#", "#", "#", "#", "#", "#"],
       ["#", "S", ".", ".", "#", "C", ".", "#"],
@@ -203,7 +184,7 @@ const PRESETS = {
     ],
   },
   maze_5: {
-    title: "5-Coin Labyrinth — Full State Space",
+    title: "5-Coin Labyrinth",
     grid: [
       ["S", ".", ".", "#", "C", ".", ".", "."],
       [".", "#", ".", "#", "~", "~", "#", "."],
@@ -216,17 +197,15 @@ const PRESETS = {
     ],
   },
   empty: {
-    title: "Sandbox — Sculpt Your Own Map",
+    title: "Custom Sandbox",
     grid: Array.from({ length: GRID_SIZE }, (_, r) =>
       Array.from({ length: GRID_SIZE }, (__, c) => (r === 0 && c === 0 ? "S" : "."))
     ),
   },
 };
 
-// ============================================================================
-// Studio Audio Engine — Independent Mixer Sliders + Tactile SFX + Warm Rhodes
-// ============================================================================
-class StudioAudio {
+/* Web Audio synthesizer with separate BGM and SFX gain buses */
+class AudioController {
   constructor() {
     this.musicOn = true;
     this.sfxOn = true;
@@ -298,7 +277,7 @@ class StudioAudio {
     return this.ctx.state === "running";
   }
 
-  playRhodes(freq, dur, vol = 0.32, delay = 0) {
+  playKey(freq, dur, vol = 0.32, delay = 0) {
     if (!this.ctx || this.ctx.state !== "running") return;
     try {
       const t = this.ctx.currentTime + delay;
@@ -355,7 +334,7 @@ class StudioAudio {
       if (!this.musicOn || !this.ctx || this.ctx.state !== "running") return;
       const step = sequence[this.bgmStep % sequence.length];
       step.notes.forEach((f, idx) => {
-        this.playRhodes(f, step.notes.length > 1 ? 1.65 : 0.85, step.vol, idx * 0.028);
+        this.playKey(f, step.notes.length > 1 ? 1.65 : 0.85, step.vol, idx * 0.028);
       });
       this.bgmStep++;
     };
@@ -475,7 +454,7 @@ class StudioAudio {
   err() { this.sfxTone(240, 0.13, { type: "triangle", vol: 0.38, slideTo: 165 }); }
 }
 
-const audio = new StudioAudio();
+const audio = new AudioController();
 
 const firstInteraction = () => {
   audio.unlock();
@@ -485,9 +464,7 @@ const firstInteraction = () => {
 document.addEventListener("pointerdown", firstInteraction);
 document.addEventListener("keydown", firstInteraction);
 
-// ============================================================================
-// State & Cached Geometry
-// ============================================================================
+/* Application state */
 let baseGrid = [];
 let cellElements = [];
 let cellMetrics = [];
@@ -500,11 +477,11 @@ let youPathCoords = [];
 let manualTrail = [];
 let actionHistory = [];
 let manualUndoStack = [];
-let mudTrackRecords = []; // Persistent floor mud tracks: { prevR, prevC, r, c, level }
-let replaySession = null; // For Time-Travel Stepper (◀ / ▶)
+let mudTrackRecords = [];
+let replaySession = null;
 let stepsTaken = 0;
 let totalCost = 0;
-let expandedCount = "—";
+let expandedCount = "-";
 let selectedTool = "C";
 let selectedMode = "UCS";
 let speedMs = 170;
@@ -520,7 +497,7 @@ let manualLockUntil = 0;
 let primaryMudLvl = 0;
 let altMudLvl = 0;
 
-// DOM Cache
+/* DOM elements */
 const gridStageEl = document.getElementById("grid-stage");
 const boardEl = document.getElementById("grid-board");
 const tracksLayerEl = document.getElementById("tracks-layer");
@@ -634,13 +611,13 @@ function updateTileInspector(r, c) {
   if (!baseGrid.length) return;
   const val = baseGrid[r][c];
   const desc = {
-    ".": "Floor • Cost 1",
-    "~": "Mud • Cost 3 (3× Slower!)",
-    "#": "Wall • Impassable",
-    "S": "Start Origin • Cost 1",
-    "C": "Gold Coin • Cost 1",
+    ".": "Floor | Cost 1",
+    "~": "Mud | Cost 3 (3× slower)",
+    "#": "Wall | Impassable",
+    "S": "Start | Cost 1",
+    "C": "Coin | Cost 1",
   }[val] || "Floor";
-  tileInspectorEl.textContent = `(${r}, ${c}) • ${desc}`;
+  tileInspectorEl.textContent = `(${r}, ${c}) ${desc}`;
 }
 
 function measureGrid() {
@@ -671,13 +648,11 @@ function setAltRoverLook(mode) {
   else robotAltEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
 }
 
-// Progressive 4-level Mud Visual Coating on Robot
 function applyMudClass(actorEl, level) {
   actorEl.classList.remove("mud-1", "mud-2", "mud-3", "mud-4");
   if (level >= 1) actorEl.classList.add(`mud-${Math.min(4, level)}`);
 }
 
-// Persistent Twin Muddy Tread Tracks Stamped Onto Floor Tiles
 function appendMudTrackElement(rec) {
   if (!cellMetrics.length) return;
   const m = cellMetrics[rec.r][rec.c];
@@ -722,7 +697,6 @@ function handleRobotMudTransition(actorEl, isPrimary, prevR, prevC, r, c, isMud,
       triggerClassPulse(actorEl, "is-trudging", 440);
     }
   } else if (lvl > 0) {
-    // Stamp visible muddy tread tracks right onto the clean floor tile!
     const rec = { prevR, prevC, r, c, level: lvl };
     mudTrackRecords.push(rec);
     appendMudTrackElement(rec);
@@ -939,7 +913,7 @@ function updateRunButtonUI() {
   runBtn.className = "btn btn-primary";
   if (selectedMode === "UCS") runBtn.textContent = "▶ Run UCS (Lowest Cost)";
   else if (selectedMode === "BFS") { runBtn.textContent = "▶ Run BFS (Fewest Steps)"; runBtn.classList.add("mode-bfs"); }
-  else { runBtn.textContent = "⚔️ Race BFS vs UCS Live"; runBtn.classList.add("mode-race"); }
+  else { runBtn.textContent = "▶ Race BFS vs UCS"; runBtn.classList.add("mode-race"); }
 }
 
 function releasePauseWaiters() {
@@ -976,7 +950,7 @@ function updateHUD() {
 
   moveCountPillEl.textContent = `${actionHistory.length} MOVES`;
   if (actionHistory.length === 0) {
-    pathStripEl.textContent = "Arrows / WASD Move • Z Undo • H Hint • R Reset • M Random";
+    pathStripEl.textContent = "Arrows/WASD Move | Z Undo | H Hint | R Reset | M Random";
   } else {
     pathStripEl.textContent = actionHistory.map((a) => DIR_ARROW[a] || a).join(" ");
     pathStripEl.scrollLeft = pathStripEl.scrollWidth;
@@ -1012,7 +986,7 @@ function renderFullGrid() {
   updateHUD();
 }
 
-function resetBoard(msg = "Ready! Step into Mud to feel the 3× slowdown & muddy tracks.", keepManual = false) {
+function resetBoard(msg = "Ready. Move with Arrow Keys or run a search algorithm.", keepManual = false) {
   animToken++;
   isBusy = false;
   isPaused = false;
@@ -1045,7 +1019,7 @@ function resetBoard(msg = "Ready! Step into Mud to feel the 3× slowdown & muddy
   actionHistory = [];
   stepsTaken = 0;
   totalCost = 0;
-  expandedCount = "—";
+  expandedCount = "-";
   modeBadgeEl.textContent = "IDLE";
   comparePanelEl.classList.add("hidden");
   setPrimaryRoverLook("MANUAL");
@@ -1060,27 +1034,22 @@ function loadPreset(key) {
   resetBoard(`Loaded: ${p.title}`);
 }
 
-// ============================================================================
-// #1 Smart Procedural Solvable Maze Generator (Guaranteed Solvable with Mud!)
-// ============================================================================
+/* Generate a random 8x8 grid guaranteed to have reachable coins and mud */
 function generateSolvableRandomMap() {
   const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
   for (let attempt = 0; attempt < 25; attempt++) {
     const g = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill("."));
 
-    // Scatter walls (~26% density) keeping corridors open
     for (let r = 0; r < GRID_SIZE; r++) {
       for (let c = 0; c < GRID_SIZE; c++) {
         if (Math.random() < 0.27) g[r][c] = "#";
       }
     }
 
-    // Pick Start near top-left quadrant
     const sr = Math.floor(Math.random() * 2);
     const sc = Math.floor(Math.random() * 2);
     g[sr][sc] = "S";
 
-    // BFS flood-fill to find all reachable cells from Start
     const q = [[sr, sc]];
     const vis = new Set([`${sr},${sc}`]);
     const reachable = [];
@@ -1099,13 +1068,11 @@ function generateSolvableRandomMap() {
 
     if (reachable.length < 24) continue;
 
-    // Shuffle reachable tiles
     for (let i = reachable.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [reachable[i], reachable[j]] = [reachable[j], reachable[i]];
     }
 
-    // Place 3 to 5 coins preferentially spread out
     const coinTarget = 3 + Math.floor(Math.random() * 3);
     const placedCoins = [];
     for (const [r, c] of reachable) {
@@ -1118,7 +1085,6 @@ function generateSolvableRandomMap() {
     }
     if (placedCoins.length < 3) continue;
 
-    // Place 5 to 8 mud tiles on remaining open cells
     const mudTarget = 5 + Math.floor(Math.random() * 4);
     let mudPlaced = 0;
     for (const [r, c] of reachable) {
@@ -1131,8 +1097,8 @@ function generateSolvableRandomMap() {
 
     baseGrid = g;
     document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
-    scenarioTitleEl.textContent = `Procedural Maze (${placedCoins.length} Coins, ${mudPlaced} Mud)`;
-    resetBoard("Generated a fresh solvable random arena! Try beating UCS.");
+    scenarioTitleEl.textContent = `Random Grid (${placedCoins.length} Coins, ${mudPlaced} Mud)`;
+    resetBoard("Generated a new solvable random map.");
     return;
   }
 }
@@ -1151,27 +1117,24 @@ function applyToolToCell(r, c) {
   }
   if (cur === "S") {
     audio.err();
-    setStatus("Select the 'Start' brush to relocate the starting point.", "error");
+    setStatus("Select the 'Start' tool first to move the starting tile.", "error");
     return;
   }
   if (selectedTool === "C" && cur !== "C" && countCoins(baseGrid) >= MAX_COINS) {
     audio.err();
-    setStatus(`Maximum ${MAX_COINS} coins allowed for instant state-space search.`, "error");
+    setStatus(`Maximum ${MAX_COINS} coins allowed per grid.`, "error");
     return;
   }
   if (cur === selectedTool) return;
   baseGrid[r][c] = selectedTool;
   audio.paint(selectedTool);
-  resetBoard("Terrain updated.");
+  resetBoard("Grid updated.");
 }
 
-// ============================================================================
-// #2 Manual Play with 3x Mud Slowdown, Muddy Tracks, Undo & 3-Star Rating
-// ============================================================================
 function moveManual(dr, dc, forcedDir = null) {
   if (isBusy || isVictory) return;
   const now = performance.now();
-  if (now < manualLockUntil) return; // Enforce authentic mud slowdown feel!
+  if (now < manualLockUntil) return;
 
   const prevR = robotPos.row;
   const prevC = robotPos.col;
@@ -1184,7 +1147,6 @@ function moveManual(dr, dc, forcedDir = null) {
     return;
   }
 
-  // Push Undo snapshot before applying move
   manualUndoStack.push({
     row: prevR,
     col: prevC,
@@ -1204,12 +1166,11 @@ function moveManual(dr, dc, forcedDir = null) {
   manualTrail.push([nr, nc]);
   modeBadgeEl.textContent = "MANUAL";
 
-  // 3× Slower Glide & Physical Lock When Trudging into Mud!
   const glideDuration = isMud ? 430 : 135;
   manualLockUntil = now + (isMud ? 360 : 85);
 
   const leftTrack = handleRobotMudTransition(robotUcsEl, true, prevR, prevC, nr, nc, isMud, true);
-  if (isMud) spawnTag(nr, nc, "-3 SLOW MUD", "mud");
+  if (isMud) spawnTag(nr, nc, "-3 MUD", "mud");
 
   const key = `${nr},${nc}`;
   if (baseGrid[nr][nc] === "C" && !collectedCoins.has(key)) {
@@ -1245,7 +1206,6 @@ function undoManualMove() {
   manualTrail.pop();
   mudTrackRecords = mudTrackRecords.slice(0, snap.trackCount);
 
-  // Restore any coin visuals that were un-collected
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
       if (baseGrid[r][c] === "C") {
@@ -1259,7 +1219,7 @@ function undoManualMove() {
   placeActor(robotUcsEl, robotPos, false, 0, 0, 0, 0, 120);
   redrawPaths();
   audio.undo();
-  setStatus("Undid last move.", "info");
+  setStatus("Reverted last move.", "info");
   updateHUD();
 }
 
@@ -1276,12 +1236,11 @@ async function triggerManualVictory(r, c) {
   vicStepsEl.textContent = String(stepsTaken);
   vicCostEl.textContent = String(totalCost);
   vicStarsEl.textContent = "★★★";
-  vicEfficiencyEl.textContent = "CALCULATING RATING...";
+  vicEfficiencyEl.textContent = "CHECKING OPTIMALITY...";
   victoryOverlayEl.classList.remove("hidden");
-  setStatus(`Cleared in ${stepsTaken} steps (Cost ${totalCost}). Click Compare vs UCS!`, "success");
+  setStatus(`Cleared in ${stepsTaken} steps (Cost ${totalCost}). Compare your route with UCS.`, "success");
   syncControls();
 
-  // #4 Live 3-Star Efficiency Rating Against Optimal UCS
   try {
     const res = await fetch("/api/solve", {
       method: "POST",
@@ -1293,13 +1252,13 @@ async function triggerManualVictory(r, c) {
       const eff = Math.min(100, Math.round((ucs.total_cost / totalCost) * 100));
       if (totalCost <= ucs.total_cost) {
         vicStarsEl.textContent = "★★★";
-        vicEfficiencyEl.textContent = `100% OPTIMAL (MATCHED UCS!)`;
+        vicEfficiencyEl.textContent = "100% OPTIMAL (MATCHED UCS)";
       } else if (eff >= 80) {
         vicStarsEl.textContent = "★★☆";
-        vicEfficiencyEl.textContent = `${eff}% EFFICIENCY • UCS BEST: ${ucs.total_cost}`;
+        vicEfficiencyEl.textContent = `${eff}% EFFICIENCY | UCS BEST: ${ucs.total_cost}`;
       } else {
         vicStarsEl.textContent = "★☆☆";
-        vicEfficiencyEl.textContent = `${eff}% EFFICIENCY • UCS BEST: ${ucs.total_cost}`;
+        vicEfficiencyEl.textContent = `${eff}% EFFICIENCY | UCS BEST: ${ucs.total_cost}`;
       }
     }
   } catch (_) {
@@ -1324,7 +1283,6 @@ async function waitPace(factor, token) {
   }
 }
 
-// #5 Exploration Heatmap with Discovery Order Numbers
 async function animateWave(visited, waveClass, token) {
   const unique = [];
   const seen = new Set();
@@ -1355,9 +1313,6 @@ async function animateWave(visited, waveClass, token) {
   }
 }
 
-// ============================================================================
-// #3 Time-Travel Stepper (Inspect Any Single Step of AI Solution Back/Forward)
-// ============================================================================
 function renderReplayFrame(idx) {
   if (!replaySession) return;
   replaySession.index = Math.max(0, Math.min(replaySession.maxIndex, idx));
@@ -1376,9 +1331,13 @@ function renderReplayFrame(idx) {
   const targetArr = algo === "BFS" ? bfsPathCoords : ucsPathCoords;
   targetArr.push([robotPos.row, robotPos.col]);
 
+  let lastDr = 0;
+  let lastDc = 0;
   for (let i = 1; i <= replaySession.index; i++) {
     const [prevR, prevC] = path[i - 1];
     const [r, c] = path[i];
+    lastDr = r - prevR;
+    lastDc = c - prevC;
     const isMud = baseGrid[r][c] === "~";
     stepsTaken = i;
     totalCost += isMud ? 3 : 1;
@@ -1402,22 +1361,19 @@ function renderReplayFrame(idx) {
 
   applyMudClass(robotUcsEl, primaryMudLvl);
   redrawMudTracks();
-  placeActor(robotUcsEl, robotPos, false, 0, 0, 0, 0, 140);
+  placeActor(robotUcsEl, robotPos, false, lastDr, lastDc, 0, 0, 140);
   redrawPaths();
   updateHUD();
 }
 
-// ============================================================================
-// Single Solver (BFS or UCS) with 3× Mud Slowdown & Exploration Order Numbers
-// ============================================================================
 async function runSingleSolver(algo) {
   if (countCoins(baseGrid) === 0) {
     audio.err();
-    setStatus("Place at least 1 coin on the board first.", "error");
+    setStatus("Place at least 1 coin on the grid first.", "error");
     return;
   }
 
-  resetBoard(`Exploring state space with ${algo}...`);
+  resetBoard(`Searching state space with ${algo}...`);
   manualTrail = [];
   setPrimaryRoverLook(algo);
   const token = ++animToken;
@@ -1444,11 +1400,11 @@ async function runSingleSolver(algo) {
 
     if (!data.found) {
       audio.err();
-      setStatus(`${algo}: Coins are walled off — no valid route exists.`, "error");
+      setStatus(`${algo}: No valid path exists to collect all coins.`, "error");
       return;
     }
 
-    setStatus(`${algo} executing route (${data.actions.length} steps)...`, "info");
+    setStatus(`${algo} running solution (${data.actions.length} steps)...`, "info");
     const pathArr = algo === "BFS" ? bfsPathCoords : ucsPathCoords;
 
     for (let i = 0; i < data.path.length; i++) {
@@ -1476,7 +1432,7 @@ async function runSingleSolver(algo) {
           cellElements[r][c].classList.add("collected");
         }
         if (speedMs > 0) {
-          if (isMud) spawnTag(r, c, "-3 SLOW MUD", "mud");
+          if (isMud) spawnTag(r, c, "-3 MUD", "mud");
           if (gotCoin) {
             triggerClassPulse(robotUcsEl, "is-hopping", 320);
             audio.coin(collectedCoins.size);
@@ -1498,22 +1454,21 @@ async function runSingleSolver(algo) {
     }
 
     if (token !== animToken) return;
-    placeOnBoardPathLabel(data.path, `${algo} • ${stepsTaken} steps • Cost ${data.total_cost}`, algo.toLowerCase());
+    placeOnBoardPathLabel(data.path, `${algo} | ${stepsTaken} steps | Cost ${data.total_cost}`, algo.toLowerCase());
 
     replaySession = { algo, path: data.path, actions: data.actions, index: data.path.length - 1, maxIndex: data.path.length - 1 };
     isVictory = true;
     audio.win();
     spawnConfetti(robotPos.row, robotPos.col);
-    setStatus(`${algo} done — Cost ${data.total_cost}. Use ◀ ▶ below the board to inspect any step!`, "success");
+    setStatus(`${algo} finished (Cost ${data.total_cost}). Use ◀ ▶ below to step through the route.`, "success");
   } catch (_) {
     audio.err();
-    setStatus("Cannot connect to Python Flask server.", "error");
+    setStatus("Cannot connect to Flask server.", "error");
   } finally {
     if (token === animToken) { isBusy = false; isPaused = false; syncControls(); }
   }
 }
 
-// Cost-Proportional Timeline Builder (Floor = 1 tick, Mud = 3 ticks -> Real Speed Difference!)
 function buildCostTimeline(path) {
   const events = [];
   let tick = 0;
@@ -1528,10 +1483,7 @@ function buildCostTimeline(path) {
   return { events, totalTicks: tick };
 }
 
-// ============================================================================
-// Dual-Robot Real-Time Cost Race Engine (Used by BOTH "YOU vs UCS" & "BFS vs UCS")
-// ============================================================================
-async function executeDualCostRace({ altType, altName, altPath, altSteps, altCost, altNodes, ucsData, verdictText }) {
+async function executeDualCostRace({ altType, altName, altPath, altCost, ucsData, verdictText }) {
   const token = animToken;
   const altTL = buildCostTimeline(altPath);
   const ucsTL = buildCostTimeline(ucsData.path);
@@ -1548,18 +1500,22 @@ async function executeDualCostRace({ altType, altName, altPath, altSteps, altCos
     if (token !== animToken) return false;
 
     const aEv = altMap.get(t);
+    const uEv = ucsMap.get(t);
+
     if (aEv) {
       altBotPos = { row: aEv.r, col: aEv.c };
       altTargetCoords.push([aEv.r, aEv.c]);
-      handleRobotMudTransition(robotAltEl, false, aEv.prevR, aEv.prevC, aEv.r, aEv.c, aEv.isMud, speedMs > 0);
-      if (speedMs > 0 && aEv.isMud) spawnTag(aEv.r, aEv.c, `${altName} -3`, "mud");
+      const altTrack = handleRobotMudTransition(robotAltEl, false, aEv.prevR, aEv.prevC, aEv.r, aEv.c, aEv.isMud, speedMs > 0);
+      if (speedMs > 0) {
+        if (aEv.isMud) spawnTag(aEv.r, aEv.c, `${altName} -3`, "mud");
+        if (!uEv) audio.step(aEv.isMud, altTrack);
+      }
       if (speedMs > 0 || aEv.stepIdx === altPath.length - 1) {
         const glide = aEv.isMud ? Math.round(speedMs * 2.65) : Math.max(55, Math.round(speedMs * 0.85));
         placeActor(robotAltEl, altBotPos, speedMs === 0, aEv.r - aEv.prevR, aEv.c - aEv.prevC, -4, -3, glide);
       }
     }
 
-    const uEv = ucsMap.get(t);
     if (uEv) {
       robotPos = { row: uEv.r, col: uEv.c };
       ucsPathCoords.push([uEv.r, uEv.c]);
@@ -1602,8 +1558,8 @@ async function executeDualCostRace({ altType, altName, altPath, altSteps, altCos
   const ucsMid = ucsData.path[Math.floor(ucsData.path.length / 2)];
   const overlap = altMid && ucsMid && altMid[0] === ucsMid[0] && altMid[1] === ucsMid[1];
 
-  placeOnBoardPathLabel(altPath, `${altName} • Cost ${altCost}`, altType, overlap ? -18 : 0);
-  placeOnBoardPathLabel(ucsData.path, `UCS • Cost ${ucsData.total_cost}`, "ucs", overlap ? 18 : 0);
+  placeOnBoardPathLabel(altPath, `${altName} | Cost ${altCost}`, altType, overlap ? -18 : 0);
+  placeOnBoardPathLabel(ucsData.path, `UCS | Cost ${ucsData.total_cost}`, "ucs", overlap ? 18 : 0);
   document.getElementById("cmp-verdict").textContent = verdictText;
 
   isVictory = true;
@@ -1619,7 +1575,7 @@ async function runUserVsUcsCompare() {
   }
 
   const userRun = { path: lastManualRun.path.map((p) => [...p]), steps: lastManualRun.steps, cost: lastManualRun.cost };
-  resetBoard("Racing YOUR route (Blue) vs Optimal UCS (Green) — Mud slows 3×!", true);
+  resetBoard("Comparing your route (Blue) against UCS (Green)...", true);
   manualTrail = [];
   setPrimaryRoverLook("VS_YOU");
   setAltRoverLook("YOU");
@@ -1652,18 +1608,17 @@ async function runUserVsUcsCompare() {
 
     const diff = userRun.cost - ucsData.total_cost;
     const verdict = diff <= 0
-      ? `🏆 Perfect! Your solution matched optimal UCS (Cost ${ucsData.total_cost})!`
-      : `🤖 UCS saved ${diff} cost over your run (UCS: ${ucsData.total_cost} vs You: ${userRun.cost})`;
+      ? `Optimal run: you matched UCS (Cost ${ucsData.total_cost})`
+      : `UCS saved ${diff} cost over your run (UCS: ${ucsData.total_cost} vs You: ${userRun.cost})`;
 
     const ok = await executeDualCostRace({
       altType: "you", altName: "YOU", altPath: userRun.path,
-      altSteps: userRun.steps, altCost: userRun.cost, altNodes: "Manual",
-      ucsData, verdictText: verdict,
+      altCost: userRun.cost, ucsData, verdictText: verdict,
     });
-    if (ok) setStatus(`Comparison complete — YOU: Cost ${userRun.cost} vs UCS: Cost ${ucsData.total_cost}.`, "success");
+    if (ok) setStatus(`Comparison complete. YOU: Cost ${userRun.cost} | UCS: Cost ${ucsData.total_cost}.`, "success");
   } catch (_) {
     audio.err();
-    setStatus("Cannot connect to Python Flask server.", "error");
+    setStatus("Cannot connect to Flask server.", "error");
   } finally {
     if (token === animToken) { isBusy = false; isPaused = false; syncControls(); }
   }
@@ -1672,11 +1627,11 @@ async function runUserVsUcsCompare() {
 async function runRaceMode() {
   if (countCoins(baseGrid) === 0) {
     audio.err();
-    setStatus("Place at least 1 coin to race BFS vs UCS.", "error");
+    setStatus("Place at least 1 coin to run the race.", "error");
     return;
   }
 
-  resetBoard("Live Cost Race: BFS (Rose) vs UCS (Green) — watch Mud slow BFS down 3×!");
+  resetBoard("Running BFS (Rose) vs UCS (Green) race...");
   manualTrail = [];
   setPrimaryRoverLook("UCS");
   setAltRoverLook("BFS");
@@ -1702,13 +1657,13 @@ async function runRaceMode() {
     if (!bfsRes.ok || !ucsRes.ok) { audio.err(); setStatus(bfsData.error || ucsData.error || "Race failed.", "error"); return; }
 
     comparePanelEl.classList.remove("hidden");
-    configureScoreboardRow1("bfs", "BFS", bfsData.found ? bfsData.actions.length : "—", bfsData.found ? bfsData.total_cost : "—", bfsData.expanded_count);
-    document.getElementById("cmp-ucs-steps").textContent = ucsData.found ? ucsData.actions.length : "—";
-    document.getElementById("cmp-ucs-cost").textContent = ucsData.found ? ucsData.total_cost : "—";
+    configureScoreboardRow1("bfs", "BFS", bfsData.found ? bfsData.actions.length : "-", bfsData.found ? bfsData.total_cost : "-", bfsData.expanded_count);
+    document.getElementById("cmp-ucs-steps").textContent = ucsData.found ? ucsData.actions.length : "-";
+    document.getElementById("cmp-ucs-cost").textContent = ucsData.found ? ucsData.total_cost : "-";
     document.getElementById("cmp-ucs-exp").textContent = ucsData.expanded_count;
 
     if (!bfsData.found || !ucsData.found) {
-      document.getElementById("cmp-verdict").textContent = "Coins are unreachable — blocked by walls.";
+      document.getElementById("cmp-verdict").textContent = "Unreachable coins: blocked by walls.";
       audio.err();
       setStatus("No valid path exists.", "error");
       return;
@@ -1717,18 +1672,17 @@ async function runRaceMode() {
     expandedCount = ucsData.expanded_count;
     const saved = bfsData.total_cost - ucsData.total_cost;
     const verdict = saved > 0
-      ? `🏆 UCS wins! Avoided slow Mud & saved ${saved} cost`
-      : "🤝 Tie — both strategies found equal optimal cost";
+      ? `UCS wins: saved ${saved} terrain cost by avoiding mud`
+      : "Tie: both algorithms found the same optimal cost";
 
     const ok = await executeDualCostRace({
       altType: "bfs", altName: "BFS", altPath: bfsData.path,
-      altSteps: bfsData.actions.length, altCost: bfsData.total_cost, altNodes: bfsData.expanded_count,
-      ucsData, verdictText: verdict,
+      altCost: bfsData.total_cost, ucsData, verdictText: verdict,
     });
-    if (ok) setStatus(`Race finished — BFS: Cost ${bfsData.total_cost} vs UCS: Cost ${ucsData.total_cost}.`, "success");
+    if (ok) setStatus(`Race finished. BFS: Cost ${bfsData.total_cost} | UCS: Cost ${ucsData.total_cost}.`, "success");
   } catch (_) {
     audio.err();
-    setStatus("Cannot connect to Python Flask server.", "error");
+    setStatus("Cannot connect to Flask server.", "error");
   } finally {
     if (token === animToken) { isBusy = false; isPaused = false; syncControls(); }
   }
@@ -1764,9 +1718,6 @@ async function requestHint() {
   }
 }
 
-// ============================================================================
-// #8 Export / Import Map Code
-// ============================================================================
 function openShareModal() {
   shareTextareaEl.value = baseGrid.map((row) => row.join("")).join("\n");
   shareModalEl.classList.remove("hidden");
@@ -1776,7 +1727,7 @@ function loadMapFromText(raw) {
   const lines = raw.trim().split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   if (lines.length !== GRID_SIZE || lines.some((l) => l.length !== GRID_SIZE)) {
     audio.err();
-    setStatus("Invalid map code: must be 8 lines of 8 characters (., ~, #, S, C).", "error");
+    setStatus("Invalid grid format: expected 8 lines of 8 characters (., ~, #, S, C).", "error");
     return false;
   }
   const allowed = new Set([".", "~", "#", "S", "C"]);
@@ -1784,26 +1735,24 @@ function loadMapFromText(raw) {
   const parsed = lines.map((line) => [...line]);
   for (const row of parsed) {
     for (const ch of row) {
-      if (!allowed.has(ch)) { audio.err(); setStatus(`Invalid character '${ch}' in map.`, "error"); return false; }
+      if (!allowed.has(ch)) { audio.err(); setStatus(`Invalid character '${ch}' in grid.`, "error"); return false; }
       if (ch === "S") starts++;
       if (ch === "C") coins++;
     }
   }
   if (starts !== 1 || coins > MAX_COINS) {
     audio.err();
-    setStatus(`Map must have exactly 1 'S' and at most ${MAX_COINS} 'C' coins.`, "error");
+    setStatus(`Grid must have exactly 1 'S' and at most ${MAX_COINS} 'C' coins.`, "error");
     return false;
   }
   baseGrid = parsed;
   document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
-  scenarioTitleEl.textContent = "Imported Custom Arena";
-  resetBoard("Custom map loaded successfully!");
+  scenarioTitleEl.textContent = "Imported Grid";
+  resetBoard("Custom grid loaded.");
   return true;
 }
 
-// ============================================================================
-// Event Wiring + Pro Keyboard Shortcuts
-// ============================================================================
+/* Event listeners */
 document.querySelectorAll("[data-preset]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur(); audio.click();
@@ -1876,9 +1825,14 @@ shareMapBtn.addEventListener("click", () => { shareMapBtn.blur(); audio.click();
 shareCloseBtn.addEventListener("click", () => { shareCloseBtn.blur(); shareModalEl.classList.add("hidden"); });
 shareCopyBtn.addEventListener("click", () => {
   shareCopyBtn.blur(); audio.click();
-  navigator.clipboard?.writeText(shareTextareaEl.value);
-  shareCopyBtn.textContent = "Copied ✓";
-  setTimeout(() => { shareCopyBtn.textContent = "Copy Code"; }, 1200);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareTextareaEl.value).catch(() => {});
+  } else {
+    shareTextareaEl.select();
+    document.execCommand("copy");
+  }
+  shareCopyBtn.textContent = "Copied";
+  setTimeout(() => { shareCopyBtn.textContent = "Copy Grid"; }, 1200);
 });
 shareLoadBtn.addEventListener("click", () => {
   shareLoadBtn.blur();
@@ -1906,7 +1860,7 @@ pauseBtn.addEventListener("click", () => {
   pauseBtn.blur(); audio.click();
   isPaused = !isPaused;
   if (!isPaused) releasePauseWaiters();
-  setStatus(isPaused ? "Paused — inspect the board or click Resume." : "Resumed playback...", "info");
+  setStatus(isPaused ? "Paused. Click Resume to continue." : "Resumed playback.", "info");
   syncControls();
 });
 
@@ -1918,10 +1872,13 @@ vicReplayBtn.addEventListener("click", () => { vicReplayBtn.blur(); audio.click(
 vicCloseBtn.addEventListener("click", () => { vicCloseBtn.blur(); audio.click(); victoryOverlayEl.classList.add("hidden"); });
 
 document.addEventListener("keydown", (e) => {
-  if (!shareModalEl.classList.contains("hidden")) {
-    if (e.key === "Escape") shareModalEl.classList.add("hidden");
+  if (e.key === "Escape") {
+    shareModalEl.classList.add("hidden");
+    audioPopoverEl.classList.add("hidden");
+    victoryOverlayEl.classList.add("hidden");
     return;
   }
+  if (!shareModalEl.classList.contains("hidden")) return;
   if (e.code === "Space" && isBusy) { e.preventDefault(); pauseBtn.click(); return; }
   if ((e.key === "z" || e.key === "Z") && !isBusy && !isVictory) { e.preventDefault(); undoManualMove(); return; }
   if (e.key === "r" || e.key === "R") { e.preventDefault(); audio.click(); resetBoard(); return; }

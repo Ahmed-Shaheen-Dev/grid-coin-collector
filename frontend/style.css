@@ -1,7 +1,4 @@
-﻿/* ==========================================================================
-   Editorial Architectural Studio — Nordic Alabaster (Light) & Graphite (Dark)
-   Zero heavy filters, 60fps transforms, heavy mud tracks & living robot FX
-   ========================================================================== */
+﻿/* Light and dark theme tokens */
 
 :root,
 [data-theme="light"] {
@@ -141,9 +138,11 @@ body {
   border: none; background: transparent; color: var(--text-muted);
   font-family: inherit; font-size: 0.74rem; font-weight: 700;
   padding: 6px 10px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
+.tab-btn svg { width: 13px; height: 13px; }
 .tab-btn:hover { color: var(--text); background: var(--card-soft); }
 .tab-btn.active { background: var(--text); color: var(--card); }
 .tab-random { color: var(--race); }
@@ -163,7 +162,7 @@ body {
 .pill-btn:hover { border-color: var(--border-strong); color: var(--text); }
 .pill-btn.active { background: var(--ucs-bg); border-color: var(--ucs-border); color: var(--ucs); }
 
-/* Volume Mixer Popover */
+/* Volume mixer popover */
 .mixer-wrap { position: relative; }
 
 .audio-popover {
@@ -178,10 +177,9 @@ body {
 .vol-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
 .vol-row input[type="range"] { width: 108px; accent-color: var(--ucs); cursor: pointer; }
 
-/* Main Layout */
+/* Main layout */
 .main-layout { display: grid; grid-template-columns: minmax(0, 1fr) 396px; gap: 15px; align-items: stretch; }
 
-/* Board Card */
 .board-card {
   min-width: 0; background: var(--card); border: 1px solid var(--border);
   border-radius: 20px; padding: 14px 18px; box-shadow: var(--shadow-card);
@@ -201,7 +199,7 @@ body {
   padding: 3px 9px; border-radius: 7px;
 }
 
-/* Center Arena */
+/* Grid stage */
 .board-center { display: flex; justify-content: center; align-items: center; width: 100%; }
 .arena-wrap { display: flex; flex-direction: column; width: 100%; max-width: 472px; }
 
@@ -226,7 +224,7 @@ body {
 
 .grid-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 6px; width: 100%; height: 100%; }
 
-/* Floor Tile */
+/* Tiles */
 .cell {
   background: var(--tile-floor); border: 1px solid var(--tile-floor-border); border-radius: 10px;
   box-shadow: var(--shadow-tile); display: flex; align-items: center; justify-content: center;
@@ -240,14 +238,12 @@ body {
 
 .cell:hover { border-color: var(--race); }
 
-/* Search Discovery Order Number */
 .visit-num {
   position: absolute; top: 2px; left: 4px;
   font-family: "JetBrains Mono", monospace; font-size: 0.52rem; font-weight: 700;
   color: var(--text-muted); opacity: 0.78; pointer-events: none; z-index: 2;
 }
 
-/* Wall */
 .cell.wall {
   background: linear-gradient(155deg, var(--wall-top) 0%, var(--wall-mid) 68%, var(--wall-edge) 100%);
   border: 1px solid var(--wall-edge); box-shadow: var(--shadow-wall);
@@ -259,7 +255,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Mud Terrain */
 .cell.mud {
   background-color: var(--mud-bg); border: 1px solid var(--mud-border);
   box-shadow: inset 0 2px 5px rgba(124, 52, 16, 0.22);
@@ -275,20 +270,17 @@ body {
 
 [data-theme="dark"] .mud-tag { background: rgba(12, 14, 20, 0.62); }
 
-/* Explored Wavefront */
 .cell.wave-ucs { background-color: var(--wave-ucs); border-color: var(--wave-ucs-border); }
 .cell.wave-bfs { background-color: var(--wave-bfs); border-color: var(--wave-bfs-border); }
 .cell.mud.wave-ucs { box-shadow: inset 0 0 0 2px var(--ucs); }
 .cell.mud.wave-bfs { box-shadow: inset 0 0 0 2px var(--bfs); }
 
-/* Origin Mark */
 .origin-mark {
   width: 60%; height: 60%; border-radius: 50%; border: 1.5px dashed var(--text-subtle);
   display: flex; align-items: center; justify-content: center;
   font-family: "JetBrains Mono", monospace; font-size: 0.5rem; font-weight: 700; color: var(--text-subtle);
 }
 
-/* Coin Wrap */
 .prism-wrap {
   width: 68%; height: 68%; display: flex; align-items: center; justify-content: center;
   z-index: 2; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
@@ -296,16 +288,14 @@ body {
 
 .cell.collected .prism-wrap { transform: scale(0.1) rotate(35deg); opacity: 0; }
 
-/* Persistent Muddy Tread Tracks Layer (Sits visibly on floor tiles under robot!) */
+/* Mud tread tracks layer */
 .tracks-layer {
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; z-index: 4; overflow: hidden;
 }
 
 .mud-tread-stamp {
-  position: absolute;
-  transform-origin: center center;
-  pointer-events: none;
+  position: absolute; transform-origin: center center; pointer-events: none;
   animation: stampIn 0.2s ease-out;
 }
 
@@ -314,7 +304,7 @@ body {
   to { opacity: var(--track-op, 0.85); }
 }
 
-/* SVG Path Overlay */
+/* SVG path overlay */
 .path-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
 
 .beam-manual { fill: none; stroke: var(--race); stroke-width: 2.8; stroke-opacity: 0.45; stroke-linecap: round; stroke-linejoin: round; }
@@ -322,7 +312,7 @@ body {
 .beam-ucs { fill: none; stroke: var(--ucs); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .beam-bfs { fill: none; stroke: var(--bfs); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 6; }
 
-/* On-Board Path Labels */
+/* Path labels */
 .path-labels-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
 
 .path-pill {
@@ -342,7 +332,7 @@ body {
   to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
 
-/* FX Layer (Particles, Chunky Mud Splashes, Confetti, Popups) */
+/* Particles and popups */
 .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 16; }
 
 .particle {
@@ -404,7 +394,7 @@ body {
   100% { transform: translate3d(-50%, -165%, 0); opacity: 0; }
 }
 
-/* Robot Actor + Living Animations + 3-Layer Heavy Mud + Dizzy Stars */
+/* Robot actor and states */
 .rover-actor {
   position: absolute; top: 0; left: 0; padding: 2px; pointer-events: none; z-index: 12;
   will-change: transform; transition-property: transform;
@@ -425,14 +415,12 @@ body {
 .rover-tag.bfs { background: var(--bfs); }
 .rover-tag.you { background: var(--race); }
 
-/* Living Idle Breathing */
 .bot-svg { animation: idleFloat 2.4s ease-in-out infinite; }
 @keyframes idleFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-2px); }
 }
 
-/* Heavy Mud Trudging Wobble when slowing down in Mud */
 .rover-actor.is-trudging .bot-svg { animation: mudTrudge 0.42s ease-in-out; }
 @keyframes mudTrudge {
   0% { transform: rotate(0deg) translateY(0); }
@@ -441,7 +429,6 @@ body {
   100% { transform: rotate(0deg) translateY(0); }
 }
 
-/* Coin Pickup Joy Hop */
 .rover-actor.is-hopping .bot-svg { animation: joyHop 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes joyHop {
   0% { transform: translateY(0) scale(1); }
@@ -449,7 +436,6 @@ body {
   100% { transform: translateY(0) scale(1); }
 }
 
-/* 3-Layer Unmistakable Mud Coating on Robot */
 .bot-mud-treads, .bot-mud-body, .bot-mud-face { opacity: 0; transition: opacity 0.22s ease; }
 .rover-actor.mud-1 .bot-mud-treads { opacity: 0.7; }
 .rover-actor.mud-2 .bot-mud-treads { opacity: 1; }
@@ -461,7 +447,6 @@ body {
 .rover-actor.mud-4 .bot-mud-body,
 .rover-actor.mud-4 .bot-mud-face { opacity: 1; }
 
-/* Dizzy Wall Bonk: Wobble + X-Eyes + Orbiting Stars */
 .bot-dizzy-eyes { opacity: 0; transition: opacity 0.12s ease; }
 .rover-actor.is-dizzy .bot-optics { opacity: 0; }
 .rover-actor.is-dizzy .bot-dizzy-eyes { opacity: 1; }
@@ -496,7 +481,7 @@ body {
   100% { transform: translate3d(-17px, 0px, 0) scale(0.85) rotate(360deg); }
 }
 
-/* Victory Modal with 3-Star Efficiency */
+/* Victory modal */
 .victory-overlay {
   position: absolute; inset: 0; z-index: 25; background: rgba(18, 22, 32, 0.48);
   border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -524,7 +509,7 @@ body {
 .vic-nums strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 1.15rem; margin-top: 2px; }
 .vic-btns { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 8px; }
 
-/* Bottom Dock */
+/* Bottom dock */
 .board-dock { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 
 .editor-dock {
@@ -554,7 +539,7 @@ body {
 .dot-start { background: var(--ucs); }
 .dot-erase { background: var(--tile-floor); border: 1.5px solid var(--text-muted); }
 
-/* Move Log + Time-Travel Stepper */
+/* Move log and replay stepper */
 .move-log {
   display: flex; align-items: center; gap: 7px; min-width: 0;
   background: var(--card-soft); border: 1px solid var(--border); border-radius: 9px; padding: 4px 8px;
@@ -587,7 +572,7 @@ body {
   color: var(--race); background: var(--race-bg); padding: 2px 6px; border-radius: 5px;
 }
 
-/* Right Side Panel */
+/* Right panel */
 .side-panel { min-width: 0; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
 
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 17px; padding: 12px 14px; box-shadow: var(--shadow-card); }
@@ -595,7 +580,6 @@ body {
 .card-head h2 { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
 .step-tag { font-family: "JetBrains Mono", monospace; font-size: 0.63rem; font-weight: 700; color: var(--text-subtle); }
 
-/* Mode Cards */
 .mode-cards { display: flex; flex-direction: column; gap: 7px; }
 
 .mode-card {
@@ -621,7 +605,6 @@ body {
 .mode-card.race-card.active { background: var(--race-bg); border-color: var(--race); }
 .mode-card.race-card.active .mc-check { color: var(--race); }
 
-/* Speed Pills */
 .speed-pills { display: flex; gap: 2px; background: var(--card-soft); border: 1px solid var(--border); padding: 3px; border-radius: 9px; }
 
 .sp-btn {
@@ -631,7 +614,6 @@ body {
 
 .sp-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
 
-/* Buttons */
 .primary-row { display: flex; gap: 7px; margin-bottom: 7px; }
 .primary-row .btn-primary { flex: 1; }
 
@@ -659,7 +641,7 @@ body {
 
 .secondary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
-/* Telemetry & Scoreboard */
+/* Metrics and scoreboard */
 .status-chip {
   font-family: "JetBrains Mono", monospace; font-size: 0.62rem; font-weight: 700;
   padding: 2px 8px; border-radius: 6px; background: var(--card-soft); border: 1px solid var(--border); color: var(--text-muted);
@@ -705,7 +687,7 @@ body {
 .toast.error { background: var(--bfs-bg); border-color: var(--bfs-border); color: var(--text); }
 .toast.error .toast-dot { background: var(--bfs); }
 
-/* Export/Import Modal */
+/* Export/Import modal */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.52);
   display: flex; align-items: center; justify-content: center; padding: 16px;
