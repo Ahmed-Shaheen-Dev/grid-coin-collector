@@ -708,3 +708,67 @@ body {
 .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 @media (max-width: 940px) { .main-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Touch D-pad and mobile responsiveness */
+.stage { touch-action: none; }
+
+.mobile-dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 2px;
+}
+
+.dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 7px;
+}
+
+.dpad-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--card-soft);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-tile);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.dpad-btn:active {
+  transform: scale(0.93);
+  background: var(--race-bg);
+  border-color: var(--race);
+  color: var(--race);
+}
+
+.dpad-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 940px), (hover: none) and (pointer: coarse) {
+  .mobile-dpad { display: flex; }
+}
+
+@media (max-width: 600px) {
+  body { padding: 8px 10px; }
+  .topbar { gap: 8px; }
+  .preset-tabs { flex-wrap: wrap; width: 100%; justify-content: center; }
+  .board-card { padding: 10px; border-radius: 16px; }
+  .stage { padding: 6px; border-radius: 13px; }
+  .grid-board { gap: 4px; }
+  .cell { border-radius: 7px; }
+}

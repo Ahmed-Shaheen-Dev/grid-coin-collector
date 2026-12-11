@@ -572,6 +572,7 @@ function initDOM() {
       const el = document.createElement("div");
       el.className = "cell";
       el.addEventListener("mousedown", (e) => {
+        if (performance.now() - lastTouchSwipeAt < 450) return;
         e.preventDefault();
         isPainting = true;
         applyToolToCell(r, c);
@@ -1897,6 +1898,51 @@ document.addEventListener("keydown", (e) => {
     moveManual(map[e.key][0], map[e.key][1]);
   }
 });
+
+/* Mobile touch controls (D-pad + board swipe) */
+let swipeStart = null;
+let lastTouchSwipeAt = 0;
+
+document.querySelectorAll("[data-dir]").forEach((btn) => {
+  const dirMap = { UP: [-1, 0], DOWN: [1, 0], LEFT: [0, -1], RIGHT: [0, 1] };
+  btn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    audio.unlock();
+    const d = dirMap[btn.dataset.dir];
+    if (d) moveManual(d[0], d[1], btn.dataset.dir);
+  });
+});
+
+gridStageEl.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1) return;
+  audio.unlock();
+  const t = e.touches[0];
+  swipeStart = { x: t.clientX, y: t.clientY };
+}, { passive: true });
+
+gridStageEl.addEventListener("touchmove", (e) => {
+  if (!swipeStart || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  if (Math.hypot(t.clientX - swipeStart.x, t.clientY - swipeStart.y) > 12) {
+    e.preventDefault();
+  }
+}, { passive: false });
+
+gridStageEl.addEventListener("touchend", (e) => {
+  if (!swipeStart || e.changedTouches.length === 0) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - swipeStart.x;
+  const dy = t.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.hypot(dx, dy) < 24) return;
+
+  lastTouchSwipeAt = performance.now();
+  if (Math.abs(dx) > Math.abs(dy)) {
+    moveManual(0, dx > 0 ? 1 : -1);
+  } else {
+    moveManual(dy > 0 ? 1 : -1, 0);
+  }
+}, { passive: true });
 
 initDOM();
 measureGrid();
