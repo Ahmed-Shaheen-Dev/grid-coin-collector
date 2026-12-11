@@ -2,45 +2,56 @@
 const MAX_COINS = 5;
 const DIR_ARROW = { UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→" };
 
-function buildBotSVG(accentColor, badgeText, badgeClass) {
+// Precision Industrial Autonomous Rover Disc (Braun / Monument Valley Aesthetic)
+function buildRoverSVG(accentColor, badgeText, badgeClass) {
   return `
-    <span class="bot-badge ${badgeClass}">${badgeText}</span>
+    <span class="rover-tag ${badgeClass}">${badgeText}</span>
     <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none">
-      <ellipse cx="32" cy="57" rx="16" ry="3.5" fill="#0F172A" opacity="0.22"/>
-      <rect x="7" y="25" width="5.5" height="15" rx="2.7" fill="${accentColor}"/>
-      <rect x="51.5" y="25" width="5.5" height="15" rx="2.7" fill="${accentColor}"/>
-      <line x1="32" y1="8" x2="32" y2="14" stroke="${accentColor}" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="32" cy="6.5" r="3.6" fill="${accentColor}"/>
-      <rect x="12.5" y="13.5" width="39" height="39" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-      <rect x="18" y="20.5" width="28" height="15" rx="6" fill="#0F172A"/>
-      <g class="bot-eyes">
-        <circle cx="25.5" cy="28" r="3.4" fill="${accentColor}"/>
-        <circle cx="38.5" cy="28" r="3.4" fill="${accentColor}"/>
-        <circle cx="26.6" cy="26.9" r="1.1" fill="#FFFFFF"/>
-        <circle cx="39.6" cy="26.9" r="1.1" fill="#FFFFFF"/>
+      <circle cx="32" cy="34" r="24" fill="#0F172A" opacity="0.16"/>
+      <circle cx="32" cy="32" r="23" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="32" cy="32" r="18.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <g class="rover-dial">
+        <circle cx="32" cy="32" r="14" fill="#121620"/>
+        <path d="M23.5 24.5 A11.5 11.5 0 0 1 40.5 24.5" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="32,14 35.5,20 28.5,20" fill="${accentColor}"/>
+        <circle cx="32" cy="32" r="4.8" fill="${accentColor}"/>
+        <circle cx="32" cy="32" r="2" fill="#FFFFFF"/>
       </g>
-      <rect x="23" y="42" width="18" height="3.5" rx="1.75" fill="#CBD5E1"/>
     </svg>`;
 }
 
-const COIN_SVG = `
-<svg viewBox="0 0 44 44" width="100%" height="100%">
+// Faceted Golden Geometric Prism Target (No cartoonish $ coins)
+const PRISM_SVG = `
+<svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
   <defs>
-    <radialGradient id="coinShine" cx="34%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#FEF08A"/>
-      <stop offset="52%" stop-color="#F59E0B"/>
+    <linearGradient id="prismTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
       <stop offset="100%" stop-color="#B45309"/>
-    </radialGradient>
+    </linearGradient>
+    <linearGradient id="prismInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="22" cy="39" rx="11" ry="2.4" fill="#0F172A" opacity="0.18"/>
-  <circle cx="22" cy="21" r="16" fill="url(#coinShine)" stroke="#92400E" stroke-width="2"/>
-  <circle cx="22" cy="21" r="11.5" fill="none" stroke="#FEF9C3" stroke-width="1.5" opacity="0.8"/>
-  <text x="22" y="26.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15" fill="#78350F">$</text>
+  <ellipse cx="24" cy="41.5" rx="10" ry="2.2" fill="#0F172A" opacity="0.15"/>
+  <polygon points="24,6 40,22 24,38 8,22" fill="url(#prismTop)" stroke="#92400E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="24,12 34,22 24,32 14,22" fill="url(#prismInner)" opacity="0.88"/>
+  <line x1="24" y1="6" x2="24" y2="38" stroke="#FFFFFF" stroke-width="1" opacity="0.45"/>
+  <line x1="8" y1="22" x2="40" y2="22" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
+</svg>`;
+
+// Subtle Topographic Contour SVG for Rough Mud Terrain
+const MUD_TOPO_SVG = `
+<svg class="mud-topo" viewBox="0 0 60 60" fill="none">
+  <path d="M-4 18 C 12 10, 26 26, 44 16 C 52 12, 58 14, 64 18" stroke="var(--mud-stroke)" stroke-width="1.4"/>
+  <path d="M-4 32 C 14 24, 28 40, 46 30 C 54 26, 60 28, 64 32" stroke="var(--mud-stroke)" stroke-width="1.4"/>
+  <path d="M-4 46 C 16 38, 30 52, 48 44 C 55 40, 60 42, 64 46" stroke="var(--mud-stroke)" stroke-width="1.4"/>
 </svg>`;
 
 const PRESETS = {
   mud_trap: {
-    title: "Mud Trap — Classic BFS vs UCS Test",
+    title: "Mud Trap — Classic BFS vs UCS",
     grid: [
       ["#", "#", "#", "#", "#", "#", "#", "#"],
       ["#", "S", "~", "~", "~", "~", "C", "#"],
@@ -79,7 +90,7 @@ const PRESETS = {
     ],
   },
   empty: {
-    title: "Empty Sandbox — Draw Your Own Map",
+    title: "Sandbox — Sculpt Your Own Map",
     grid: Array.from({ length: GRID_SIZE }, (_, r) =>
       Array.from({ length: GRID_SIZE }, (__, c) => (r === 0 && c === 0 ? "S" : "."))
     ),
@@ -87,17 +98,18 @@ const PRESETS = {
 };
 
 // ============================================================================
-// Audible, Rich Web Audio Engine (Guaranteed Clear Volume + Melodic Lo-Fi BGM)
+// Lush Ambient Soundscape Engine (Warm Pad Swells + Stereo Delay Echo + Foley)
+// Zero harsh arcade beeps — serene, atmospheric, Monument Valley inspired
 // ============================================================================
-class SoundEngine {
+class AmbientAudio {
   constructor() {
     this.musicOn = true;
     this.sfxOn = true;
     this.ctx = null;
-    this.master = null;
+    this.dryBus = null;
+    this.wetInput = null;
     this.bgmTimer = null;
-    this.bgmStep = 0;
-    this.walkIdx = 0;
+    this.chordIdx = 0;
   }
 
   unlock() {
@@ -105,28 +117,86 @@ class SoundEngine {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       this.ctx = new AC();
+
       const comp = this.ctx.createDynamicsCompressor();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0.65;
-      this.master.connect(comp);
       comp.connect(this.ctx.destination);
+
+      this.dryBus = this.ctx.createGain();
+      this.dryBus.gain.value = 0.72;
+      this.dryBus.connect(comp);
+
+      // Warm stereo-like feedback echo bus for dreamy spatial tail
+      this.wetInput = this.ctx.createGain();
+      this.wetInput.gain.value = 0.42;
+
+      const delay = this.ctx.createDelay(1.0);
+      delay.delayTime.value = 0.42;
+
+      const echoFilter = this.ctx.createBiquadFilter();
+      echoFilter.type = "lowpass";
+      echoFilter.frequency.value = 1250;
+
+      const feedback = this.ctx.createGain();
+      feedback.gain.value = 0.36;
+
+      this.wetInput.connect(delay);
+      delay.connect(echoFilter);
+      echoFilter.connect(feedback);
+      feedback.connect(delay);
+      echoFilter.connect(comp);
     }
+
     if (this.ctx.state === "suspended") {
       this.ctx.resume().then(() => {
-        if (this.musicOn && !this.bgmTimer) this.startBGM();
+        if (this.musicOn && !this.bgmTimer) this.startAmbient();
       });
     } else if (this.musicOn && !this.bgmTimer) {
-      this.startBGM();
+      this.startAmbient();
     }
     return this.ctx;
   }
 
-  note(freq, dur, { type = "sine", vol = 0.22, delay = 0, slideTo = null } = {}) {
+  // Warm lush synth voice with gentle lowpass filtering and optional reverb send
+  playPad(freq, dur, { vol = 0.06, attack = 0.9, delay = 0, detune = 0, wet = true } = {}) {
     try {
       const ctx = this.unlock();
-      if (!ctx || !this.master) return;
+      if (!ctx) return;
       const t = ctx.currentTime + delay;
+
       const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      osc.detune.setValueAtTime(detune, t);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(950, t);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.dryBus);
+      if (wet) gain.connect(this.wetInput);
+
+      osc.start(t);
+      osc.stop(t + dur + 0.08);
+    } catch (_) {}
+  }
+
+  // Crisp bell / tactile tone for interactive feedback
+  playTone(freq, dur, { type = "sine", vol = 0.14, delay = 0, slideTo = null, cutoff = 2200, wet = true } = {}) {
+    try {
+      const ctx = this.unlock();
+      if (!ctx) return;
+      const t = ctx.currentTime + delay;
+
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
       osc.type = type;
@@ -135,47 +205,64 @@ class SoundEngine {
         osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
       }
 
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, t);
 
-      osc.connect(gain);
-      gain.connect(this.master);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.dryBus);
+      if (wet) gain.connect(this.wetInput);
+
       osc.start(t);
-      osc.stop(t + dur + 0.03);
+      osc.stop(t + dur + 0.05);
     } catch (_) {}
   }
 
-  // Cheerful, cozy Marimba / Kalimba Game Loop (clearly audible, never harsh)
-  startBGM() {
+  // Slow, hypnotic 4-chord ambient progression (no rigid beeps!)
+  startAmbient() {
     if (this.bgmTimer || !this.musicOn) return;
-    const bars = [
-      { bass: 174.61, melody: [523.25, 0, 659.25, 587.33, 523.25, 0, 440.0, 523.25] }, // Fmaj7
-      { bass: 196.00, melody: [587.33, 0, 783.99, 659.25, 587.33, 0, 493.88, 587.33] }, // G6
-      { bass: 164.81, melody: [493.88, 0, 659.25, 587.33, 493.88, 0, 392.0, 493.88] },  // Em7
-      { bass: 220.00, melody: [523.25, 0, 659.25, 783.99, 659.25, 587.33, 523.25, 0] }, // Am7
+
+    const progression = [
+      { chord: [130.81, 196.00, 246.94, 293.66], sparkle: [523.25, 587.33] }, // Cmaj9
+      { chord: [110.00, 164.81, 246.94, 261.63], sparkle: [493.88, 659.25] }, // Am9
+      { chord: [174.61, 220.00, 261.63, 329.63], sparkle: [523.25, 659.25] }, // Fmaj7
+      { chord: [146.83, 196.00, 246.94, 329.63], sparkle: [587.33, 493.88] }, // G6/D
     ];
 
-    const playTick = () => {
+    const swell = () => {
       if (!this.musicOn || !this.ctx || this.ctx.state !== "running") return;
-      const bar = bars[Math.floor(this.bgmStep / 8) % bars.length];
-      const beat = this.bgmStep % 8;
+      const bar = progression[this.chordIdx % progression.length];
+      bar.chord.forEach((f, idx) => {
+        this.playPad(f, 4.4, {
+          vol: idx === 0 ? 0.085 : 0.042,
+          attack: 1.15,
+          detune: idx % 2 === 0 ? -4 : 4,
+          wet: true,
+        });
+      });
 
-      if (beat === 0 || beat === 4) {
-        this.note(bar.bass, 0.7, { type: "triangle", vol: beat === 0 ? 0.14 : 0.09 });
-      }
-      const m = bar.melody[beat];
-      if (m > 0) {
-        this.note(m, 0.28, { type: "sine", vol: 0.11 });
-      }
-      this.bgmStep++;
+      // One delicate distant piano/celesta droplet halfway through the swell
+      const sparkNote = bar.sparkle[this.chordIdx % bar.sparkle.length];
+      this.playTone(sparkNote, 1.35, {
+        type: "sine",
+        vol: 0.045,
+        delay: 1.4,
+        cutoff: 1600,
+        wet: true,
+      });
+
+      this.chordIdx++;
     };
 
-    this.bgmTimer = setInterval(playTick, 290);
-    playTick();
+    swell();
+    this.bgmTimer = setInterval(swell, 3900);
   }
 
-  stopBGM() {
+  stopAmbient() {
     if (this.bgmTimer) {
       clearInterval(this.bgmTimer);
       this.bgmTimer = null;
@@ -186,10 +273,9 @@ class SoundEngine {
     this.musicOn = !this.musicOn;
     if (this.musicOn) {
       this.unlock();
-      this.startBGM();
-      this.note(523.25, 0.14, { type: "sine", vol: 0.18 });
+      this.startAmbient();
     } else {
-      this.stopBGM();
+      this.stopAmbient();
     }
     return this.musicOn;
   }
@@ -200,59 +286,68 @@ class SoundEngine {
     return this.sfxOn;
   }
 
-  click() { if (this.sfxOn) this.note(620, 0.05, { type: "sine", vol: 0.16, slideTo: 780 }); }
+  // Soft mechanical wooden UI click
+  click() {
+    if (!this.sfxOn) return;
+    this.playTone(460, 0.038, { type: "sine", vol: 0.11, slideTo: 310, cutoff: 1500, wet: false });
+  }
 
   paint(tool) {
     if (!this.sfxOn) return;
-    const f = { C: 780, "~": 260, "#": 180, S: 540, ".": 420 }[tool] || 500;
-    this.note(f, 0.07, { type: "triangle", vol: 0.18 });
+    const f = { C: 660, "~": 210, "#": 155, S: 520, ".": 340 }[tool] || 400;
+    this.playTone(f, 0.06, { type: "sine", vol: 0.12, slideTo: f * 0.85, cutoff: 1400, wet: false });
   }
 
+  // Tactile soft chess-piece step on ceramic vs cushioned mud thud
   step(isMud) {
     if (!this.sfxOn) return;
     if (isMud) {
-      this.note(170, 0.12, { type: "triangle", vol: 0.3, slideTo: 75 });
+      this.playTone(125, 0.13, { type: "triangle", vol: 0.22, slideTo: 58, cutoff: 420, wet: false });
     } else {
-      const scale = [392, 440, 494, 523, 587, 523, 494, 440];
-      const f = scale[this.walkIdx++ % scale.length];
-      this.note(f, 0.075, { type: "sine", vol: 0.2 });
+      this.playTone(230, 0.045, { type: "sine", vol: 0.13, slideTo: 140, cutoff: 1100, wet: false });
     }
   }
 
-  bump() { if (this.sfxOn) this.note(135, 0.1, { type: "triangle", vol: 0.28, slideTo: 60 }); }
-
-  coin(combo = 1) {
+  bump() {
     if (!this.sfxOn) return;
-    const base = [659.25, 739.99, 880, 987.77, 1174.66][Math.min(4, Math.max(0, combo - 1))];
-    this.note(base, 0.14, { type: "sine", vol: 0.26, delay: 0 });
-    this.note(base * 1.5, 0.22, { type: "triangle", vol: 0.22, delay: 0.055 });
+    this.playTone(105, 0.09, { type: "triangle", vol: 0.2, slideTo: 52, cutoff: 380, wet: false });
   }
 
+  // Shimmering crystal bell chime with harmonic echo
+  coin(combo = 1) {
+    if (!this.sfxOn) return;
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+    const f = notes[Math.min(notes.length - 1, Math.max(0, combo - 1))];
+    this.playTone(f, 0.45, { type: "sine", vol: 0.16, delay: 0, cutoff: 2600, wet: true });
+    this.playTone(f * 1.5, 0.55, { type: "sine", vol: 0.1, delay: 0.06, cutoff: 2600, wet: true });
+  }
+
+  // Warm luminous completion chord swell
   win() {
     if (!this.sfxOn) return;
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      this.note(f, 0.3, { type: "triangle", vol: 0.24, delay: i * 0.075 });
+    [392.0, 493.88, 587.33, 783.99].forEach((f, i) => {
+      this.playTone(f, 0.9, { type: "sine", vol: 0.12, delay: i * 0.09, cutoff: 2200, wet: true });
     });
   }
 
   err() {
     if (!this.sfxOn) return;
-    this.note(260, 0.12, { type: "triangle", vol: 0.24, slideTo: 180 });
+    this.playTone(210, 0.12, { type: "triangle", vol: 0.16, slideTo: 155, cutoff: 700, wet: false });
   }
 }
 
-const sound = new SoundEngine();
+const audio = new AmbientAudio();
 
-const firstUnlock = () => {
-  sound.unlock();
-  document.removeEventListener("pointerdown", firstUnlock);
-  document.removeEventListener("keydown", firstUnlock);
+const firstInteraction = () => {
+  audio.unlock();
+  document.removeEventListener("pointerdown", firstInteraction);
+  document.removeEventListener("keydown", firstInteraction);
 };
-document.addEventListener("pointerdown", firstUnlock);
-document.addEventListener("keydown", firstUnlock);
+document.addEventListener("pointerdown", firstInteraction);
+document.addEventListener("keydown", firstInteraction);
 
 // ============================================================================
-// State & Cached Geometry
+// State & Smooth Playback Control (With Pause / Resume)
 // ============================================================================
 let baseGrid = [];
 let cellElements = [];
@@ -268,13 +363,15 @@ let stepsTaken = 0;
 let totalCost = 0;
 let expandedCount = "—";
 let selectedTool = "C";
-let selectedMode = "UCS"; // "UCS" | "BFS" | "RACE"
-let speedMs = 70;
+let selectedMode = "UCS";
+let speedMs = 220;
 let isPainting = false;
 let isBusy = false;
+let isPaused = false;
 let isVictory = false;
 let lastManualRun = null;
 let animToken = 0;
+let pauseResolvers = [];
 
 // DOM Cache
 const gridStageEl = document.getElementById("grid-stage");
@@ -299,6 +396,7 @@ const modeBadgeEl = document.getElementById("mode-badge");
 const statusBannerEl = document.getElementById("status-banner");
 const statusTextEl = document.getElementById("status-text");
 const runBtn = document.getElementById("run-btn");
+const pauseBtn = document.getElementById("pause-btn");
 const hintBtn = document.getElementById("hint-btn");
 const resetBtn = document.getElementById("reset-btn");
 const musicToggleBtn = document.getElementById("music-toggle");
@@ -342,8 +440,8 @@ function initDOM() {
     cellElements.push(rowArr);
   }
 
-  robotUcsEl.innerHTML = buildBotSVG("#059669", "YOU", "you");
-  robotBfsEl.innerHTML = buildBotSVG("#E11D48", "BFS", "bfs");
+  robotUcsEl.innerHTML = buildRoverSVG("#3D52D5", "YOU", "you");
+  robotBfsEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
 
   const endPaint = () => { isPainting = false; };
   window.addEventListener("mouseup", endPaint);
@@ -375,13 +473,13 @@ function measureGrid() {
   }
 }
 
-function setPrimaryBotAppearance(mode) {
+function setPrimaryRoverLook(mode) {
   if (mode === "BFS") {
-    robotUcsEl.innerHTML = buildBotSVG("#E11D48", "BFS", "bfs");
+    robotUcsEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
   } else if (mode === "UCS" || mode === "RACE") {
-    robotUcsEl.innerHTML = buildBotSVG("#059669", "UCS", "ucs");
+    robotUcsEl.innerHTML = buildRoverSVG("#0D9468", "UCS", "ucs");
   } else {
-    robotUcsEl.innerHTML = buildBotSVG("#4F46E5", "YOU", "you");
+    robotUcsEl.innerHTML = buildRoverSVG("#3D52D5", "YOU", "you");
   }
 }
 
@@ -389,40 +487,86 @@ function placeActor(actorEl, pos, instant = false, dr = 0, dc = 0, offsetX = 0, 
   if (!cellMetrics.length) return;
   const m = cellMetrics[pos.row][pos.col];
   actorEl.classList.toggle("instant", instant);
+  if (!instant) {
+    // Sync physical glide duration with playback pace so Slow glides gracefully!
+    const glideMs = isBusy ? Math.max(60, Math.min(360, Math.round(speedMs * 0.82))) : 150;
+    actorEl.style.transitionDuration = `${glideMs}ms`;
+  }
   actorEl.style.width = `${m.w}px`;
   actorEl.style.height = `${m.h}px`;
   actorEl.style.transform = `translate3d(${m.left + offsetX}px, ${m.top + offsetY}px, 0)`;
-  const eyes = actorEl.querySelector(".bot-eyes");
-  if (eyes) eyes.style.transform = `translate3d(${dc * 2.5}px, ${dr * 2}px, 0)`;
+
+  const dial = actorEl.querySelector(".rover-dial");
+  if (dial && (dr !== 0 || dc !== 0)) {
+    const angle = dr === -1 ? 0 : dc === 1 ? 90 : dr === 1 ? 180 : -90;
+    dial.style.transform = `rotate(${angle}deg)`;
+  }
 }
 
 function bumpActor(dr, dc) {
   if (!cellMetrics.length) return;
   const m = cellMetrics[robotPos.row][robotPos.col];
   robotUcsEl.classList.remove("instant");
+  robotUcsEl.style.transitionDuration = "85ms";
   robotUcsEl.style.transform = `translate3d(${m.left + dc * 6}px, ${m.top + dr * 6}px, 0)`;
-  setTimeout(() => placeActor(robotUcsEl, robotPos, false, dr, dc), 90);
+  setTimeout(() => placeActor(robotUcsEl, robotPos, false, dr, dc), 95);
+}
+
+// Smooth Rounded-Corner SVG Path Builder (Eliminates jagged Atari lines!)
+function buildRoundedSvgPath(coords, offset = 0, radius = 12) {
+  if (coords.length < 2) return "";
+  const pts = coords.map(([r, c]) => {
+    const m = cellMetrics[r][c];
+    return { x: m.cx + offset, y: m.cy + offset };
+  });
+
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const prev = pts[i - 1];
+    const curr = pts[i];
+    const next = pts[i + 1];
+
+    const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+    const v2x = next.x - curr.x, v2y = next.y - curr.y;
+    const len1 = Math.hypot(v1x, v1y);
+    const len2 = Math.hypot(v2x, v2y);
+
+    if (len1 < 1 || len2 < 1) {
+      d += ` L ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+      continue;
+    }
+
+    const r = Math.min(radius, len1 / 2.2, len2 / 2.2);
+    const p1x = curr.x + (v1x / len1) * r;
+    const p1y = curr.y + (v1y / len1) * r;
+    const p2x = curr.x + (v2x / len2) * r;
+    const p2y = curr.y + (v2y / len2) * r;
+
+    d += ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${curr.x.toFixed(1)} ${curr.y.toFixed(1)} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+  }
+
+  const last = pts[pts.length - 1];
+  d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+  return d;
 }
 
 function redrawPaths() {
   if (!cellMetrics.length) return;
   pathSvgEl.innerHTML = "";
   const both = bfsPathCoords.length > 1 && ucsPathCoords.length > 1;
-  const draw = (coords, cls, off) => {
+
+  const drawPath = (coords, cls, off) => {
     if (coords.length < 2) return;
-    const pts = coords.map(([r, c]) => {
-      const m = cellMetrics[r][c];
-      return `${(m.cx + off).toFixed(1)},${(m.cy + off).toFixed(1)}`;
-    }).join(" ");
-    const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-    poly.setAttribute("points", pts);
-    poly.setAttribute("class", cls);
-    pathSvgEl.appendChild(poly);
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", buildRoundedSvgPath(coords, off, 13));
+    p.setAttribute("class", cls);
+    pathSvgEl.appendChild(p);
   };
-  draw(bfsPathCoords, "beam-bfs", both ? -3.5 : 0);
-  draw(ucsPathCoords, "beam-ucs", both ? 3.5 : 0);
+
+  drawPath(bfsPathCoords, "beam-bfs", both ? -3.5 : 0);
+  drawPath(ucsPathCoords, "beam-ucs", both ? 3.5 : 0);
   if (!both && bfsPathCoords.length === 0 && ucsPathCoords.length === 0) {
-    draw(manualTrail, "beam-manual", 0);
+    drawPath(manualTrail, "beam-manual", 0);
   }
 }
 
@@ -445,14 +589,14 @@ function spawnBurst(r, c, color, count = 10) {
     const p = document.createElement("span");
     p.className = "particle";
     const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-    const d = 16 + Math.random() * 20;
+    const d = 16 + Math.random() * 18;
     p.style.left = `${m.cx}px`;
     p.style.top = `${m.cy}px`;
     p.style.background = color;
     p.style.setProperty("--tx", `${Math.cos(a) * d}px`);
     p.style.setProperty("--ty", `${Math.sin(a) * d}px`);
     fxLayerEl.appendChild(p);
-    setTimeout(() => p.remove(), 520);
+    setTimeout(() => p.remove(), 580);
   }
 }
 
@@ -465,7 +609,7 @@ function spawnTag(r, c, text, kind) {
   el.style.left = `${m.cx}px`;
   el.style.top = `${m.cy}px`;
   fxLayerEl.appendChild(el);
-  setTimeout(() => el.remove(), 700);
+  setTimeout(() => el.remove(), 800);
 }
 
 function cloneGrid(g) { return g.map((r) => [...r]); }
@@ -491,7 +635,7 @@ function setStatus(msg, type = "info") {
 }
 
 function updateRunButtonUI() {
-  runBtn.className = "btn btn-primary btn-full";
+  runBtn.className = "btn btn-primary";
   if (selectedMode === "UCS") {
     runBtn.textContent = "▶ Run UCS (Lowest Cost)";
   } else if (selectedMode === "BFS") {
@@ -503,10 +647,20 @@ function updateRunButtonUI() {
   }
 }
 
+function releasePauseWaiters() {
+  while (pauseResolvers.length > 0) {
+    const fn = pauseResolvers.shift();
+    fn();
+  }
+}
+
 function syncControls() {
   runBtn.disabled = isBusy;
+  pauseBtn.classList.toggle("hidden", !isBusy);
+  pauseBtn.classList.toggle("is-paused", isPaused);
+  pauseBtn.textContent = isPaused ? "▶ Resume" : "⏸ Pause";
   hintBtn.disabled = isBusy || isVictory || countCoins(baseGrid) === 0;
-  liveDotEl.className = "live-dot" + (isBusy ? " busy" : isVictory ? " won" : "");
+  liveDotEl.className = "live-dot" + (isPaused ? " paused" : isBusy ? " busy" : isVictory ? " won" : "");
 }
 
 function updateHUD() {
@@ -519,7 +673,7 @@ function updateHUD() {
 
   moveCountPillEl.textContent = `${actionHistory.length} MOVES`;
   if (actionHistory.length === 0) {
-    pathStripEl.textContent = "Use Arrow Keys or WASD to play manually, or run AI on the right →";
+    pathStripEl.textContent = "Use Arrow Keys / WASD for manual control, or launch an AI solver →";
   } else {
     pathStripEl.textContent = actionHistory.map((a) => DIR_ARROW[a] || a).join(" ");
     pathStripEl.scrollLeft = pathStripEl.scrollWidth;
@@ -536,10 +690,17 @@ function renderFullGrid() {
       if (val === "~") el.classList.add("mud");
       if (val === "#") el.classList.add("wall");
 
-      if (val === "C") el.innerHTML = `<div class="coin-wrap">${COIN_SVG}</div>`;
-      else if (val === "S") el.innerHTML = `<div class="start-pad">START</div>`;
-      else if (val === "~") el.innerHTML = `<span class="mud-tag">3×</span>`;
-      else el.innerHTML = "";
+      if (val === "C") {
+        el.classList.add("has-item");
+        el.innerHTML = `<div class="prism-wrap">${PRISM_SVG}</div>`;
+      } else if (val === "S") {
+        el.classList.add("has-item");
+        el.innerHTML = `<div class="origin-mark">ORIGIN</div>`;
+      } else if (val === "~") {
+        el.innerHTML = `${MUD_TOPO_SVG}<span class="mud-tag">3×</span>`;
+      } else {
+        el.innerHTML = "";
+      }
     }
   }
   placeActor(robotUcsEl, robotPos, true);
@@ -547,9 +708,11 @@ function renderFullGrid() {
   updateHUD();
 }
 
-function resetBoard(msg = "Ready! Move with Arrow Keys, or click Run AI.", keepManual = false) {
+function resetBoard(msg = "Ready. Select Slow pace to trace every single step clearly.", keepManual = false) {
   animToken++;
   isBusy = false;
+  isPaused = false;
+  releasePauseWaiters();
   isVictory = false;
   if (!keepManual) lastManualRun = null;
 
@@ -566,9 +729,9 @@ function resetBoard(msg = "Ready! Move with Arrow Keys, or click Run AI.", keepM
   stepsTaken = 0;
   totalCost = 0;
   expandedCount = "—";
-  modeBadgeEl.textContent = "READY";
+  modeBadgeEl.textContent = "IDLE";
   comparePanelEl.classList.add("hidden");
-  setPrimaryBotAppearance("MANUAL");
+  setPrimaryRoverLook("MANUAL");
   setStatus(msg, "info");
   renderFullGrid();
 }
@@ -588,24 +751,24 @@ function applyToolToCell(r, c) {
     const old = findStart(baseGrid);
     baseGrid[old.row][old.col] = ".";
     baseGrid[r][c] = "S";
-    sound.paint("S");
-    resetBoard("Moved starting position.");
+    audio.paint("S");
+    resetBoard("Origin position updated.");
     return;
   }
   if (cur === "S") {
-    sound.err();
-    setStatus("Select the 'Start' brush to move the starting pad.", "error");
+    audio.err();
+    setStatus("Select the 'Origin' brush to relocate the starting point.", "error");
     return;
   }
   if (selectedTool === "C" && cur !== "C" && countCoins(baseGrid) >= MAX_COINS) {
-    sound.err();
-    setStatus(`Limit: max ${MAX_COINS} coins allowed for instant search.`, "error");
+    audio.err();
+    setStatus(`Maximum ${MAX_COINS} targets allowed for instant state-space search.`, "error");
     return;
   }
   if (cur === selectedTool) return;
   baseGrid[r][c] = selectedTool;
-  sound.paint(selectedTool);
-  resetBoard("Map updated.");
+  audio.paint(selectedTool);
+  resetBoard("Terrain updated.");
 }
 
 function moveManual(dr, dc, forcedDir = null) {
@@ -613,7 +776,7 @@ function moveManual(dr, dc, forcedDir = null) {
   const nr = robotPos.row + dr;
   const nc = robotPos.col + dc;
   if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || baseGrid[nr][nc] === "#") {
-    sound.bump();
+    audio.bump();
     bumpActor(dr, dc);
     return;
   }
@@ -633,11 +796,11 @@ function moveManual(dr, dc, forcedDir = null) {
   if (baseGrid[nr][nc] === "C" && !collectedCoins.has(key)) {
     collectedCoins.add(key);
     cellElements[nr][nc].classList.add("collected");
-    sound.coin(collectedCoins.size);
-    spawnBurst(nr, nc, "#F59E0B", 12);
-    spawnTag(nr, nc, "+$ COIN", "coin");
+    audio.coin(collectedCoins.size);
+    spawnBurst(nr, nc, "#EAB338", 12);
+    spawnTag(nr, nc, "+1 TARGET", "coin");
   } else {
-    sound.step(isMud);
+    audio.step(isMud);
   }
 
   placeActor(robotUcsEl, robotPos, false, dr, dc);
@@ -648,51 +811,64 @@ function moveManual(dr, dc, forcedDir = null) {
   if (total > 0 && collectedCoins.size === total) {
     isVictory = true;
     lastManualRun = { steps: stepsTaken, cost: totalCost };
-    sound.win();
-    spawnBurst(nr, nc, "#059669", 18);
+    audio.win();
+    spawnBurst(nr, nc, "#0D9468", 16);
     vicStepsEl.textContent = String(stepsTaken);
     vicCostEl.textContent = String(totalCost);
     victoryOverlayEl.classList.remove("hidden");
-    setStatus(`Victory! ${stepsTaken} steps, Cost ${totalCost}. Movement locked — compare with AI!`, "success");
+    setStatus(`Cleared in ${stepsTaken} steps (Cost ${totalCost}). Movement locked — compare with AI!`, "success");
     syncControls();
   }
 }
 
-function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+// Pause-aware step timer (respects live speed changes & Pause button!)
+async function waitPace(factor, token) {
+  if (speedMs === 0) return;
+  let elapsed = 0;
+  const slice = 25;
+  while (elapsed < speedMs * factor) {
+    if (token !== animToken) return;
+    if (isPaused) {
+      await new Promise((resolve) => pauseResolvers.push(resolve));
+      if (token !== animToken) return;
+      continue;
+    }
+    if (speedMs === 0) return;
+    await new Promise((r) => setTimeout(r, slice));
+    elapsed += slice;
+  }
+}
 
-async function animateWave(visited, waveClass, delay, token) {
+async function animateWave(visited, waveClass, token) {
   const unique = [];
   const seen = new Set();
   for (const [r, c] of visited) {
     const k = `${r},${c}`;
     if (!seen.has(k)) { seen.add(k); unique.push([r, c]); }
   }
-  if (delay === 0) {
+  if (speedMs === 0) {
     for (const [r, c] of unique) cellElements[r][c].classList.add(waveClass);
     return;
   }
-  const wait = Math.max(10, Math.floor(delay * 0.35));
-  const batch = unique.length > 36 ? 2 : 1;
-  for (let i = 0; i < unique.length; i += batch) {
+
+  for (let i = 0; i < unique.length; i++) {
     if (token !== animToken) return;
-    for (let j = i; j < Math.min(i + batch, unique.length); j++) {
-      const [r, c] = unique[j];
-      cellElements[r][c].classList.add(waveClass);
-    }
-    await sleep(wait);
+    const [r, c] = unique[i];
+    cellElements[r][c].classList.add(waveClass);
+    await waitPace(0.22, token);
   }
 }
 
 async function runSingleSolver(algo) {
   if (countCoins(baseGrid) === 0) {
-    sound.err();
-    setStatus("Place at least 1 coin on the grid first.", "error");
+    audio.err();
+    setStatus("Place at least 1 target prism on the board first.", "error");
     return;
   }
 
-  resetBoard(`Running ${algo} solver...`);
+  resetBoard(`Exploring state space with ${algo}...`);
   manualTrail = [];
-  setPrimaryBotAppearance(algo);
+  setPrimaryRoverLook(algo);
   const token = ++animToken;
   isBusy = true;
   modeBadgeEl.textContent = algo;
@@ -708,7 +884,7 @@ async function runSingleSolver(algo) {
     if (token !== animToken) return;
 
     if (!res.ok) {
-      sound.err();
+      audio.err();
       setStatus(data.error || "Solver error.", "error");
       return;
     }
@@ -716,16 +892,18 @@ async function runSingleSolver(algo) {
     expandedCount = data.expanded_count;
     updateHUD();
 
-    await animateWave(data.visited_order, algo === "BFS" ? "wave-bfs" : "wave-ucs", speedMs, token);
+    await animateWave(data.visited_order, algo === "BFS" ? "wave-bfs" : "wave-ucs", token);
     if (token !== animToken) return;
 
     if (!data.found) {
-      sound.err();
-      setStatus(`${algo}: Coins are blocked by walls — no path exists!`, "error");
+      audio.err();
+      setStatus(`${algo}: Targets are walled off — no valid route exists.`, "error");
       return;
     }
 
+    setStatus(`${algo} executing route (${data.actions.length} steps)...`, "info");
     const pathArr = algo === "BFS" ? bfsPathCoords : ucsPathCoords;
+
     for (let i = 0; i < data.path.length; i++) {
       if (token !== animToken) return;
       const [r, c] = data.path[i];
@@ -746,13 +924,13 @@ async function runSingleSolver(algo) {
           cellElements[r][c].classList.add("collected");
         }
         if (speedMs > 0) {
-          if (isMud) spawnTag(r, c, "-3", "mud");
+          if (isMud) spawnTag(r, c, "-3 MUD", "mud");
           if (gotCoin) {
-            sound.coin(collectedCoins.size);
-            spawnBurst(r, c, "#F59E0B", 10);
-            spawnTag(r, c, "+$", "coin");
+            audio.coin(collectedCoins.size);
+            spawnBurst(r, c, "#EAB338", 12);
+            spawnTag(r, c, "+1 TARGET", "coin");
           } else {
-            sound.step(isMud);
+            audio.step(isMud);
           }
         }
       }
@@ -761,42 +939,36 @@ async function runSingleSolver(algo) {
         placeActor(robotUcsEl, robotPos, speedMs === 0, dr, dc);
         redrawPaths();
         updateHUD();
-        if (speedMs > 0) await sleep(speedMs);
+        await waitPace(1.0, token);
       }
     }
 
-    placeOnBoardPathLabel(
-      data.path,
-      `${algo} • ${stepsTaken} steps • Cost ${data.total_cost}`,
-      algo.toLowerCase()
-    );
+    if (token !== animToken) return;
+    placeOnBoardPathLabel(data.path, `${algo} • ${stepsTaken} steps • Cost ${data.total_cost}`, algo.toLowerCase());
 
     isVictory = true;
-    sound.win();
-    spawnBurst(robotPos.row, robotPos.col, algo === "BFS" ? "#E11D48" : "#059669", 16);
-    setStatus(`${algo} solved in ${stepsTaken} steps (Total Cost: ${data.total_cost}, Expanded: ${data.expanded_count}).`, "success");
+    audio.win();
+    spawnBurst(robotPos.row, robotPos.col, algo === "BFS" ? "#D9385E" : "#0D9468", 16);
+    setStatus(`${algo} complete — ${stepsTaken} steps | Cost ${data.total_cost} | Expanded ${data.expanded_count} nodes.`, "success");
   } catch (_) {
-    sound.err();
+    audio.err();
     setStatus("Cannot connect to Python Flask server.", "error");
   } finally {
-    if (token === animToken) { isBusy = false; syncControls(); }
+    if (token === animToken) { isBusy = false; isPaused = false; syncControls(); }
   }
 }
 
-// ============================================================================
-// Dual-Robot Simultaneous Race Mode (BFS Bot vs UCS Bot side-by-side!)
-// ============================================================================
 async function runRaceMode(keepManual = false) {
   if (countCoins(baseGrid) === 0) {
-    sound.err();
-    setStatus("Place at least 1 coin to race BFS vs UCS.", "error");
+    audio.err();
+    setStatus("Place at least 1 target prism to race BFS vs UCS.", "error");
     return;
   }
 
   const manualSnap = keepManual ? lastManualRun : null;
-  resetBoard("Racing BFS (Rose) vs UCS (Emerald) simultaneously...", keepManual);
+  resetBoard("Racing BFS (Rose) vs UCS (Emerald) — click Pause anytime to inspect.", keepManual);
   manualTrail = [];
-  setPrimaryBotAppearance("UCS");
+  setPrimaryRoverLook("UCS");
   robotBfsEl.classList.remove("hidden");
   bfsBotPos = { ...robotPos };
   placeActor(robotUcsEl, robotPos, true, 0, 0, 4, 3);
@@ -826,7 +998,7 @@ async function runRaceMode(keepManual = false) {
     if (token !== animToken) return;
 
     if (!bfsRes.ok || !ucsRes.ok) {
-      sound.err();
+      audio.err();
       setStatus(bfsData.error || ucsData.error || "Race failed.", "error");
       return;
     }
@@ -842,9 +1014,9 @@ async function runRaceMode(keepManual = false) {
 
     const verdictEl = document.getElementById("cmp-verdict");
     if (!bfsData.found || !ucsData.found) {
-      verdictEl.textContent = "No valid route — coins are blocked by walls.";
-      sound.err();
-      setStatus("Target coins are unreachable.", "error");
+      verdictEl.textContent = "Targets are unreachable — blocked by walls.";
+      audio.err();
+      setStatus("No valid path exists.", "error");
       return;
     }
 
@@ -854,7 +1026,6 @@ async function runRaceMode(keepManual = false) {
     for (let i = 0; i < maxLen; i++) {
       if (token !== animToken) return;
 
-      // Advance BFS Bot (Rose)
       if (i < bfsData.path.length) {
         const [br, bc] = bfsData.path[i];
         const bdr = i > 0 ? br - bfsBotPos.row : 0;
@@ -869,7 +1040,6 @@ async function runRaceMode(keepManual = false) {
         }
       }
 
-      // Advance UCS Bot (Emerald)
       if (i < ucsData.path.length) {
         const [ur, uc] = ucsData.path[i];
         const udr = i > 0 ? ur - robotPos.row : 0;
@@ -890,10 +1060,10 @@ async function runRaceMode(keepManual = false) {
           }
           if (speedMs > 0) {
             if (gotCoin) {
-              sound.coin(collectedCoins.size);
-              spawnBurst(ur, uc, "#F59E0B", 10);
+              audio.coin(collectedCoins.size);
+              spawnBurst(ur, uc, "#EAB338", 10);
             } else {
-              sound.step(isMud);
+              audio.step(isMud);
             }
           }
         }
@@ -905,48 +1075,38 @@ async function runRaceMode(keepManual = false) {
       if (speedMs > 0 || i === maxLen - 1) {
         redrawPaths();
         updateHUD();
-        if (speedMs > 0) await sleep(speedMs);
+        await waitPace(1.0, token);
       }
     }
 
-    // Drop unmistakable floating labels directly onto both paths!
+    if (token !== animToken) return;
     const bfsMid = bfsData.path[Math.floor(bfsData.path.length / 2)];
     const ucsMid = ucsData.path[Math.floor(ucsData.path.length / 2)];
-    const sameSpot = bfsMid && ucsMid && bfsMid[0] === ucsMid[0] && bfsMid[1] === ucsMid[1];
+    const overlap = bfsMid && ucsMid && bfsMid[0] === ucsMid[0] && bfsMid[1] === ucsMid[1];
 
-    placeOnBoardPathLabel(
-      bfsData.path,
-      `BFS • Cost ${bfsData.total_cost}`,
-      "bfs",
-      sameSpot ? -18 : 0
-    );
-    placeOnBoardPathLabel(
-      ucsData.path,
-      `UCS • Cost ${ucsData.total_cost}`,
-      "ucs",
-      sameSpot ? 18 : 0
-    );
+    placeOnBoardPathLabel(bfsData.path, `BFS • Cost ${bfsData.total_cost}`, "bfs", overlap ? -18 : 0);
+    placeOnBoardPathLabel(ucsData.path, `UCS • Cost ${ucsData.total_cost}`, "ucs", overlap ? 18 : 0);
 
     const saved = bfsData.total_cost - ucsData.total_cost;
     let verdict = saved > 0
-      ? `🏆 UCS wins! Saved ${saved} cost by avoiding mud`
-      : "🤝 Tie! Both found the exact same optimal cost";
+      ? `UCS wins — saved ${saved} cost by avoiding mud`
+      : "Tie — both strategies found equal optimal cost";
     if (manualSnap) {
       verdict = manualSnap.cost === ucsData.total_cost
-        ? `🏆 Your manual score (${manualSnap.cost}) matched optimal UCS!`
+        ? `Optimal! Your manual cost (${manualSnap.cost}) matched UCS`
         : `UCS optimal cost: ${ucsData.total_cost} (Your run: ${manualSnap.cost})`;
     }
     verdictEl.textContent = verdict;
 
     isVictory = true;
-    sound.win();
-    spawnBurst(robotPos.row, robotPos.col, "#059669", 18);
-    setStatus(`Race finished! Rose = BFS (Cost ${bfsData.total_cost}) | Green = UCS (Cost ${ucsData.total_cost}).`, "success");
+    audio.win();
+    spawnBurst(robotPos.row, robotPos.col, "#0D9468", 16);
+    setStatus(`Race complete — BFS: Cost ${bfsData.total_cost} vs UCS: Cost ${ucsData.total_cost}.`, "success");
   } catch (_) {
-    sound.err();
+    audio.err();
     setStatus("Cannot connect to Python Flask server.", "error");
   } finally {
-    if (token === animToken) { isBusy = false; syncControls(); }
+    if (token === animToken) { isBusy = false; isPaused = false; syncControls(); }
   }
 }
 
@@ -966,15 +1126,15 @@ async function requestHint() {
     });
     const data = await res.json();
     if (!res.ok || !data.found || data.path.length < 2) {
-      sound.err();
-      setStatus(data.error || "No reachable path from here!", "error");
+      audio.err();
+      setStatus(data.error || "No reachable path from current position.", "error");
       return;
     }
     const [nr, nc] = data.path[1];
     moveManual(nr - robotPos.row, nc - robotPos.col, data.actions[0]);
-    if (!isVictory) setStatus(`Hint (${algo}): Stepped ${data.actions[0]}.`, "info");
+    if (!isVictory) setStatus(`Hint (${algo}): Moved ${data.actions[0]}.`, "info");
   } catch (_) {
-    sound.err();
+    audio.err();
     setStatus("Hint request failed.", "error");
   }
 }
@@ -985,7 +1145,7 @@ async function requestHint() {
 document.querySelectorAll("[data-preset]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
-    sound.click();
+    audio.click();
     document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     loadPreset(btn.dataset.preset);
@@ -995,7 +1155,7 @@ document.querySelectorAll("[data-preset]").forEach((btn) => {
 document.querySelectorAll("[data-tool]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
-    sound.click();
+    audio.click();
     document.querySelectorAll("[data-tool]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     selectedTool = btn.dataset.tool;
@@ -1005,13 +1165,13 @@ document.querySelectorAll("[data-tool]").forEach((btn) => {
 document.querySelectorAll("[data-mode]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
-    sound.click();
+    audio.click();
     document.querySelectorAll("[data-mode]").forEach((b) => {
       b.classList.remove("active");
       b.querySelector(".mc-check").textContent = "Select";
     });
     btn.classList.add("active");
-    btn.querySelector(".mc-check").textContent = "Selected";
+    btn.querySelector(".mc-check").textContent = "Active";
     selectedMode = btn.dataset.mode;
     updateRunButtonUI();
   });
@@ -1020,7 +1180,7 @@ document.querySelectorAll("[data-mode]").forEach((btn) => {
 document.querySelectorAll("[data-speed]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
-    sound.click();
+    audio.click();
     document.querySelectorAll("[data-speed]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     speedMs = Number(btn.dataset.speed);
@@ -1029,17 +1189,17 @@ document.querySelectorAll("[data-speed]").forEach((btn) => {
 
 musicToggleBtn.addEventListener("click", () => {
   musicToggleBtn.blur();
-  musicToggleBtn.classList.toggle("active", sound.toggleMusic());
+  musicToggleBtn.classList.toggle("active", audio.toggleMusic());
 });
 
 sfxToggleBtn.addEventListener("click", () => {
   sfxToggleBtn.blur();
-  sfxToggleBtn.classList.toggle("active", sound.toggleSFX());
+  sfxToggleBtn.classList.toggle("active", audio.toggleSFX());
 });
 
 themeToggleBtn.addEventListener("click", () => {
   themeToggleBtn.blur();
-  sound.click();
+  audio.click();
   const html = document.documentElement;
   const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
   html.setAttribute("data-theme", next);
@@ -1052,18 +1212,32 @@ runBtn.addEventListener("click", () => {
   else runSingleSolver(selectedMode);
 });
 
+pauseBtn.addEventListener("click", () => {
+  pauseBtn.blur();
+  audio.click();
+  isPaused = !isPaused;
+  if (!isPaused) releasePauseWaiters();
+  setStatus(isPaused ? "Paused — inspect the board or click Resume." : "Resumed playback...", "info");
+  syncControls();
+});
+
 hintBtn.addEventListener("click", () => { hintBtn.blur(); requestHint(); });
-resetBtn.addEventListener("click", () => { resetBtn.blur(); sound.click(); resetBoard(); });
+resetBtn.addEventListener("click", () => { resetBtn.blur(); audio.click(); resetBoard(); });
 
 vicRaceBtn.addEventListener("click", () => {
   vicRaceBtn.blur();
   document.querySelector('[data-mode="RACE"]').click();
   runRaceMode(true);
 });
-vicReplayBtn.addEventListener("click", () => { vicReplayBtn.blur(); sound.click(); resetBoard(); });
-vicCloseBtn.addEventListener("click", () => { vicCloseBtn.blur(); sound.click(); victoryOverlayEl.classList.add("hidden"); });
+vicReplayBtn.addEventListener("click", () => { vicReplayBtn.blur(); audio.click(); resetBoard(); });
+vicCloseBtn.addEventListener("click", () => { vicCloseBtn.blur(); audio.click(); victoryOverlayEl.classList.add("hidden"); });
 
 document.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && isBusy) {
+    e.preventDefault();
+    pauseBtn.click();
+    return;
+  }
   if (isBusy || isVictory) return;
   const map = {
     ArrowUp: [-1, 0], w: [-1, 0], W: [-1, 0],
