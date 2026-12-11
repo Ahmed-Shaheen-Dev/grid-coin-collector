@@ -3,104 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grid Coin Collector — AI Search Visualizer</title>
+  <title>Grid Coin Collector — AI Pathfinding Studio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
     <header class="app-header">
-      <div>
-        <h1>Grid Coin Collector</h1>
-        <p class="subtitle">Interactive AI Pathfinding Visualizer (BFS vs. UCS) &amp; Manual Play</p>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="6" width="16" height="13" rx="3" />
+            <circle cx="9" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="15" cy="12" r="1.5" fill="currentColor" />
+            <path d="M12 2v4M8 2h8" />
+          </svg>
+        </div>
+        <div>
+          <h1>Grid Coin Collector</h1>
+          <p class="subtitle">AI Search Visualizer (BFS vs. UCS) &amp; Interactive Sandbox</p>
+        </div>
       </div>
+
       <div class="legend">
-        <span class="legend-item"><i class="dot floor"></i> Floor (1)</span>
-        <span class="legend-item"><i class="dot mud"></i> Mud (3)</span>
-        <span class="legend-item"><i class="dot wall"></i> Wall</span>
-        <span class="legend-item"><i class="dot visited"></i> Explored</span>
-        <span class="legend-item"><i class="dot path"></i> Optimal Path</span>
+        <span class="legend-item"><i class="swatch floor"></i> Floor (1)</span>
+        <span class="legend-item"><i class="swatch mud">3×</i> Mud (3)</span>
+        <span class="legend-item"><i class="swatch wall"></i> Wall</span>
+        <span class="legend-item"><i class="swatch visited"></i> Explored</span>
+        <span class="legend-item"><i class="swatch path"></i> Optimal Path</span>
       </div>
     </header>
 
     <main class="workspace">
       <section class="board-section">
-        <div id="grid-board" class="grid-board" aria-label="8 by 8 game grid"></div>
-        <p class="controls-hint">
-          Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move manually, or click cells to edit the map.
-        </p>
+        <div class="arena-frame">
+          <div class="col-labels" id="col-labels"></div>
+          <div class="arena-middle">
+            <div class="row-labels" id="row-labels"></div>
+            <div class="grid-stage">
+              <div id="grid-board" class="grid-board" aria-label="8 by 8 game grid"></div>
+              <div id="robot-actor" class="robot-actor" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-footer">
+          <span class="controls-hint">
+            Move with <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> • Click or drag on tiles to edit
+          </span>
+          <div id="path-strip" class="path-strip">Path: Ready</div>
+        </div>
       </section>
 
       <aside class="sidebar">
         <div class="card">
-          <h2>1. Preset Maps</h2>
+          <h2>1. Preset Scenarios</h2>
           <div class="btn-grid">
             <button class="btn secondary active" data-preset="mud_trap">Mud Trap (BFS vs UCS)</button>
             <button class="btn secondary" data-preset="dead_ends">Dead-End Corridors</button>
-            <button class="btn secondary" data-preset="maze_5">5-Coin Challenge</button>
-            <button class="btn secondary" data-preset="empty">Clear Grid</button>
+            <button class="btn secondary" data-preset="maze_5">5-Coin Labyrinth</button>
+            <button class="btn secondary" data-preset="empty">Empty Arena</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header-row">
-            <h2>2. Map Builder</h2>
+            <h2>2. Level Editor</h2>
             <span id="coin-limit-badge" class="badge">Coins: 0 / 5</span>
           </div>
           <div class="tool-grid">
-            <button class="tool-btn active" data-tool="C">💰 Coin</button>
-            <button class="tool-btn" data-tool="~">🟫 Mud (3)</button>
-            <button class="tool-btn" data-tool="#">🧱 Wall</button>
-            <button class="tool-btn" data-tool="S">🤖 Start</button>
-            <button class="tool-btn" data-tool=".">🧹 Floor</button>
+            <button class="tool-btn active" data-tool="C"><span class="tool-dot coin"></span> Coin</button>
+            <button class="tool-btn" data-tool="~"><span class="tool-dot mud"></span> Mud (3)</button>
+            <button class="tool-btn" data-tool="#"><span class="tool-dot wall"></span> Wall</button>
+            <button class="tool-btn" data-tool="S"><span class="tool-dot start"></span> Start</button>
+            <button class="tool-btn" data-tool="."><span class="tool-dot floor"></span> Erase</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>3. AI Solver</h2>
+          <h2>3. AI Search Engine</h2>
           <div class="form-row">
             <label for="algorithm-select">Algorithm</label>
             <select id="algorithm-select">
-              <option value="UCS">UCS (Lowest Terrain Cost)</option>
-              <option value="BFS">BFS (Fewest Steps)</option>
+              <option value="UCS">UCS — Lowest Terrain Cost</option>
+              <option value="BFS">BFS — Fewest Steps</option>
             </select>
           </div>
           <div class="form-row">
-            <label for="speed-select">Animation Speed</label>
+            <label for="speed-select">Playback Speed</label>
             <select id="speed-select">
-              <option value="25">Fast</option>
-              <option value="60" selected>Normal</option>
-              <option value="130">Slow (Step-by-Step)</option>
+              <option value="30">Fast (30ms)</option>
+              <option value="75" selected>Normal (75ms)</option>
+              <option value="160">Step-by-Step (160ms)</option>
             </select>
           </div>
           <div class="action-buttons">
-            <button id="solve-btn" class="btn primary">▶ Solve with AI</button>
-            <button id="hint-btn" class="btn accent">💡 Hint (1 Step)</button>
+            <button id="solve-btn" class="btn primary">▶ Run AI Solver</button>
+            <button id="hint-btn" class="btn accent">💡 Next Step Hint</button>
             <button id="reset-btn" class="btn outline">↺ Reset Run</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>4. Performance Metrics</h2>
+          <h2>4. Live Telemetry</h2>
           <div class="stats-grid">
             <div class="stat-box">
-              <span class="stat-label">Coins Collected</span>
+              <span class="stat-label">Coins</span>
               <span id="stat-coins" class="stat-value">0 / 0</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">Steps Taken</span>
+              <span class="stat-label">Steps</span>
               <span id="stat-steps" class="stat-value">0</span>
             </div>
             <div class="stat-box">
               <span class="stat-label">Total Cost</span>
-              <span id="stat-cost" class="stat-value">0</span>
+              <span id="stat-cost" class="stat-value highlight-cost">0</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">Expanded Nodes</span>
+              <span class="stat-label">Expanded</span>
               <span id="stat-expanded" class="stat-value">-</span>
             </div>
           </div>
           <div id="status-banner" class="status-banner info">
-            Ready! Move with arrow keys or run an AI algorithm.
+            Ready. Use arrow keys to play or click Run AI Solver.
           </div>
         </div>
       </aside>
@@ -110,4 +134,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-
