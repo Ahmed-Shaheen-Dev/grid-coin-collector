@@ -1,45 +1,46 @@
 ﻿const GRID_SIZE = 8;
 const MAX_COINS = 5;
-
 const DIR_ARROW = { UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→" };
 
-// Boutique Ceramic-Ivory & Gunmetal Rover SVG with Reactive Antenna LED
-const ROBOT_SVG = `
-<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none">
-  <ellipse cx="32" cy="56" rx="16" ry="3.5" fill="#000000" opacity="0.28"/>
-  <rect x="8" y="24" width="5" height="16" rx="2.5" fill="#4B5263"/>
-  <rect x="51" y="24" width="5" height="16" rx="2.5" fill="#4B5263"/>
-  <line x1="32" y1="7" x2="32" y2="14" stroke="#9AA3B8" stroke-width="2.6" stroke-linecap="round"/>
-  <circle id="robot-led" cx="32" cy="6" r="3.2" fill="#19B87C"/>
-  <rect x="13" y="13" width="38" height="39" rx="11" fill="#F6F5F1" stroke="#252A38" stroke-width="2.5"/>
-  <rect x="18" y="20" width="28" height="15" rx="5.5" fill="#12151E"/>
-  <g class="robot-eyes" id="robot-eyes">
-    <rect x="22.5" y="25" width="6.5" height="5" rx="2.2" fill="#2AD192"/>
-    <rect x="35" y="25" width="6.5" height="5" rx="2.2" fill="#2AD192"/>
-  </g>
-  <rect x="23" y="42" width="18" height="3.2" rx="1.6" fill="#D6D3C8"/>
-  <circle cx="20" cy="43.6" r="1.6" fill="#E56343"/>
-</svg>`;
+function buildBotSVG(accentColor, badgeText, badgeClass) {
+  return `
+    <span class="bot-badge ${badgeClass}">${badgeText}</span>
+    <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none">
+      <ellipse cx="32" cy="57" rx="16" ry="3.5" fill="#0F172A" opacity="0.22"/>
+      <rect x="7" y="25" width="5.5" height="15" rx="2.7" fill="${accentColor}"/>
+      <rect x="51.5" y="25" width="5.5" height="15" rx="2.7" fill="${accentColor}"/>
+      <line x1="32" y1="8" x2="32" y2="14" stroke="${accentColor}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="6.5" r="3.6" fill="${accentColor}"/>
+      <rect x="12.5" y="13.5" width="39" height="39" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+      <rect x="18" y="20.5" width="28" height="15" rx="6" fill="#0F172A"/>
+      <g class="bot-eyes">
+        <circle cx="25.5" cy="28" r="3.4" fill="${accentColor}"/>
+        <circle cx="38.5" cy="28" r="3.4" fill="${accentColor}"/>
+        <circle cx="26.6" cy="26.9" r="1.1" fill="#FFFFFF"/>
+        <circle cx="39.6" cy="26.9" r="1.1" fill="#FFFFFF"/>
+      </g>
+      <rect x="23" y="42" width="18" height="3.5" rx="1.75" fill="#CBD5E1"/>
+    </svg>`;
+}
 
-// Sculpted Brushed-Gold Coin SVG
 const COIN_SVG = `
-<svg viewBox="0 0 42 42" width="100%" height="100%">
+<svg viewBox="0 0 44 44" width="100%" height="100%">
   <defs>
-    <linearGradient id="goldFace" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FCE08B"/>
-      <stop offset="55%" stop-color="#EAB949"/>
-      <stop offset="100%" stop-color="#BA8219"/>
-    </linearGradient>
+    <radialGradient id="coinShine" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="52%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </radialGradient>
   </defs>
-  <ellipse cx="21" cy="36.5" rx="11" ry="2.2" fill="#000000" opacity="0.24"/>
-  <circle cx="21" cy="20" r="15.5" fill="url(#goldFace)" stroke="#8F610C" stroke-width="1.8"/>
-  <circle cx="21" cy="20" r="11.5" fill="none" stroke="#FFF6D6" stroke-width="1.2" opacity="0.72"/>
-  <text x="21" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#4D3204">$</text>
+  <ellipse cx="22" cy="39" rx="11" ry="2.4" fill="#0F172A" opacity="0.18"/>
+  <circle cx="22" cy="21" r="16" fill="url(#coinShine)" stroke="#92400E" stroke-width="2"/>
+  <circle cx="22" cy="21" r="11.5" fill="none" stroke="#FEF9C3" stroke-width="1.5" opacity="0.8"/>
+  <text x="22" y="26.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15" fill="#78350F">$</text>
 </svg>`;
 
 const PRESETS = {
   mud_trap: {
-    title: "MUD TRAP — BFS VS UCS",
+    title: "Mud Trap — Classic BFS vs UCS Test",
     grid: [
       ["#", "#", "#", "#", "#", "#", "#", "#"],
       ["#", "S", "~", "~", "~", "~", "C", "#"],
@@ -52,7 +53,7 @@ const PRESETS = {
     ],
   },
   dead_ends: {
-    title: "DEAD-END CORRIDORS",
+    title: "Dead-End Corridors — State Revisiting",
     grid: [
       ["#", "#", "#", "#", "#", "#", "#", "#"],
       ["#", "S", ".", ".", "#", "C", ".", "#"],
@@ -65,7 +66,7 @@ const PRESETS = {
     ],
   },
   maze_5: {
-    title: "5-COIN LABYRINTH",
+    title: "5-Coin Labyrinth — Full State Space",
     grid: [
       ["S", ".", ".", "#", "C", ".", ".", "."],
       [".", "#", ".", "#", "~", "~", "#", "."],
@@ -78,7 +79,7 @@ const PRESETS = {
     ],
   },
   empty: {
-    title: "CUSTOM SANDBOX",
+    title: "Empty Sandbox — Draw Your Own Map",
     grid: Array.from({ length: GRID_SIZE }, (_, r) =>
       Array.from({ length: GRID_SIZE }, (__, c) => (r === 0 && c === 0 ? "S" : "."))
     ),
@@ -86,100 +87,92 @@ const PRESETS = {
 };
 
 // ============================================================================
-// Interactive Web Audio Synthesizer + Warm Lo-Fi Ambient Music Engine
-// Zero external audio files — crystal clear, melodic, and lightweight
+// Audible, Rich Web Audio Engine (Guaranteed Clear Volume + Melodic Lo-Fi BGM)
 // ============================================================================
-class AudioStudio {
+class SoundEngine {
   constructor() {
-    this.sfxEnabled = true;
-    this.musicEnabled = true;
+    this.musicOn = true;
+    this.sfxOn = true;
     this.ctx = null;
-    this.masterFilter = null;
+    this.master = null;
     this.bgmTimer = null;
     this.bgmStep = 0;
-    this.stepScaleIdx = 0;
+    this.walkIdx = 0;
   }
 
-  ensureReady() {
+  unlock() {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       this.ctx = new AC();
-      this.masterFilter = this.ctx.createBiquadFilter();
-      this.masterFilter.type = "lowpass";
-      this.masterFilter.frequency.value = 2600;
-      this.masterFilter.connect(this.ctx.destination);
+      const comp = this.ctx.createDynamicsCompressor();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.65;
+      this.master.connect(comp);
+      comp.connect(this.ctx.destination);
     }
     if (this.ctx.state === "suspended") {
-      this.ctx.resume();
-    }
-    if (this.musicEnabled && !this.bgmTimer) {
+      this.ctx.resume().then(() => {
+        if (this.musicOn && !this.bgmTimer) this.startBGM();
+      });
+    } else if (this.musicOn && !this.bgmTimer) {
       this.startBGM();
     }
     return this.ctx;
   }
 
-  playVoice(freq, dur, { type = "sine", vol = 0.05, delay = 0, attack = 0.008, endFreq = null, target = "master" } = {}) {
+  note(freq, dur, { type = "sine", vol = 0.22, delay = 0, slideTo = null } = {}) {
     try {
-      const ctx = this.ensureReady();
-      if (!ctx) return;
+      const ctx = this.unlock();
+      if (!ctx || !this.master) return;
+      const t = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      const t = ctx.currentTime + delay;
 
       osc.type = type;
       osc.frequency.setValueAtTime(freq, t);
-      if (endFreq !== null) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+      if (slideTo !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
       }
 
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + attack);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
       osc.connect(gain);
-      gain.connect(target === "master" ? this.masterFilter : ctx.destination);
+      gain.connect(this.master);
       osc.start(t);
-      osc.stop(t + dur + 0.02);
+      osc.stop(t + dur + 0.03);
     } catch (_) {}
   }
 
-  // Chill 4-bar Lo-Fi Rhodes / Kalimba Loop (Fmaj7 -> G6 -> Em7 -> Am9)
+  // Cheerful, cozy Marimba / Kalimba Game Loop (clearly audible, never harsh)
   startBGM() {
-    if (this.bgmTimer || !this.musicEnabled) return;
-    const chords = [
-      { bass: 174.61, pad: [261.63, 329.63, 392.0], arp: [523.25, 659.25, 587.33, 440.0] }, // Fmaj7
-      { bass: 196.0, pad: [293.66, 329.63, 392.0], arp: [587.33, 659.25, 783.99, 587.33] }, // G6
-      { bass: 164.81, pad: [246.94, 293.66, 392.0], arp: [493.88, 587.33, 659.25, 493.88] }, // Em7
-      { bass: 220.0, pad: [261.63, 329.63, 493.88], arp: [523.25, 659.25, 493.88, 392.0] }, // Am9
+    if (this.bgmTimer || !this.musicOn) return;
+    const bars = [
+      { bass: 174.61, melody: [523.25, 0, 659.25, 587.33, 523.25, 0, 440.0, 523.25] }, // Fmaj7
+      { bass: 196.00, melody: [587.33, 0, 783.99, 659.25, 587.33, 0, 493.88, 587.33] }, // G6
+      { bass: 164.81, melody: [493.88, 0, 659.25, 587.33, 493.88, 0, 392.0, 493.88] },  // Em7
+      { bass: 220.00, melody: [523.25, 0, 659.25, 783.99, 659.25, 587.33, 523.25, 0] }, // Am7
     ];
 
-    const tick = () => {
-      if (!this.musicEnabled || !this.ctx || this.ctx.state !== "running") return;
-      const bar = Math.floor(this.bgmStep / 8) % chords.length;
+    const playTick = () => {
+      if (!this.musicOn || !this.ctx || this.ctx.state !== "running") return;
+      const bar = bars[Math.floor(this.bgmStep / 8) % bars.length];
       const beat = this.bgmStep % 8;
-      const chord = chords[bar];
 
-      // Warm sub-bass & soft pad on beat 0
-      if (beat === 0) {
-        this.playVoice(chord.bass, 2.5, { type: "sine", vol: 0.028, attack: 0.12 });
-        chord.pad.forEach((n) => {
-          this.playVoice(n, 2.4, { type: "triangle", vol: 0.011, attack: 0.2 });
-        });
+      if (beat === 0 || beat === 4) {
+        this.note(bar.bass, 0.7, { type: "triangle", vol: beat === 0 ? 0.14 : 0.09 });
       }
-
-      // Gentle kalimba pluck on selected eighth notes
-      if (beat === 0 || beat === 2 || beat === 4 || beat === 6 || beat === 7) {
-        const note = chord.arp[beat % chord.arp.length];
-        const accent = beat === 0 ? 0.02 : 0.014;
-        this.playVoice(note, 0.45, { type: "sine", vol: accent, attack: 0.01 });
+      const m = bar.melody[beat];
+      if (m > 0) {
+        this.note(m, 0.28, { type: "sine", vol: 0.11 });
       }
-
       this.bgmStep++;
     };
 
-    tick();
-    this.bgmTimer = setInterval(tick, 340);
+    this.bgmTimer = setInterval(playTick, 290);
+    playTick();
   }
 
   stopBGM() {
@@ -190,102 +183,82 @@ class AudioStudio {
   }
 
   toggleMusic() {
-    this.musicEnabled = !this.musicEnabled;
-    if (this.musicEnabled) {
-      this.ensureReady();
+    this.musicOn = !this.musicOn;
+    if (this.musicOn) {
+      this.unlock();
       this.startBGM();
+      this.note(523.25, 0.14, { type: "sine", vol: 0.18 });
     } else {
       this.stopBGM();
     }
-    return this.musicEnabled;
+    return this.musicOn;
   }
 
   toggleSFX() {
-    this.sfxEnabled = !this.sfxEnabled;
-    if (this.sfxEnabled) this.uiClick();
-    return this.sfxEnabled;
+    this.sfxOn = !this.sfxOn;
+    if (this.sfxOn) this.click();
+    return this.sfxOn;
   }
 
-  uiClick() {
-    if (!this.sfxEnabled) return;
-    this.playVoice(580, 0.032, { type: "sine", vol: 0.028, endFreq: 760 });
-  }
+  click() { if (this.sfxOn) this.note(620, 0.05, { type: "sine", vol: 0.16, slideTo: 780 }); }
 
   paint(tool) {
-    if (!this.sfxEnabled) return;
-    const freqMap = { C: 740, "~": 260, "#": 190, S: 520, ".": 410 };
-    this.playVoice(freqMap[tool] || 480, 0.045, { type: "triangle", vol: 0.032 });
+    if (!this.sfxOn) return;
+    const f = { C: 780, "~": 260, "#": 180, S: 540, ".": 420 }[tool] || 500;
+    this.note(f, 0.07, { type: "triangle", vol: 0.18 });
   }
 
   step(isMud) {
-    if (!this.sfxEnabled) return;
+    if (!this.sfxOn) return;
     if (isMud) {
-      // Soft filtered mud squelch
-      this.playVoice(165, 0.11, { type: "triangle", vol: 0.06, endFreq: 78 });
-      this.playVoice(110, 0.09, { type: "sine", vol: 0.04, delay: 0.02, endFreq: 65 });
+      this.note(170, 0.12, { type: "triangle", vol: 0.3, slideTo: 75 });
     } else {
-      // Musical pentatonic marimba walk
-      const pentatonic = [392.0, 440.0, 493.88, 523.25, 587.33, 523.25, 493.88, 440.0];
-      const f = pentatonic[this.stepScaleIdx % pentatonic.length];
-      this.stepScaleIdx++;
-      this.playVoice(f, 0.065, { type: "sine", vol: 0.035, attack: 0.005 });
+      const scale = [392, 440, 494, 523, 587, 523, 494, 440];
+      const f = scale[this.walkIdx++ % scale.length];
+      this.note(f, 0.075, { type: "sine", vol: 0.2 });
     }
   }
 
-  bump() {
-    if (!this.sfxEnabled) return;
-    this.playVoice(125, 0.085, { type: "triangle", vol: 0.055, endFreq: 58 });
+  bump() { if (this.sfxOn) this.note(135, 0.1, { type: "triangle", vol: 0.28, slideTo: 60 }); }
+
+  coin(combo = 1) {
+    if (!this.sfxOn) return;
+    const base = [659.25, 739.99, 880, 987.77, 1174.66][Math.min(4, Math.max(0, combo - 1))];
+    this.note(base, 0.14, { type: "sine", vol: 0.26, delay: 0 });
+    this.note(base * 1.5, 0.22, { type: "triangle", vol: 0.22, delay: 0.055 });
   }
 
-  coin(comboCount = 1) {
-    if (!this.sfxEnabled) return;
-    // Escalating pentatonic combo chime as coins are collected
-    const roots = [587.33, 659.25, 783.99, 880.0, 1046.5];
-    const base = roots[Math.min(roots.length - 1, Math.max(0, comboCount - 1))];
-    this.playVoice(base, 0.16, { type: "sine", vol: 0.065, delay: 0 });
-    this.playVoice(base * 1.5, 0.22, { type: "triangle", vol: 0.05, delay: 0.055 });
-  }
-
-  scan(ratio) {
-    if (!this.sfxEnabled) return;
-    const f = 330 + ratio * 380;
-    this.playVoice(f, 0.05, { type: "sine", vol: 0.015 });
-  }
-
-  victory() {
-    if (!this.sfxEnabled) return;
-    const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
-    notes.forEach((f, idx) => {
-      this.playVoice(f, 0.34, { type: "triangle", vol: 0.052, delay: idx * 0.07 });
-      this.playVoice(f * 2, 0.24, { type: "sine", vol: 0.018, delay: idx * 0.07 + 0.02 });
+  win() {
+    if (!this.sfxOn) return;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      this.note(f, 0.3, { type: "triangle", vol: 0.24, delay: i * 0.075 });
     });
   }
 
-  error() {
-    if (!this.sfxEnabled) return;
-    this.playVoice(280, 0.11, { type: "triangle", vol: 0.045, delay: 0, endFreq: 240 });
-    this.playVoice(220, 0.15, { type: "triangle", vol: 0.045, delay: 0.09, endFreq: 185 });
+  err() {
+    if (!this.sfxOn) return;
+    this.note(260, 0.12, { type: "triangle", vol: 0.24, slideTo: 180 });
   }
 }
 
-const audio = new AudioStudio();
+const sound = new SoundEngine();
 
-// Unlock audio smoothly on first user interaction
-const unlockAudioOnce = () => {
-  audio.ensureReady();
-  document.removeEventListener("pointerdown", unlockAudioOnce);
-  document.removeEventListener("keydown", unlockAudioOnce);
+const firstUnlock = () => {
+  sound.unlock();
+  document.removeEventListener("pointerdown", firstUnlock);
+  document.removeEventListener("keydown", firstUnlock);
 };
-document.addEventListener("pointerdown", unlockAudioOnce);
-document.addEventListener("keydown", unlockAudioOnce);
+document.addEventListener("pointerdown", firstUnlock);
+document.addEventListener("keydown", firstUnlock);
 
 // ============================================================================
-// Game State & Cached Geometry (Zero Layout Thrashing)
+// State & Cached Geometry
 // ============================================================================
 let baseGrid = [];
 let cellElements = [];
 let cellMetrics = [];
 let robotPos = { row: 0, col: 0 };
+let bfsBotPos = { row: 0, col: 0 };
 let collectedCoins = new Set();
 let ucsPathCoords = [];
 let bfsPathCoords = [];
@@ -295,36 +268,37 @@ let stepsTaken = 0;
 let totalCost = 0;
 let expandedCount = "—";
 let selectedTool = "C";
+let selectedMode = "UCS"; // "UCS" | "BFS" | "RACE"
+let speedMs = 70;
 let isPainting = false;
 let isBusy = false;
 let isVictory = false;
 let lastManualRun = null;
-let animationToken = 0;
+let animToken = 0;
 
 // DOM Cache
 const gridStageEl = document.getElementById("grid-stage");
 const boardEl = document.getElementById("grid-board");
 const pathSvgEl = document.getElementById("path-svg");
+const pathLabelsEl = document.getElementById("path-labels-layer");
 const fxLayerEl = document.getElementById("fx-layer");
-const robotActorEl = document.getElementById("robot-actor");
+const robotUcsEl = document.getElementById("robot-ucs");
+const robotBfsEl = document.getElementById("robot-bfs");
 const colLabelsEl = document.getElementById("col-labels");
 const rowLabelsEl = document.getElementById("row-labels");
-const arenaLedEl = document.getElementById("arena-led");
-const scenarioLabelEl = document.getElementById("scenario-label");
+const liveDotEl = document.getElementById("live-dot");
+const scenarioTitleEl = document.getElementById("scenario-title");
+const coinCountInlineEl = document.getElementById("coin-count-inline");
 const moveCountPillEl = document.getElementById("move-count-pill");
 const pathStripEl = document.getElementById("path-strip");
-const coinLimitBadge = document.getElementById("coin-limit-badge");
 const statCoinsEl = document.getElementById("stat-coins");
 const statStepsEl = document.getElementById("stat-steps");
 const statCostEl = document.getElementById("stat-cost");
 const statExpandedEl = document.getElementById("stat-expanded");
-const algoBadgeEl = document.getElementById("algo-badge");
+const modeBadgeEl = document.getElementById("mode-badge");
 const statusBannerEl = document.getElementById("status-banner");
 const statusTextEl = document.getElementById("status-text");
-const algorithmSelect = document.getElementById("algorithm-select");
-const speedSelect = document.getElementById("speed-select");
-const solveBtn = document.getElementById("solve-btn");
-const compareBtn = document.getElementById("compare-btn");
+const runBtn = document.getElementById("run-btn");
 const hintBtn = document.getElementById("hint-btn");
 const resetBtn = document.getElementById("reset-btn");
 const musicToggleBtn = document.getElementById("music-toggle");
@@ -334,167 +308,159 @@ const comparePanelEl = document.getElementById("compare-panel");
 const victoryOverlayEl = document.getElementById("victory-overlay");
 const vicStepsEl = document.getElementById("vic-steps");
 const vicCostEl = document.getElementById("vic-cost");
-const vicCompareBtn = document.getElementById("vic-compare-btn");
+const vicRaceBtn = document.getElementById("vic-race-btn");
 const vicReplayBtn = document.getElementById("vic-replay-btn");
 const vicCloseBtn = document.getElementById("vic-close-btn");
 
-let robotEyesEl = null;
-let robotLedEl = null;
-
-function initArenaDOM() {
+function initDOM() {
   colLabelsEl.innerHTML = "";
   rowLabelsEl.innerHTML = "";
   boardEl.innerHTML = "";
   cellElements = [];
 
   for (let i = 0; i < GRID_SIZE; i++) {
-    const cSpan = document.createElement("span");
-    cSpan.textContent = String(i);
-    colLabelsEl.appendChild(cSpan);
-
-    const rSpan = document.createElement("span");
-    rSpan.textContent = String(i);
-    rowLabelsEl.appendChild(rSpan);
+    const c = document.createElement("span"); c.textContent = String(i); colLabelsEl.appendChild(c);
+    const r = document.createElement("span"); r.textContent = String(i); rowLabelsEl.appendChild(r);
   }
 
   for (let r = 0; r < GRID_SIZE; r++) {
     const rowArr = [];
     for (let c = 0; c < GRID_SIZE; c++) {
-      const cellEl = document.createElement("div");
-      cellEl.className = "cell";
-      cellEl.addEventListener("mousedown", (e) => {
+      const el = document.createElement("div");
+      el.className = "cell";
+      el.addEventListener("mousedown", (e) => {
         e.preventDefault();
         isPainting = true;
         applyToolToCell(r, c);
       });
-      cellEl.addEventListener("mouseenter", () => {
+      el.addEventListener("mouseenter", () => {
         if (isPainting && selectedTool !== "S") applyToolToCell(r, c);
       });
-      boardEl.appendChild(cellEl);
-      rowArr.push(cellEl);
+      boardEl.appendChild(el);
+      rowArr.push(el);
     }
     cellElements.push(rowArr);
   }
 
-  robotActorEl.innerHTML = ROBOT_SVG;
-  robotEyesEl = document.getElementById("robot-eyes");
-  robotLedEl = document.getElementById("robot-led");
+  robotUcsEl.innerHTML = buildBotSVG("#059669", "YOU", "you");
+  robotBfsEl.innerHTML = buildBotSVG("#E11D48", "BFS", "bfs");
 
-  const stopPaint = () => { isPainting = false; };
-  window.addEventListener("mouseup", stopPaint);
-  window.addEventListener("blur", stopPaint);
+  const endPaint = () => { isPainting = false; };
+  window.addEventListener("mouseup", endPaint);
+  window.addEventListener("blur", endPaint);
 
   const ro = new ResizeObserver(() => {
-    measureGridMetrics();
-    placeRobot(true);
-    redrawSvgPaths();
+    measureGrid();
+    placeActor(robotUcsEl, robotPos, true);
+    placeActor(robotBfsEl, bfsBotPos, true);
+    redrawPaths();
   });
   ro.observe(gridStageEl);
 }
 
-function measureGridMetrics() {
-  const stageRect = gridStageEl.getBoundingClientRect();
-  if (stageRect.width === 0) return;
-  pathSvgEl.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
-
+function measureGrid() {
+  const sRect = gridStageEl.getBoundingClientRect();
+  if (sRect.width === 0) return;
+  pathSvgEl.setAttribute("viewBox", `0 0 ${sRect.width} ${sRect.height}`);
   cellMetrics = [];
   for (let r = 0; r < GRID_SIZE; r++) {
     const rowM = [];
     for (let c = 0; c < GRID_SIZE; c++) {
-      const rect = cellElements[r][c].getBoundingClientRect();
-      const left = rect.left - stageRect.left;
-      const top = rect.top - stageRect.top;
-      rowM.push({
-        left,
-        top,
-        width: rect.width,
-        height: rect.height,
-        cx: left + rect.width / 2,
-        cy: top + rect.height / 2,
-      });
+      const cr = cellElements[r][c].getBoundingClientRect();
+      const left = cr.left - sRect.left;
+      const top = cr.top - sRect.top;
+      rowM.push({ left, top, w: cr.width, h: cr.height, cx: left + cr.width / 2, cy: top + cr.height / 2 });
     }
     cellMetrics.push(rowM);
   }
 }
 
-function setRobotLed(color) {
-  if (robotLedEl) robotLedEl.setAttribute("fill", color);
-}
-
-function placeRobot(instant = false, dr = 0, dc = 0) {
-  if (!cellMetrics.length) return;
-  const m = cellMetrics[robotPos.row][robotPos.col];
-  robotActorEl.classList.toggle("instant", instant);
-  robotActorEl.style.width = `${m.width}px`;
-  robotActorEl.style.height = `${m.height}px`;
-  robotActorEl.style.transform = `translate3d(${m.left}px, ${m.top}px, 0)`;
-
-  if (robotEyesEl) {
-    robotEyesEl.style.transform = `translate3d(${dc * 2.5}px, ${dr * 2}px, 0)`;
+function setPrimaryBotAppearance(mode) {
+  if (mode === "BFS") {
+    robotUcsEl.innerHTML = buildBotSVG("#E11D48", "BFS", "bfs");
+  } else if (mode === "UCS" || mode === "RACE") {
+    robotUcsEl.innerHTML = buildBotSVG("#059669", "UCS", "ucs");
+  } else {
+    robotUcsEl.innerHTML = buildBotSVG("#4F46E5", "YOU", "you");
   }
 }
 
-function bumpRobot(dr, dc) {
+function placeActor(actorEl, pos, instant = false, dr = 0, dc = 0, offsetX = 0, offsetY = 0) {
   if (!cellMetrics.length) return;
-  const m = cellMetrics[robotPos.row][robotPos.col];
-  setRobotLed("#E56343");
-  robotActorEl.classList.remove("instant");
-  robotActorEl.style.transform = `translate3d(${m.left + dc * 6}px, ${m.top + dr * 6}px, 0)`;
-  setTimeout(() => {
-    placeRobot(false, dr, dc);
-    setRobotLed("#19B87C");
-  }, 95);
+  const m = cellMetrics[pos.row][pos.col];
+  actorEl.classList.toggle("instant", instant);
+  actorEl.style.width = `${m.w}px`;
+  actorEl.style.height = `${m.h}px`;
+  actorEl.style.transform = `translate3d(${m.left + offsetX}px, ${m.top + offsetY}px, 0)`;
+  const eyes = actorEl.querySelector(".bot-eyes");
+  if (eyes) eyes.style.transform = `translate3d(${dc * 2.5}px, ${dr * 2}px, 0)`;
 }
 
-function redrawSvgPaths() {
+function bumpActor(dr, dc) {
+  if (!cellMetrics.length) return;
+  const m = cellMetrics[robotPos.row][robotPos.col];
+  robotUcsEl.classList.remove("instant");
+  robotUcsEl.style.transform = `translate3d(${m.left + dc * 6}px, ${m.top + dr * 6}px, 0)`;
+  setTimeout(() => placeActor(robotUcsEl, robotPos, false, dr, dc), 90);
+}
+
+function redrawPaths() {
   if (!cellMetrics.length) return;
   pathSvgEl.innerHTML = "";
-
   const both = bfsPathCoords.length > 1 && ucsPathCoords.length > 1;
-  const drawLine = (coords, cls, offset) => {
+  const draw = (coords, cls, off) => {
     if (coords.length < 2) return;
-    const pts = coords
-      .map(([r, c]) => {
-        const m = cellMetrics[r][c];
-        return `${(m.cx + offset).toFixed(1)},${(m.cy + offset).toFixed(1)}`;
-      })
-      .join(" ");
+    const pts = coords.map(([r, c]) => {
+      const m = cellMetrics[r][c];
+      return `${(m.cx + off).toFixed(1)},${(m.cy + off).toFixed(1)}`;
+    }).join(" ");
     const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
     poly.setAttribute("points", pts);
     poly.setAttribute("class", cls);
     pathSvgEl.appendChild(poly);
   };
-
-  drawLine(bfsPathCoords, "beam-bfs", both ? -3.5 : 0);
-  drawLine(ucsPathCoords, "beam-ucs", both ? 3.5 : 0);
+  draw(bfsPathCoords, "beam-bfs", both ? -3.5 : 0);
+  draw(ucsPathCoords, "beam-ucs", both ? 3.5 : 0);
   if (!both && bfsPathCoords.length === 0 && ucsPathCoords.length === 0) {
-    drawLine(manualTrail, "beam-manual", 0);
+    draw(manualTrail, "beam-manual", 0);
   }
 }
 
-function spawnParticles(r, c, color, count = 10) {
+function placeOnBoardPathLabel(coords, text, kind, yOffset = 0) {
+  if (!coords.length || !cellMetrics.length) return;
+  const mid = coords[Math.floor(coords.length / 2)];
+  const m = cellMetrics[mid[0]][mid[1]];
+  const pill = document.createElement("div");
+  pill.className = `path-pill ${kind}`;
+  pill.textContent = text;
+  pill.style.left = `${m.cx}px`;
+  pill.style.top = `${m.cy + yOffset}px`;
+  pathLabelsEl.appendChild(pill);
+}
+
+function spawnBurst(r, c, color, count = 10) {
   if (!cellMetrics.length) return;
   const m = cellMetrics[r][c];
   for (let i = 0; i < count; i++) {
     const p = document.createElement("span");
     p.className = "particle";
-    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-    const dist = 16 + Math.random() * 20;
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const d = 16 + Math.random() * 20;
     p.style.left = `${m.cx}px`;
     p.style.top = `${m.cy}px`;
     p.style.background = color;
-    p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-    p.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+    p.style.setProperty("--tx", `${Math.cos(a) * d}px`);
+    p.style.setProperty("--ty", `${Math.sin(a) * d}px`);
     fxLayerEl.appendChild(p);
     setTimeout(() => p.remove(), 520);
   }
 }
 
-function spawnPopup(r, c, text, kind) {
+function spawnTag(r, c, text, kind) {
   if (!cellMetrics.length) return;
   const m = cellMetrics[r][c];
   const el = document.createElement("div");
-  el.className = `float-popup ${kind}`;
+  el.className = `float-tag ${kind}`;
   el.textContent = text;
   el.style.left = `${m.cx}px`;
   el.style.top = `${m.cy}px`;
@@ -502,93 +468,96 @@ function spawnPopup(r, c, text, kind) {
   setTimeout(() => el.remove(), 700);
 }
 
-function cloneGrid(grid) { return grid.map((row) => [...row]); }
+function cloneGrid(g) { return g.map((r) => [...r]); }
 
-function findStartPosition(grid) {
+function findStart(g) {
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
-      if (grid[r][c] === "S") return { row: r, col: c };
+      if (g[r][c] === "S") return { row: r, col: c };
     }
   }
   return { row: 0, col: 0 };
 }
 
-function countTotalCoins(grid) {
-  let count = 0;
-  for (let r = 0; r < GRID_SIZE; r++) {
-    for (let c = 0; c < GRID_SIZE; c++) {
-      if (grid[r][c] === "C") count++;
-    }
+function countCoins(g) {
+  let n = 0;
+  for (let r = 0; r < GRID_SIZE; r++) for (let c = 0; c < GRID_SIZE; c++) if (g[r][c] === "C") n++;
+  return n;
+}
+
+function setStatus(msg, type = "info") {
+  statusTextEl.textContent = msg;
+  statusBannerEl.className = `toast ${type}`;
+}
+
+function updateRunButtonUI() {
+  runBtn.className = "btn btn-primary btn-full";
+  if (selectedMode === "UCS") {
+    runBtn.textContent = "▶ Run UCS (Lowest Cost)";
+  } else if (selectedMode === "BFS") {
+    runBtn.textContent = "▶ Run BFS (Fewest Steps)";
+    runBtn.classList.add("mode-bfs");
+  } else {
+    runBtn.textContent = "⚔️ Race BFS vs UCS Live";
+    runBtn.classList.add("mode-race");
   }
-  return count;
 }
 
-function setStatus(message, type = "info") {
-  statusTextEl.textContent = message;
-  statusBannerEl.className = `status-bar ${type}`;
-}
-
-function syncButtonStates() {
-  solveBtn.disabled = isBusy;
-  compareBtn.disabled = isBusy;
-  hintBtn.disabled = isBusy || isVictory || countTotalCoins(baseGrid) === 0;
-  arenaLedEl.className = "meta-dot" + (isBusy ? " busy" : isVictory ? " won" : "");
+function syncControls() {
+  runBtn.disabled = isBusy;
+  hintBtn.disabled = isBusy || isVictory || countCoins(baseGrid) === 0;
+  liveDotEl.className = "live-dot" + (isBusy ? " busy" : isVictory ? " won" : "");
 }
 
 function updateHUD() {
-  const totalCoins = countTotalCoins(baseGrid);
-  coinLimitBadge.textContent = `COINS ${totalCoins}/${MAX_COINS}`;
-  statCoinsEl.textContent = `${collectedCoins.size}/${totalCoins}`;
+  const total = countCoins(baseGrid);
+  coinCountInlineEl.textContent = `${total}/${MAX_COINS}`;
+  statCoinsEl.textContent = `${collectedCoins.size}/${total}`;
   statStepsEl.textContent = String(stepsTaken);
   statCostEl.textContent = String(totalCost);
   statExpandedEl.textContent = String(expandedCount);
 
   moveCountPillEl.textContent = `${actionHistory.length} MOVES`;
   if (actionHistory.length === 0) {
-    pathStripEl.textContent = "Ready — move with arrow keys or launch AI solver";
+    pathStripEl.textContent = "Use Arrow Keys or WASD to play manually, or run AI on the right →";
   } else {
     pathStripEl.textContent = actionHistory.map((a) => DIR_ARROW[a] || a).join(" ");
     pathStripEl.scrollLeft = pathStripEl.scrollWidth;
   }
-  syncButtonStates();
+  syncControls();
 }
 
 function renderFullGrid() {
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
       const val = baseGrid[r][c];
-      const cellEl = cellElements[r][c];
-      cellEl.className = "cell";
-      if (val === "~") cellEl.classList.add("mud");
-      if (val === "#") cellEl.classList.add("wall");
+      const el = cellElements[r][c];
+      el.className = "cell";
+      if (val === "~") el.classList.add("mud");
+      if (val === "#") el.classList.add("wall");
 
-      if (val === "C") {
-        cellEl.classList.add("has-content");
-        cellEl.innerHTML = `<div class="coin-wrap">${COIN_SVG}</div>`;
-      } else if (val === "S") {
-        cellEl.classList.add("has-content");
-        cellEl.innerHTML = `<div class="start-pad">START</div>`;
-      } else if (val === "~") {
-        cellEl.innerHTML = `<span class="mud-tag">3×</span>`;
-      } else {
-        cellEl.innerHTML = "";
-      }
+      if (val === "C") el.innerHTML = `<div class="coin-wrap">${COIN_SVG}</div>`;
+      else if (val === "S") el.innerHTML = `<div class="start-pad">START</div>`;
+      else if (val === "~") el.innerHTML = `<span class="mud-tag">3×</span>`;
+      else el.innerHTML = "";
     }
   }
-  setRobotLed("#19B87C");
-  placeRobot(true);
-  redrawSvgPaths();
+  placeActor(robotUcsEl, robotPos, true);
+  redrawPaths();
   updateHUD();
 }
 
-function resetRunState(message = "Ready. Move manually or click Compare BFS / UCS.", preserveManualScore = false) {
-  animationToken++;
+function resetBoard(msg = "Ready! Move with Arrow Keys, or click Run AI.", keepManual = false) {
+  animToken++;
   isBusy = false;
   isVictory = false;
-  if (!preserveManualScore) lastManualRun = null;
+  if (!keepManual) lastManualRun = null;
 
   victoryOverlayEl.classList.add("hidden");
-  robotPos = findStartPosition(baseGrid);
+  robotBfsEl.classList.add("hidden");
+  pathLabelsEl.innerHTML = "";
+  robotPos = findStart(baseGrid);
+  bfsBotPos = { ...robotPos };
   collectedCoins.clear();
   ucsPathCoords = [];
   bfsPathCoords = [];
@@ -597,228 +566,149 @@ function resetRunState(message = "Ready. Move manually or click Compare BFS / UC
   stepsTaken = 0;
   totalCost = 0;
   expandedCount = "—";
-  algoBadgeEl.textContent = "IDLE";
+  modeBadgeEl.textContent = "READY";
   comparePanelEl.classList.add("hidden");
-  setStatus(message, "info");
+  setPrimaryBotAppearance("MANUAL");
+  setStatus(msg, "info");
   renderFullGrid();
 }
 
-function loadPreset(presetKey) {
-  const preset = PRESETS[presetKey];
-  baseGrid = cloneGrid(preset.grid);
-  scenarioLabelEl.textContent = preset.title;
-  resetRunState(`Loaded scenario: ${preset.title}.`);
+function loadPreset(key) {
+  const p = PRESETS[key];
+  baseGrid = cloneGrid(p.grid);
+  scenarioTitleEl.textContent = p.title;
+  resetBoard(`Loaded: ${p.title}`);
 }
 
 function applyToolToCell(r, c) {
   if (isBusy) return;
-  const currentVal = baseGrid[r][c];
-
+  const cur = baseGrid[r][c];
   if (selectedTool === "S") {
-    if (currentVal === "S") return;
-    const old = findStartPosition(baseGrid);
+    if (cur === "S") return;
+    const old = findStart(baseGrid);
     baseGrid[old.row][old.col] = ".";
     baseGrid[r][c] = "S";
-    audio.paint("S");
-    resetRunState("Start position relocated.");
+    sound.paint("S");
+    resetBoard("Moved starting position.");
     return;
   }
-
-  if (currentVal === "S") {
-    audio.error();
-    setStatus("Select the 'Start' brush first to move the starting pad.", "error");
+  if (cur === "S") {
+    sound.err();
+    setStatus("Select the 'Start' brush to move the starting pad.", "error");
     return;
   }
-
-  if (selectedTool === "C" && currentVal !== "C" && countTotalCoins(baseGrid) >= MAX_COINS) {
-    audio.error();
-    setStatus(`Max ${MAX_COINS} coins allowed to keep state-space search instantaneous.`, "error");
+  if (selectedTool === "C" && cur !== "C" && countCoins(baseGrid) >= MAX_COINS) {
+    sound.err();
+    setStatus(`Limit: max ${MAX_COINS} coins allowed for instant search.`, "error");
     return;
   }
-
-  if (baseGrid[r][c] === selectedTool) return;
+  if (cur === selectedTool) return;
   baseGrid[r][c] = selectedTool;
-  audio.paint(selectedTool);
-  resetRunState("Arena edited.");
+  sound.paint(selectedTool);
+  resetBoard("Map updated.");
 }
 
-function triggerManualVictory() {
-  isVictory = true;
-  lastManualRun = { steps: stepsTaken, cost: totalCost };
-  setRobotLed("#EAB949");
-  audio.victory();
-  spawnParticles(robotPos.row, robotPos.col, "#19B87C", 18);
-  spawnParticles(robotPos.row, robotPos.col, "#EAB949", 10);
-
-  vicStepsEl.textContent = String(stepsTaken);
-  vicCostEl.textContent = String(totalCost);
-  victoryOverlayEl.classList.remove("hidden");
-
-  setStatus(`Stage cleared in ${stepsTaken} steps (Cost ${totalCost})! Movement locked — compare with AI or reset.`, "success");
-  syncButtonStates();
-}
-
-function moveRobotManually(dr, dc, forcedLabel = null) {
-  // Strictly block movement while AI is running or after winning
+function moveManual(dr, dc, forcedDir = null) {
   if (isBusy || isVictory) return;
-
-  const newR = robotPos.row + dr;
-  const newC = robotPos.col + dc;
-  if (newR < 0 || newR >= GRID_SIZE || newC < 0 || newC >= GRID_SIZE || baseGrid[newR][newC] === "#") {
-    audio.bump();
-    bumpRobot(dr, dc);
+  const nr = robotPos.row + dr;
+  const nc = robotPos.col + dc;
+  if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || baseGrid[nr][nc] === "#") {
+    sound.bump();
+    bumpActor(dr, dc);
     return;
   }
 
-  const dir = forcedLabel || (dr === -1 ? "UP" : dr === 1 ? "DOWN" : dc === -1 ? "LEFT" : "RIGHT");
-  robotPos = { row: newR, col: newC };
-  stepsTaken += 1;
-  const isMud = baseGrid[newR][newC] === "~";
+  const dir = forcedDir || (dr === -1 ? "UP" : dr === 1 ? "DOWN" : dc === -1 ? "LEFT" : "RIGHT");
+  robotPos = { row: nr, col: nc };
+  stepsTaken++;
+  const isMud = baseGrid[nr][nc] === "~";
   totalCost += isMud ? 3 : 1;
   actionHistory.push(dir);
-  manualTrail.push([newR, newC]);
-  algoBadgeEl.textContent = "MANUAL";
+  manualTrail.push([nr, nc]);
+  modeBadgeEl.textContent = "MANUAL";
 
-  if (isMud) {
-    setRobotLed("#E56343");
-    spawnPopup(newR, newC, "-3 MUD", "mud");
-  } else {
-    setRobotLed("#19B87C");
-  }
+  if (isMud) spawnTag(nr, nc, "-3 MUD", "mud");
 
-  const key = `${newR},${newC}`;
-  if (baseGrid[newR][newC] === "C" && !collectedCoins.has(key)) {
+  const key = `${nr},${nc}`;
+  if (baseGrid[nr][nc] === "C" && !collectedCoins.has(key)) {
     collectedCoins.add(key);
-    cellElements[newR][newC].classList.add("collected");
-    setRobotLed("#EAB949");
-    audio.coin(collectedCoins.size);
-    spawnParticles(newR, newC, "#EAB949", 12);
-    spawnPopup(newR, newC, "+$ COIN", "coin");
+    cellElements[nr][nc].classList.add("collected");
+    sound.coin(collectedCoins.size);
+    spawnBurst(nr, nc, "#F59E0B", 12);
+    spawnTag(nr, nc, "+$ COIN", "coin");
   } else {
-    audio.step(isMud);
+    sound.step(isMud);
   }
 
-  placeRobot(false, dr, dc);
-  redrawSvgPaths();
+  placeActor(robotUcsEl, robotPos, false, dr, dc);
+  redrawPaths();
   updateHUD();
 
-  const totalCoins = countTotalCoins(baseGrid);
-  if (totalCoins > 0 && collectedCoins.size === totalCoins) {
-    triggerManualVictory();
+  const total = countCoins(baseGrid);
+  if (total > 0 && collectedCoins.size === total) {
+    isVictory = true;
+    lastManualRun = { steps: stepsTaken, cost: totalCost };
+    sound.win();
+    spawnBurst(nr, nc, "#059669", 18);
+    vicStepsEl.textContent = String(stepsTaken);
+    vicCostEl.textContent = String(totalCost);
+    victoryOverlayEl.classList.remove("hidden");
+    setStatus(`Victory! ${stepsTaken} steps, Cost ${totalCost}. Movement locked — compare with AI!`, "success");
+    syncControls();
   }
 }
 
-function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
-async function animateWavefront(visitedOrder, delay, token) {
-  const uniqueTiles = [];
+async function animateWave(visited, waveClass, delay, token) {
+  const unique = [];
   const seen = new Set();
-  for (const [r, c] of visitedOrder) {
+  for (const [r, c] of visited) {
     const k = `${r},${c}`;
-    if (!seen.has(k)) {
-      seen.add(k);
-      uniqueTiles.push([r, c]);
-    }
+    if (!seen.has(k)) { seen.add(k); unique.push([r, c]); }
   }
-
   if (delay === 0) {
-    for (const [r, c] of uniqueTiles) cellElements[r][c].classList.add("visited");
+    for (const [r, c] of unique) cellElements[r][c].classList.add(waveClass);
     return;
   }
-
-  const stepDelay = Math.max(9, Math.floor(delay * 0.34));
-  const batchSize = uniqueTiles.length > 36 ? 2 : 1;
-  for (let i = 0; i < uniqueTiles.length; i += batchSize) {
-    if (token !== animationToken) return;
-    for (let j = i; j < Math.min(i + batchSize, uniqueTiles.length); j++) {
-      const [r, c] = uniqueTiles[j];
-      cellElements[r][c].classList.add("visited");
+  const wait = Math.max(10, Math.floor(delay * 0.35));
+  const batch = unique.length > 36 ? 2 : 1;
+  for (let i = 0; i < unique.length; i += batch) {
+    if (token !== animToken) return;
+    for (let j = i; j < Math.min(i + batch, unique.length); j++) {
+      const [r, c] = unique[j];
+      cellElements[r][c].classList.add(waveClass);
     }
-    if (i % 4 === 0) audio.scan(i / Math.max(1, uniqueTiles.length));
-    await sleep(stepDelay);
+    await sleep(wait);
   }
 }
 
-async function animateRobotPath(path, actions, targetCoords, pathClass, delay, token) {
-  for (let i = 0; i < path.length; i++) {
-    if (token !== animationToken) return;
-    const [r, c] = path[i];
-    const dr = i > 0 ? r - robotPos.row : 0;
-    const dc = i > 0 ? c - robotPos.col : 0;
-
-    targetCoords.push([r, c]);
-    cellElements[r][c].classList.add(pathClass);
-    robotPos = { row: r, col: c };
-
-    if (i > 0) {
-      stepsTaken = i;
-      const isMud = baseGrid[r][c] === "~";
-      totalCost += isMud ? 3 : 1;
-      actionHistory.push(actions[i - 1]);
-
-      const key = `${r},${c}`;
-      const grabbedCoin = baseGrid[r][c] === "C" && !collectedCoins.has(key);
-      if (grabbedCoin) {
-        collectedCoins.add(key);
-        cellElements[r][c].classList.add("collected");
-      }
-
-      if (delay > 0) {
-        if (isMud) {
-          setRobotLed("#E56343");
-          spawnPopup(r, c, "-3", "mud");
-        } else {
-          setRobotLed("#19B87C");
-        }
-        if (grabbedCoin) {
-          setRobotLed("#EAB949");
-          audio.coin(collectedCoins.size);
-          spawnParticles(r, c, "#EAB949", 10);
-          spawnPopup(r, c, "+$", "coin");
-        } else {
-          audio.step(isMud);
-        }
-      }
-    }
-
-    if (delay > 0 || i === path.length - 1) {
-      placeRobot(delay === 0, dr, dc);
-      redrawSvgPaths();
-      updateHUD();
-      if (delay > 0) await sleep(delay);
-    }
-  }
-}
-
-async function runAISolver() {
-  if (countTotalCoins(baseGrid) === 0) {
-    audio.error();
+async function runSingleSolver(algo) {
+  if (countCoins(baseGrid) === 0) {
+    sound.err();
     setStatus("Place at least 1 coin on the grid first.", "error");
     return;
   }
 
-  resetRunState();
+  resetBoard(`Running ${algo} solver...`);
   manualTrail = [];
-  const token = ++animationToken;
+  setPrimaryBotAppearance(algo);
+  const token = ++animToken;
   isBusy = true;
-  syncButtonStates();
-
-  const algorithm = algorithmSelect.value;
-  const delay = Number(speedSelect.value);
-  algoBadgeEl.textContent = algorithm;
-  setStatus(`Solving with ${algorithm}...`, "info");
+  modeBadgeEl.textContent = algo;
+  syncControls();
 
   try {
     const res = await fetch("/api/solve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ grid: baseGrid, algorithm }),
+      body: JSON.stringify({ grid: baseGrid, algorithm: algo }),
     });
     const data = await res.json();
-    if (token !== animationToken) return;
+    if (token !== animToken) return;
 
     if (!res.ok) {
-      audio.error();
+      sound.err();
       setStatus(data.error || "Solver error.", "error");
       return;
     }
@@ -826,52 +716,96 @@ async function runAISolver() {
     expandedCount = data.expanded_count;
     updateHUD();
 
-    await animateWavefront(data.visited_order, delay, token);
-    if (token !== animationToken) return;
+    await animateWave(data.visited_order, algo === "BFS" ? "wave-bfs" : "wave-ucs", speedMs, token);
+    if (token !== animToken) return;
 
     if (!data.found) {
-      audio.error();
-      setStatus(`${algorithm}: No valid path exists to collect all coins.`, "error");
+      sound.err();
+      setStatus(`${algo}: Coins are blocked by walls — no path exists!`, "error");
       return;
     }
 
-    const coordsArr = algorithm === "BFS" ? bfsPathCoords : ucsPathCoords;
-    const pClass = algorithm === "BFS" ? "path-bfs" : "path-ucs";
-    await animateRobotPath(data.path, data.actions, coordsArr, pClass, delay, token);
-    if (token !== animationToken) return;
+    const pathArr = algo === "BFS" ? bfsPathCoords : ucsPathCoords;
+    for (let i = 0; i < data.path.length; i++) {
+      if (token !== animToken) return;
+      const [r, c] = data.path[i];
+      const dr = i > 0 ? r - robotPos.row : 0;
+      const dc = i > 0 ? c - robotPos.col : 0;
+      pathArr.push([r, c]);
+      robotPos = { row: r, col: c };
+
+      if (i > 0) {
+        stepsTaken = i;
+        const isMud = baseGrid[r][c] === "~";
+        totalCost += isMud ? 3 : 1;
+        actionHistory.push(data.actions[i - 1]);
+        const key = `${r},${c}`;
+        const gotCoin = baseGrid[r][c] === "C" && !collectedCoins.has(key);
+        if (gotCoin) {
+          collectedCoins.add(key);
+          cellElements[r][c].classList.add("collected");
+        }
+        if (speedMs > 0) {
+          if (isMud) spawnTag(r, c, "-3", "mud");
+          if (gotCoin) {
+            sound.coin(collectedCoins.size);
+            spawnBurst(r, c, "#F59E0B", 10);
+            spawnTag(r, c, "+$", "coin");
+          } else {
+            sound.step(isMud);
+          }
+        }
+      }
+
+      if (speedMs > 0 || i === data.path.length - 1) {
+        placeActor(robotUcsEl, robotPos, speedMs === 0, dr, dc);
+        redrawPaths();
+        updateHUD();
+        if (speedMs > 0) await sleep(speedMs);
+      }
+    }
+
+    placeOnBoardPathLabel(
+      data.path,
+      `${algo} • ${stepsTaken} steps • Cost ${data.total_cost}`,
+      algo.toLowerCase()
+    );
 
     isVictory = true;
-    setRobotLed("#EAB949");
-    audio.victory();
-    spawnParticles(robotPos.row, robotPos.col, "#19B87C", 16);
-    setStatus(`${algorithm} finished — ${stepsTaken} steps, Cost ${data.total_cost}, ${data.expanded_count} nodes.`, "success");
+    sound.win();
+    spawnBurst(robotPos.row, robotPos.col, algo === "BFS" ? "#E11D48" : "#059669", 16);
+    setStatus(`${algo} solved in ${stepsTaken} steps (Total Cost: ${data.total_cost}, Expanded: ${data.expanded_count}).`, "success");
   } catch (_) {
-    audio.error();
-    setStatus("Cannot connect to Flask server.", "error");
+    sound.err();
+    setStatus("Cannot connect to Python Flask server.", "error");
   } finally {
-    if (token === animationToken) {
-      isBusy = false;
-      syncButtonStates();
-    }
+    if (token === animToken) { isBusy = false; syncControls(); }
   }
 }
 
-async function runCompareMode(keepManualScore = false) {
-  if (countTotalCoins(baseGrid) === 0) {
-    audio.error();
-    setStatus("Place at least 1 coin to compare BFS vs UCS.", "error");
+// ============================================================================
+// Dual-Robot Simultaneous Race Mode (BFS Bot vs UCS Bot side-by-side!)
+// ============================================================================
+async function runRaceMode(keepManual = false) {
+  if (countCoins(baseGrid) === 0) {
+    sound.err();
+    setStatus("Place at least 1 coin to race BFS vs UCS.", "error");
     return;
   }
 
-  const manualSnap = keepManualScore ? lastManualRun : null;
-  resetRunState("Computing BFS and UCS simultaneously...", keepManualScore);
+  const manualSnap = keepManual ? lastManualRun : null;
+  resetBoard("Racing BFS (Rose) vs UCS (Emerald) simultaneously...", keepManual);
   manualTrail = [];
-  const token = ++animationToken;
-  isBusy = true;
-  syncButtonStates();
+  setPrimaryBotAppearance("UCS");
+  robotBfsEl.classList.remove("hidden");
+  bfsBotPos = { ...robotPos };
+  placeActor(robotUcsEl, robotPos, true, 0, 0, 4, 3);
+  placeActor(robotBfsEl, bfsBotPos, true, 0, 0, -4, -3);
 
-  const delay = Number(speedSelect.value);
-  algoBadgeEl.textContent = "BFS vs UCS";
+  const token = ++animToken;
+  isBusy = true;
+  modeBadgeEl.textContent = "BFS vs UCS";
+  syncControls();
 
   try {
     const [bfsRes, ucsRes] = await Promise.all([
@@ -889,11 +823,11 @@ async function runCompareMode(keepManualScore = false) {
 
     const bfsData = await bfsRes.json();
     const ucsData = await ucsRes.json();
-    if (token !== animationToken) return;
+    if (token !== animToken) return;
 
     if (!bfsRes.ok || !ucsRes.ok) {
-      audio.error();
-      setStatus(bfsData.error || ucsData.error || "Comparison failed.", "error");
+      sound.err();
+      setStatus(bfsData.error || ucsData.error || "Race failed.", "error");
       return;
     }
 
@@ -909,94 +843,149 @@ async function runCompareMode(keepManualScore = false) {
     const verdictEl = document.getElementById("cmp-verdict");
     if (!bfsData.found || !ucsData.found) {
       verdictEl.textContent = "No valid route — coins are blocked by walls.";
-      audio.error();
-      setStatus("Coins are unreachable.", "error");
+      sound.err();
+      setStatus("Target coins are unreachable.", "error");
       return;
     }
 
-    const saved = bfsData.total_cost - ucsData.total_cost;
-    let verdictText =
-      saved > 0
-        ? `UCS saves ${saved} terrain cost by detouring around mud`
-        : "Tie — both algorithms found equal-cost optimal routes";
-
-    if (manualSnap) {
-      const diff = manualSnap.cost - ucsData.total_cost;
-      verdictText =
-        diff === 0
-          ? `Perfect! Your manual cost (${manualSnap.cost}) matched optimal UCS!`
-          : `Optimal UCS cost is ${ucsData.total_cost} (you scored ${manualSnap.cost})`;
-    }
-    verdictEl.textContent = verdictText;
-
-    bfsPathCoords = bfsData.path;
     expandedCount = ucsData.expanded_count;
-    redrawSvgPaths();
-    updateHUD();
+    const maxLen = Math.max(bfsData.path.length, ucsData.path.length);
 
-    if (delay > 0) await sleep(150);
-    await animateRobotPath(ucsData.path, ucsData.actions, ucsPathCoords, "path-ucs", delay, token);
-    if (token !== animationToken) return;
+    for (let i = 0; i < maxLen; i++) {
+      if (token !== animToken) return;
+
+      // Advance BFS Bot (Rose)
+      if (i < bfsData.path.length) {
+        const [br, bc] = bfsData.path[i];
+        const bdr = i > 0 ? br - bfsBotPos.row : 0;
+        const bdc = i > 0 ? bc - bfsBotPos.col : 0;
+        bfsBotPos = { row: br, col: bc };
+        bfsPathCoords.push([br, bc]);
+        if (i > 0 && speedMs > 0 && baseGrid[br][bc] === "~") {
+          spawnTag(br, bc, "BFS -3", "mud");
+        }
+        if (speedMs > 0 || i === bfsData.path.length - 1) {
+          placeActor(robotBfsEl, bfsBotPos, speedMs === 0, bdr, bdc, -4, -3);
+        }
+      }
+
+      // Advance UCS Bot (Emerald)
+      if (i < ucsData.path.length) {
+        const [ur, uc] = ucsData.path[i];
+        const udr = i > 0 ? ur - robotPos.row : 0;
+        const udc = i > 0 ? uc - robotPos.col : 0;
+        robotPos = { row: ur, col: uc };
+        ucsPathCoords.push([ur, uc]);
+
+        if (i > 0) {
+          stepsTaken = i;
+          const isMud = baseGrid[ur][uc] === "~";
+          totalCost += isMud ? 3 : 1;
+          actionHistory.push(ucsData.actions[i - 1]);
+          const key = `${ur},${uc}`;
+          const gotCoin = baseGrid[ur][uc] === "C" && !collectedCoins.has(key);
+          if (gotCoin) {
+            collectedCoins.add(key);
+            cellElements[ur][uc].classList.add("collected");
+          }
+          if (speedMs > 0) {
+            if (gotCoin) {
+              sound.coin(collectedCoins.size);
+              spawnBurst(ur, uc, "#F59E0B", 10);
+            } else {
+              sound.step(isMud);
+            }
+          }
+        }
+        if (speedMs > 0 || i === ucsData.path.length - 1) {
+          placeActor(robotUcsEl, robotPos, speedMs === 0, udr, udc, 4, 3);
+        }
+      }
+
+      if (speedMs > 0 || i === maxLen - 1) {
+        redrawPaths();
+        updateHUD();
+        if (speedMs > 0) await sleep(speedMs);
+      }
+    }
+
+    // Drop unmistakable floating labels directly onto both paths!
+    const bfsMid = bfsData.path[Math.floor(bfsData.path.length / 2)];
+    const ucsMid = ucsData.path[Math.floor(ucsData.path.length / 2)];
+    const sameSpot = bfsMid && ucsMid && bfsMid[0] === ucsMid[0] && bfsMid[1] === ucsMid[1];
+
+    placeOnBoardPathLabel(
+      bfsData.path,
+      `BFS • Cost ${bfsData.total_cost}`,
+      "bfs",
+      sameSpot ? -18 : 0
+    );
+    placeOnBoardPathLabel(
+      ucsData.path,
+      `UCS • Cost ${ucsData.total_cost}`,
+      "ucs",
+      sameSpot ? 18 : 0
+    );
+
+    const saved = bfsData.total_cost - ucsData.total_cost;
+    let verdict = saved > 0
+      ? `🏆 UCS wins! Saved ${saved} cost by avoiding mud`
+      : "🤝 Tie! Both found the exact same optimal cost";
+    if (manualSnap) {
+      verdict = manualSnap.cost === ucsData.total_cost
+        ? `🏆 Your manual score (${manualSnap.cost}) matched optimal UCS!`
+        : `UCS optimal cost: ${ucsData.total_cost} (Your run: ${manualSnap.cost})`;
+    }
+    verdictEl.textContent = verdict;
 
     isVictory = true;
-    setRobotLed("#EAB949");
-    audio.victory();
-    spawnParticles(robotPos.row, robotPos.col, "#19B87C", 16);
-    setStatus(`BFS (dashed coral): Cost ${bfsData.total_cost} | UCS (solid emerald): Cost ${ucsData.total_cost}.`, "success");
+    sound.win();
+    spawnBurst(robotPos.row, robotPos.col, "#059669", 18);
+    setStatus(`Race finished! Rose = BFS (Cost ${bfsData.total_cost}) | Green = UCS (Cost ${ucsData.total_cost}).`, "success");
   } catch (_) {
-    audio.error();
-    setStatus("Cannot connect to Flask server.", "error");
+    sound.err();
+    setStatus("Cannot connect to Python Flask server.", "error");
   } finally {
-    if (token === animationToken) {
-      isBusy = false;
-      syncButtonStates();
-    }
+    if (token === animToken) { isBusy = false; syncControls(); }
   }
 }
 
-async function requestSingleHint() {
-  if (isBusy || isVictory) return;
-  const totalCoins = countTotalCoins(baseGrid);
-  if (totalCoins === 0 || collectedCoins.size === totalCoins) return;
-
-  const algorithm = algorithmSelect.value;
-  const collectedArr = Array.from(collectedCoins).map((k) => k.split(",").map(Number));
-
+async function requestHint() {
+  if (isBusy || isVictory || countCoins(baseGrid) === 0) return;
+  const algo = selectedMode === "BFS" ? "BFS" : "UCS";
+  const collected = Array.from(collectedCoins).map((k) => k.split(",").map(Number));
   try {
     const res = await fetch("/api/solve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         grid: baseGrid,
-        algorithm,
-        current_state: { row: robotPos.row, col: robotPos.col, collected_coins: collectedArr },
+        algorithm: algo,
+        current_state: { row: robotPos.row, col: robotPos.col, collected_coins: collected },
       }),
     });
     const data = await res.json();
     if (!res.ok || !data.found || data.path.length < 2) {
-      audio.error();
-      setStatus(data.error || "No reachable path from current position.", "error");
+      sound.err();
+      setStatus(data.error || "No reachable path from here!", "error");
       return;
     }
-
     const [nr, nc] = data.path[1];
-    moveRobotManually(nr - robotPos.row, nc - robotPos.col, data.actions[0]);
-    if (!isVictory) {
-      setStatus(`Hint (${algorithm}): Stepped ${data.actions[0]}.`, "info");
-    }
+    moveManual(nr - robotPos.row, nc - robotPos.col, data.actions[0]);
+    if (!isVictory) setStatus(`Hint (${algo}): Stepped ${data.actions[0]}.`, "info");
   } catch (_) {
-    audio.error();
+    sound.err();
     setStatus("Hint request failed.", "error");
   }
 }
 
 // ============================================================================
-// Event Wiring (All interactive buttons blur on click to prevent keyboard traps)
+// Event Wiring
 // ============================================================================
 document.querySelectorAll("[data-preset]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
-    audio.uiClick();
+    sound.click();
     document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     loadPreset(btn.dataset.preset);
@@ -1006,64 +995,89 @@ document.querySelectorAll("[data-preset]").forEach((btn) => {
 document.querySelectorAll("[data-tool]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
-    audio.uiClick();
+    sound.click();
     document.querySelectorAll("[data-tool]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     selectedTool = btn.dataset.tool;
   });
 });
 
-algorithmSelect.addEventListener("change", () => { audio.uiClick(); algorithmSelect.blur(); });
-speedSelect.addEventListener("change", () => { audio.uiClick(); speedSelect.blur(); });
+document.querySelectorAll("[data-mode]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.blur();
+    sound.click();
+    document.querySelectorAll("[data-mode]").forEach((b) => {
+      b.classList.remove("active");
+      b.querySelector(".mc-check").textContent = "Select";
+    });
+    btn.classList.add("active");
+    btn.querySelector(".mc-check").textContent = "Selected";
+    selectedMode = btn.dataset.mode;
+    updateRunButtonUI();
+  });
+});
+
+document.querySelectorAll("[data-speed]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.blur();
+    sound.click();
+    document.querySelectorAll("[data-speed]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    speedMs = Number(btn.dataset.speed);
+  });
+});
 
 musicToggleBtn.addEventListener("click", () => {
   musicToggleBtn.blur();
-  const on = audio.toggleMusic();
-  musicToggleBtn.classList.toggle("active", on);
+  musicToggleBtn.classList.toggle("active", sound.toggleMusic());
 });
 
 sfxToggleBtn.addEventListener("click", () => {
   sfxToggleBtn.blur();
-  const on = audio.toggleSFX();
-  sfxToggleBtn.classList.toggle("active", on);
+  sfxToggleBtn.classList.toggle("active", sound.toggleSFX());
 });
 
 themeToggleBtn.addEventListener("click", () => {
   themeToggleBtn.blur();
-  audio.uiClick();
+  sound.click();
   const html = document.documentElement;
-  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
   html.setAttribute("data-theme", next);
-  document.getElementById("theme-icon").innerHTML =
-    next === "dark"
-      ? `<circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />`
-      : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />`;
+  themeToggleBtn.textContent = next === "light" ? "☾" : "☀";
 });
 
-document.addEventListener("keydown", (event) => {
+runBtn.addEventListener("click", () => {
+  runBtn.blur();
+  if (selectedMode === "RACE") runRaceMode(false);
+  else runSingleSolver(selectedMode);
+});
+
+hintBtn.addEventListener("click", () => { hintBtn.blur(); requestHint(); });
+resetBtn.addEventListener("click", () => { resetBtn.blur(); sound.click(); resetBoard(); });
+
+vicRaceBtn.addEventListener("click", () => {
+  vicRaceBtn.blur();
+  document.querySelector('[data-mode="RACE"]').click();
+  runRaceMode(true);
+});
+vicReplayBtn.addEventListener("click", () => { vicReplayBtn.blur(); sound.click(); resetBoard(); });
+vicCloseBtn.addEventListener("click", () => { vicCloseBtn.blur(); sound.click(); victoryOverlayEl.classList.add("hidden"); });
+
+document.addEventListener("keydown", (e) => {
   if (isBusy || isVictory) return;
-  const keyMap = {
+  const map = {
     ArrowUp: [-1, 0], w: [-1, 0], W: [-1, 0],
     ArrowDown: [1, 0], s: [1, 0], S: [1, 0],
     ArrowLeft: [0, -1], a: [0, -1], A: [0, -1],
     ArrowRight: [0, 1], d: [0, 1], D: [0, 1],
   };
-  if (keyMap[event.key]) {
-    event.preventDefault();
-    const [dr, dc] = keyMap[event.key];
-    moveRobotManually(dr, dc);
+  if (map[e.key]) {
+    e.preventDefault();
+    moveManual(map[e.key][0], map[e.key][1]);
   }
 });
 
-solveBtn.addEventListener("click", () => { solveBtn.blur(); runAISolver(); });
-compareBtn.addEventListener("click", () => { compareBtn.blur(); runCompareMode(false); });
-hintBtn.addEventListener("click", () => { hintBtn.blur(); requestSingleHint(); });
-resetBtn.addEventListener("click", () => { resetBtn.blur(); audio.uiClick(); resetRunState(); });
-
-vicCompareBtn.addEventListener("click", () => { vicCompareBtn.blur(); runCompareMode(true); });
-vicReplayBtn.addEventListener("click", () => { vicReplayBtn.blur(); audio.uiClick(); resetRunState(); });
-vicCloseBtn.addEventListener("click", () => { vicCloseBtn.blur(); audio.uiClick(); victoryOverlayEl.classList.add("hidden"); });
-
-initArenaDOM();
-measureGridMetrics();
+initDOM();
+measureGrid();
+updateRunButtonUI();
 loadPreset("mud_trap");

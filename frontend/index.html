@@ -1,125 +1,99 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grid Coin Collector — AI Pathfinding Atelier</title>
+  <title>Grid Coin Collector — BFS vs UCS Interactive Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Bar -->
+  <div class="app">
+    <!-- Clean Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
-            <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
-            <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
-            <circle cx="17.25" cy="17.25" r="3.75" fill="currentColor" stroke="none" />
+        <div class="logo-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.8" />
+            <rect x="14" y="3" width="7" height="7" rx="1.8" />
+            <rect x="3" y="14" width="7" height="7" rx="1.8" />
+            <circle cx="17.5" cy="17.5" r="3.5" fill="currentColor" stroke="none" />
           </svg>
         </div>
-        <div class="brand-copy">
-          <div class="brand-row">
-            <h1>Grid Coin Collector</h1>
-            <span class="badge-pill">BFS × UCS</span>
-          </div>
-          <span class="brand-sub">Interactive State-Space Search Workbench</span>
+        <div>
+          <h1>Grid Coin Collector</h1>
+          <p class="tagline">Visual AI Pathfinding Game • Compare <strong>BFS</strong> vs <strong>UCS</strong> Live</p>
         </div>
       </div>
 
-      <div class="topbar-right">
-        <div class="legend" aria-label="Map Legend">
-          <span class="leg"><i class="sw sw-floor"></i>Floor 1</span>
-          <span class="leg"><i class="sw sw-mud">3×</i>Mud 3</span>
-          <span class="leg"><i class="sw sw-wall"></i>Wall</span>
-          <span class="leg"><i class="sw sw-ucs"></i>UCS</span>
-          <span class="leg"><i class="sw sw-bfs"></i>BFS</span>
-        </div>
+      <!-- Scenario Tabs right in the header -->
+      <nav class="preset-tabs" aria-label="Preset Maps">
+        <button class="tab-btn active" data-preset="mud_trap">Mud Trap</button>
+        <button class="tab-btn" data-preset="dead_ends">Dead Ends</button>
+        <button class="tab-btn" data-preset="maze_5">5-Coin Maze</button>
+        <button class="tab-btn" data-preset="empty">Empty</button>
+      </nav>
 
-        <div class="utility-group">
-          <button id="music-toggle" class="util-btn active" title="Toggle Background Music" aria-label="Toggle Background Music">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-            </svg>
-            <span>BGM</span>
-          </button>
-
-          <button id="sfx-toggle" class="util-btn active" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-            <span>SFX</span>
-          </button>
-
-          <button id="theme-toggle" class="util-btn icon-only" title="Switch Light / Dark Theme" aria-label="Switch Theme">
-            <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-          </button>
-        </div>
+      <!-- Audio & Theme Controls -->
+      <div class="top-actions">
+        <button id="music-toggle" class="pill-btn active" title="Toggle Background Music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Music</span>
+        </button>
+        <button id="sfx-toggle" class="pill-btn active" title="Toggle Sound Effects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span>SFX</span>
+        </button>
+        <button id="theme-toggle" class="pill-btn icon-only" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">☾</button>
       </div>
     </header>
 
-    <!-- Main 2-Column Workspace -->
-    <main class="workspace">
-      <!-- Left: Arena Canvas -->
-      <section class="arena-panel">
-        <div class="arena-bar">
-          <div class="arena-meta">
-            <span class="meta-dot" id="arena-led"></span>
-            <span id="scenario-label" class="meta-title">MUD TRAP — BFS VS UCS</span>
+    <!-- Main 2-Column Stage -->
+    <main class="main-layout">
+      <!-- Left: Tactile Game Board Card -->
+      <section class="board-card">
+        <div class="board-top">
+          <div class="board-title-group">
+            <span class="live-dot" id="live-dot"></span>
+            <span id="scenario-title" class="scenario-name">Mud Trap — BFS vs UCS</span>
           </div>
-          <span class="meta-hint">
-            <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> Play • Drag Tiles to Edit
-          </span>
+          <div class="mini-legend">
+            <span><i class="lg lg-floor"></i>Floor (1)</span>
+            <span><i class="lg lg-mud">3×</i>Mud (3)</span>
+            <span><i class="lg lg-wall"></i>Wall</span>
+          </div>
         </div>
 
-        <div class="arena-center">
-          <div class="arena-frame">
-            <div class="col-labels" id="col-labels"></div>
-            <div class="arena-middle">
-              <div class="row-labels" id="row-labels"></div>
-              <div class="grid-stage" id="grid-stage">
-                <div id="grid-board" class="grid-board" aria-label="8 by 8 game grid"></div>
+        <div class="board-center">
+          <div class="arena-wrap">
+            <div class="col-axis" id="col-labels"></div>
+            <div class="arena-row">
+              <div class="row-axis" id="row-labels"></div>
+              <div class="stage" id="grid-stage">
+                <div id="grid-board" class="grid-board" aria-label="8 by 8 Game Grid"></div>
                 <svg id="path-svg" class="path-svg" aria-hidden="true"></svg>
+                <div id="path-labels-layer" class="path-labels-layer" aria-hidden="true"></div>
                 <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
-                <div id="robot-actor" class="robot-actor" aria-hidden="true"></div>
 
-                <!-- Stage Cleared Modal Overlay (Locks post-victory movement cleanly) -->
+                <!-- Two Dedicated Robot Actors (UCS / Manual + BFS Racer) -->
+                <div id="robot-ucs" class="robot-actor" aria-hidden="true"></div>
+                <div id="robot-bfs" class="robot-actor hidden" aria-hidden="true"></div>
+
+                <!-- Victory Overlay (Locks post-win movement cleanly) -->
                 <div id="victory-overlay" class="victory-overlay hidden" role="dialog" aria-label="Stage Cleared">
-                  <div class="victory-card">
-                    <button id="vic-close-btn" class="vic-close" title="Inspect Board" aria-label="Close">×</button>
-                    <div class="vic-badge">STAGE CLEARED</div>
-                    <h3>All Coins Collected!</h3>
-                    <div class="vic-metrics">
-                      <div class="vic-stat">
-                        <span>YOUR STEPS</span>
-                        <strong id="vic-steps">0</strong>
-                      </div>
-                      <div class="vic-stat">
-                        <span>YOUR COST</span>
-                        <strong id="vic-cost">0</strong>
-                      </div>
+                  <div class="victory-box">
+                    <button id="vic-close-btn" class="vic-x" aria-label="Close">×</button>
+                    <span class="vic-tag">STAGE CLEARED</span>
+                    <h2>All Coins Collected!</h2>
+                    <div class="vic-nums">
+                      <div><span>YOUR STEPS</span><strong id="vic-steps">0</strong></div>
+                      <div><span>YOUR COST</span><strong id="vic-cost">0</strong></div>
                     </div>
-                    <div class="vic-actions">
-                      <button id="vic-compare-btn" class="cta compare">Compare vs AI</button>
-                      <button id="vic-replay-btn" class="cta ghost">Play Again</button>
+                    <div class="vic-btns">
+                      <button id="vic-race-btn" class="btn btn-race">Race BFS vs UCS</button>
+                      <button id="vic-replay-btn" class="btn btn-soft">Play Again</button>
                     </div>
                   </div>
                 </div>
@@ -128,127 +102,130 @@
           </div>
         </div>
 
-        <!-- Constrained Flight Recorder -->
-        <div class="recorder-bar">
-          <span id="move-count-pill" class="recorder-pill">0 MOVES</span>
-          <div id="path-strip" class="recorder-track">Ready — move with arrow keys or launch AI solver</div>
+        <!-- Integrated Bottom Dock: Map Editor + Constrained Move Log -->
+        <div class="board-dock">
+          <div class="editor-dock" role="toolbar" aria-label="Map Editor">
+            <span class="dock-label">Paint:</span>
+            <button class="brush active" data-tool="C"><i class="dot dot-coin"></i>Coin <em id="coin-count-inline">2/5</em></button>
+            <button class="brush" data-tool="~"><i class="dot dot-mud"></i>Mud 3×</button>
+            <button class="brush" data-tool="#"><i class="dot dot-wall"></i>Wall</button>
+            <button class="brush" data-tool="S"><i class="dot dot-start"></i>Start</button>
+            <button class="brush" data-tool="."><i class="dot dot-erase"></i>Erase</button>
+          </div>
+          <div class="move-log">
+            <span id="move-count-pill" class="move-badge">0 MOVES</span>
+            <div id="path-strip" class="move-track">Use Arrow Keys or WASD to play manually, or run AI on the right →</div>
+          </div>
         </div>
       </section>
 
-      <!-- Right: Precision Control Deck -->
-      <aside class="control-deck">
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Scenarios</h2>
-            <span class="panel-step">01</span>
-          </div>
-          <div class="seg-grid">
-            <button class="seg-btn active" data-preset="mud_trap">Mud Trap</button>
-            <button class="seg-btn" data-preset="dead_ends">Dead Ends</button>
-            <button class="seg-btn" data-preset="maze_5">5-Coin Maze</button>
-            <button class="seg-btn" data-preset="empty">Empty Grid</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Terrain Brush</h2>
-            <span id="coin-limit-badge" class="counter-tag">COINS 0/5</span>
-          </div>
-          <div class="brush-grid">
-            <button class="brush-btn active" data-tool="C"><i class="b-dot b-coin"></i>Coin</button>
-            <button class="brush-btn" data-tool="~"><i class="b-dot b-mud"></i>Mud 3×</button>
-            <button class="brush-btn" data-tool="#"><i class="b-dot b-wall"></i>Wall</button>
-            <button class="brush-btn" data-tool="S"><i class="b-dot b-start"></i>Start</button>
-            <button class="brush-btn" data-tool="."><i class="b-dot b-floor"></i>Erase</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Search Solver</h2>
-            <span class="panel-step">03</span>
-          </div>
-          <div class="select-row">
-            <label class="field">
-              <span>Algorithm</span>
-              <select id="algorithm-select">
-                <option value="UCS">UCS — Optimal Cost</option>
-                <option value="BFS">BFS — Fewest Steps</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Playback</span>
-              <select id="speed-select">
-                <option value="0">Instant</option>
-                <option value="22">Fast</option>
-                <option value="60" selected>Smooth</option>
-                <option value="130">Step-by-Step</option>
-              </select>
-            </label>
+      <!-- Right: Crystal-Clear AI Control Panel -->
+      <aside class="side-panel">
+        <!-- 1. Clear Algorithm Picker (No confusing dropdowns!) -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Choose AI Mode</h2>
+            <span class="step-tag">STEP 1</span>
           </div>
 
-          <div class="cta-grid">
-            <button id="solve-btn" class="cta primary">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-              Run Solver
+          <div class="mode-cards">
+            <button class="mode-card ucs-card active" data-mode="UCS">
+              <div class="mc-top">
+                <span class="mc-pill ucs">UCS</span>
+                <span class="mc-check">Selected</span>
+              </div>
+              <strong>Lowest Terrain Cost</strong>
+              <p>Detours around Mud (3×) to find the cheapest path.</p>
             </button>
-            <button id="compare-btn" class="cta compare">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8" /><line x1="4" y1="20" x2="21" y2="3" /><polyline points="21 16 21 21 16 21" /><line x1="15" y1="15" x2="21" y2="21" /><line x1="4" y1="4" x2="9" y2="9" /></svg>
-              Compare BFS / UCS
+
+            <button class="mode-card bfs-card" data-mode="BFS">
+              <div class="mc-top">
+                <span class="mc-pill bfs">BFS</span>
+                <span class="mc-check">Select</span>
+              </div>
+              <strong>Fewest Steps Only</strong>
+              <p>Ignores Mud cost and takes the shortest step count.</p>
             </button>
-            <button id="hint-btn" class="cta ghost">Hint (+1 Step)</button>
-            <button id="reset-btn" class="cta ghost">Reset Arena</button>
+
+            <button class="mode-card race-card" data-mode="RACE">
+              <div class="mc-top">
+                <span class="mc-pill race">BFS vs UCS</span>
+                <span class="mc-check">Select</span>
+              </div>
+              <strong>Live Side-by-Side Race</strong>
+              <p>Two robots race simultaneously so you see the exact difference!</p>
+            </button>
           </div>
         </div>
 
-        <div class="panel telemetry-panel">
-          <div class="panel-head">
-            <h2>Telemetry</h2>
-            <span id="algo-badge" class="mode-chip">IDLE</span>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi">
-              <span class="kpi-label">Coins</span>
-              <strong id="stat-coins" class="kpi-val">0/0</strong>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">Steps</span>
-              <strong id="stat-steps" class="kpi-val">0</strong>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">Cost</span>
-              <strong id="stat-cost" class="kpi-val kpi-cost">0</strong>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">Expanded</span>
-              <strong id="stat-expanded" class="kpi-val">—</strong>
+        <!-- 2. Play Controls & Speed -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Playback &amp; Actions</h2>
+            <div class="speed-pills" role="group" aria-label="Animation Speed">
+              <button class="sp-btn" data-speed="150">Slow</button>
+              <button class="sp-btn active" data-speed="70">Normal</button>
+              <button class="sp-btn" data-speed="25">Fast</button>
+              <button class="sp-btn" data-speed="0">Instant</button>
             </div>
           </div>
 
-          <div id="compare-panel" class="cmp-box hidden">
-            <div class="cmp-row cmp-head">
-              <span>ALGO</span><span>STEPS</span><span>COST</span><span>NODES</span>
+          <button id="run-btn" class="btn btn-primary btn-full">▶ Run UCS Solver</button>
+          <div class="secondary-actions">
+            <button id="hint-btn" class="btn btn-soft">💡 Hint (+1 Step)</button>
+            <button id="reset-btn" class="btn btn-soft">↺ Reset Board</button>
+          </div>
+        </div>
+
+        <!-- 3. Live Results & Head-to-Head Comparison -->
+        <div class="card results-card">
+          <div class="card-head">
+            <h2>Live Results</h2>
+            <span id="mode-badge" class="status-chip">READY</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi">
+              <span>Coins</span>
+              <strong id="stat-coins">0/2</strong>
             </div>
-            <div class="cmp-row cmp-bfs">
-              <span class="cmp-name"><i class="c-dot bfs"></i>BFS</span>
-              <span id="cmp-bfs-steps">-</span>
-              <span id="cmp-bfs-cost">-</span>
+            <div class="kpi">
+              <span>Steps</span>
+              <strong id="stat-steps">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Total Cost</span>
+              <strong id="stat-cost" class="cost-val">0</strong>
+            </div>
+            <div class="kpi">
+              <span>Expanded</span>
+              <strong id="stat-expanded">—</strong>
+            </div>
+          </div>
+
+          <!-- Clear Head-to-Head Scoreboard -->
+          <div id="compare-panel" class="scoreboard hidden">
+            <div class="sb-row sb-head">
+              <span>Algorithm</span><span>Steps</span><span>Cost</span><span>Expanded</span>
+            </div>
+            <div class="sb-row sb-bfs">
+              <span class="sb-label"><i class="sb-dot bfs"></i>BFS</span>
+              <strong id="cmp-bfs-steps">-</strong>
+              <strong id="cmp-bfs-cost">-</strong>
               <span id="cmp-bfs-exp">-</span>
             </div>
-            <div class="cmp-row cmp-ucs">
-              <span class="cmp-name"><i class="c-dot ucs"></i>UCS</span>
-              <span id="cmp-ucs-steps">-</span>
-              <span id="cmp-ucs-cost">-</span>
+            <div class="sb-row sb-ucs">
+              <span class="sb-label"><i class="sb-dot ucs"></i>UCS</span>
+              <strong id="cmp-ucs-steps">-</strong>
+              <strong id="cmp-ucs-cost">-</strong>
               <span id="cmp-ucs-exp">-</span>
             </div>
-            <div id="cmp-verdict" class="cmp-verdict"></div>
+            <div id="cmp-verdict" class="sb-verdict"></div>
           </div>
 
-          <div id="status-banner" class="status-bar info">
-            <span class="status-led"></span>
-            <span id="status-text">Ready. Move manually or click Compare BFS / UCS.</span>
+          <div id="status-banner" class="toast info">
+            <span class="toast-dot"></span>
+            <span id="status-text">Pick a mode above and click Run, or move with Arrow Keys!</span>
           </div>
         </div>
       </aside>
