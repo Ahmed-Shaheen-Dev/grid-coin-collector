@@ -134,7 +134,7 @@ function render() {
         cellEl.classList.add("robot");
         cellEl.textContent = "🤖";
       } else if (cellVal === "C" && !collectedCoins.has(key)) {
-        cellEl.textContent = "🪙";
+        cellEl.innerHTML = '<span class="coin-token">$</span>';
       } else if (cellVal === "S") {
         cellEl.textContent = "🚩";
       }
@@ -376,3 +376,4 @@ hintBtn.addEventListener("click", requestSingleHint);
 resetBtn.addEventListener("click", () => resetRunState());
 
 loadPreset("mud_trap");
+
