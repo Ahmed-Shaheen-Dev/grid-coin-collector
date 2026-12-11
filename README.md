@@ -4,6 +4,8 @@ An interactive pathfinding workbench and state-space search visualizer comparing
 
 Built with a decoupled **Python / Flask** backend for search execution and a zero-dependency **HTML5 / CSS3 / JavaScript** frontend for real-time visualization, manual play, and head-to-head algorithm comparison.
 
+![Grid Coin Collector BFS vs UCS](docs/screenshot.jpg)
+
 ## Features
 
 - **BFS vs. UCS Search Engine:** Pure Python implementation with immutable state hashing, parent-pointer path reconstruction, and terrain-weighted transitions.
