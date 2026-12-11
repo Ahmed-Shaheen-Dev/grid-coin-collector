@@ -67,7 +67,7 @@ grid-coin-collector/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/grid-coin-collector.git
+git clone https://github.com/Ahmed-Shaheen-Dev/grid-coin-collector.git
 cd grid-coin-collector
 
 # 2. (Optional) Create and activate a virtual environment
@@ -146,3 +146,4 @@ Evaluates a grid using either `BFS` or `UCS`.
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
