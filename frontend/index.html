@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid Coin Collector — AI Search Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>Grid Coin Collector</h1>
+        <p class="subtitle">Interactive AI Pathfinding Visualizer (BFS vs. UCS) &amp; Manual Play</p>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><i class="dot floor"></i> Floor (1)</span>
+        <span class="legend-item"><i class="dot mud"></i> Mud (3)</span>
+        <span class="legend-item"><i class="dot wall"></i> Wall</span>
+        <span class="legend-item"><i class="dot visited"></i> Explored</span>
+        <span class="legend-item"><i class="dot path"></i> Optimal Path</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-section">
+        <div id="grid-board" class="grid-board" aria-label="8 by 8 game grid"></div>
+        <p class="controls-hint">
+          Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move manually, or click cells to edit the map.
+        </p>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h2>1. Preset Maps</h2>
+          <div class="btn-grid">
+            <button class="btn secondary active" data-preset="mud_trap">Mud Trap (BFS vs UCS)</button>
+            <button class="btn secondary" data-preset="dead_ends">Dead-End Corridors</button>
+            <button class="btn secondary" data-preset="maze_5">5-Coin Challenge</button>
+            <button class="btn secondary" data-preset="empty">Clear Grid</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>2. Map Builder</h2>
+            <span id="coin-limit-badge" class="badge">Coins: 0 / 5</span>
+          </div>
+          <div class="tool-grid">
+            <button class="tool-btn active" data-tool="C">🪙 Coin</button>
+            <button class="tool-btn" data-tool="~">🟫 Mud (3)</button>
+            <button class="tool-btn" data-tool="#">🧱 Wall</button>
+            <button class="tool-btn" data-tool="S">🤖 Start</button>
+            <button class="tool-btn" data-tool=".">🧹 Floor</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. AI Solver</h2>
+          <div class="form-row">
+            <label for="algorithm-select">Algorithm</label>
+            <select id="algorithm-select">
+              <option value="UCS">UCS (Lowest Terrain Cost)</option>
+              <option value="BFS">BFS (Fewest Steps)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="speed-select">Animation Speed</label>
+            <select id="speed-select">
+              <option value="25">Fast</option>
+              <option value="60" selected>Normal</option>
+              <option value="130">Slow (Step-by-Step)</option>
+            </select>
+          </div>
+          <div class="action-buttons">
+            <button id="solve-btn" class="btn primary">▶ Solve with AI</button>
+            <button id="hint-btn" class="btn accent">💡 Hint (1 Step)</button>
+            <button id="reset-btn" class="btn outline">↺ Reset Run</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4. Performance Metrics</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Coins Collected</span>
+              <span id="stat-coins" class="stat-value">0 / 0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Steps Taken</span>
+              <span id="stat-steps" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Cost</span>
+              <span id="stat-cost" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Expanded Nodes</span>
+              <span id="stat-expanded" class="stat-value">-</span>
+            </div>
+          </div>
+          <div id="status-banner" class="status-banner info">
+            Ready! Move with arrow keys or run an AI algorithm.
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
