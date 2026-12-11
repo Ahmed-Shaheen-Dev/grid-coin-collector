@@ -2,11 +2,18 @@
 const MAX_COINS = 5;
 const DIR_ARROW = { UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→" };
 
-// Realistic 3D-Shaded Autonomous Explorer Robot SVG (Unique gradient IDs per bot)
+const STAR_ICON_SVG = `<svg viewBox="0 0 24 24" width="100%" height="100%"><polygon points="12,1.5 15,8.5 22.5,9.3 16.8,14.2 18.5,21.5 12,17.6 5.5,21.5 7.2,14.2 1.5,9.3 9,8.5" fill="#FACC15" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+
+// Realistic 3D-Shaded Explorer Robot + Built-in Dizzy Stars Halo + Mud Splatter Layer
 function buildRoverSVG(accentColor, badgeText, badgeClass) {
   const id = badgeClass;
   return `
     <span class="rover-tag ${badgeClass}">${badgeText}</span>
+    <div class="dizzy-halo" aria-hidden="true">
+      <span class="d-star d-star-1">${STAR_ICON_SVG}</span>
+      <span class="d-star d-star-2">${STAR_ICON_SVG}</span>
+      <span class="d-star d-star-3">${STAR_ICON_SVG}</span>
+    </div>
     <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" class="bot-svg" style="transition: transform 0.16s ease-out;">
       <defs>
         <linearGradient id="metal_${id}" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
@@ -30,14 +37,14 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
         </radialGradient>
       </defs>
 
-      <!-- Soft Ground Cast Shadow -->
+      <!-- Cast Shadow -->
       <ellipse cx="32" cy="57.5" rx="19" ry="4" fill="#0F172A" opacity="0.22"/>
 
-      <!-- Sensor Antenna -->
+      <!-- Antenna -->
       <line x1="43" y1="7" x2="41" y2="14" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
       <circle cx="43.3" cy="6.2" r="2.4" fill="${accentColor}"/>
 
-      <!-- Left & Right Motorized Treads -->
+      <!-- Left & Right Treads -->
       <rect x="8.5" y="37" width="8.5" height="19" rx="4" fill="url(#darkMetal_${id})" stroke="#0F172A" stroke-width="1.3"/>
       <line x1="9.5" y1="42" x2="16" y2="42" stroke="#64748B" stroke-width="1.2"/>
       <line x1="9.5" y1="46.5" x2="16" y2="46.5" stroke="#64748B" stroke-width="1.2"/>
@@ -48,32 +55,27 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
       <line x1="48" y1="46.5" x2="54.5" y2="46.5" stroke="#64748B" stroke-width="1.2"/>
       <line x1="48" y1="51" x2="54.5" y2="51" stroke="#64748B" stroke-width="1.2"/>
 
-      <!-- Lower Chassis / Torso -->
+      <!-- Chassis -->
       <rect x="17" y="35" width="30" height="19" rx="6" fill="url(#metal_${id})" stroke="#334155" stroke-width="1.5"/>
       <rect x="21" y="38.5" width="22" height="11.5" rx="3.5" fill="#1E293B"/>
-      <!-- Glowing Chest Core & Vent Lines -->
       <circle cx="32" cy="44.2" r="4.2" fill="url(#core_${id})"/>
       <rect x="23" y="42.5" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
       <rect x="23" y="45" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
       <rect x="37.5" y="42.5" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
       <rect x="37.5" y="45" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
 
-      <!-- Neck Collar -->
+      <!-- Neck & Metallic Head -->
       <rect x="26" y="31" width="12" height="4.5" rx="1.5" fill="#334155"/>
-
-      <!-- Sculpted Metallic Head Shell -->
       <rect x="13" y="11" width="38" height="22" rx="9.5" fill="url(#metal_${id})" stroke="#334155" stroke-width="1.6"/>
-      <!-- Side Ear Audio Modules -->
       <rect x="10" y="17.5" width="3.5" height="9" rx="1.7" fill="${accentColor}"/>
       <rect x="50.5" y="17.5" width="3.5" height="9" rx="1.7" fill="${accentColor}"/>
 
-      <!-- Glossy Dark Obsidian Glass Visor -->
+      <!-- Glossy Dark Visor -->
       <rect x="17.5" y="15" width="29" height="14" rx="6" fill="url(#visor_${id})" stroke="#475569" stroke-width="1"/>
-      <!-- Realistic Glass Reflection Streak -->
       <path d="M21 16.5 L28 16.5 L23 27.5 L19.5 27.5 Z" fill="#FFFFFF" opacity="0.14"/>
 
-      <!-- Expressive Optical Camera Lenses (Track Movement Direction) -->
-      <g class="bot-optics" style="transition: transform 0.14s ease-out;">
+      <!-- Normal Optical Eyes -->
+      <g class="bot-optics" style="transition: transform 0.14s ease-out, opacity 0.12s ease;">
         <circle cx="25.5" cy="22" r="3.8" fill="${accentColor}" opacity="0.28"/>
         <circle cx="25.5" cy="22" r="2.7" fill="${accentColor}"/>
         <circle cx="26.3" cy="21.1" r="1" fill="#FFFFFF"/>
@@ -82,10 +84,33 @@ function buildRoverSVG(accentColor, badgeText, badgeClass) {
         <circle cx="38.5" cy="22" r="2.7" fill="${accentColor}"/>
         <circle cx="39.3" cy="21.1" r="1" fill="#FFFFFF"/>
       </g>
+
+      <!-- Dizzy X-Eyes (Visible on Wall Bonk) -->
+      <g class="bot-dizzy-eyes" stroke="#FACC15" stroke-width="2.3" stroke-linecap="round">
+        <line x1="22.8" y1="19.3" x2="28.2" y2="24.7"/>
+        <line x1="28.2" y1="19.3" x2="22.8" y2="24.7"/>
+        <line x1="35.8" y1="19.3" x2="41.2" y2="24.7"/>
+        <line x1="41.2" y1="19.3" x2="35.8" y2="24.7"/>
+      </g>
+
+      <!-- Mud Splatter Layer (Visible when stepping into Mud!) -->
+      <g class="bot-mud-layer">
+        <!-- Mud coated on treads -->
+        <path d="M8.5 47 Q13 44 17 48 L17 53 Q12 56 8.5 53 Z" fill="#7C3F1C" opacity="0.92"/>
+        <path d="M47 46 Q51.5 43 55.5 47 L55.5 53 Q51 56 47 53 Z" fill="#7C3F1C" opacity="0.92"/>
+        <!-- Splatters on lower torso -->
+        <ellipse cx="21" cy="51.5" rx="4.2" ry="2.4" fill="#6E3515"/>
+        <circle cx="26" cy="52.5" r="1.7" fill="#8C4820"/>
+        <ellipse cx="42" cy="50.5" rx="3.8" ry="2.2" fill="#6E3515"/>
+        <circle cx="38" cy="48" r="1.4" fill="#9A5226"/>
+        <!-- Cute mud smudge on cheek/head -->
+        <ellipse cx="17.5" cy="29.5" rx="3.2" ry="2" fill="#7C3F1C" opacity="0.88"/>
+        <circle cx="21.5" cy="31" r="1.2" fill="#9A5226" opacity="0.85"/>
+        <circle cx="45" cy="27.5" r="1.9" fill="#7C3F1C" opacity="0.82"/>
+      </g>
     </svg>`;
 }
 
-// Realistic 3D-Shaded Metallic Gold Coin SVG
 const PRISM_SVG = `
 <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
   <defs>
@@ -101,14 +126,10 @@ const PRISM_SVG = `
     </linearGradient>
   </defs>
   <ellipse cx="24" cy="41.5" rx="13" ry="3" fill="#0F172A" opacity="0.2"/>
-  <!-- 3D Coin Thickness Rim -->
   <circle cx="24" cy="25" r="15.5" fill="#92400E"/>
-  <!-- Main Gold Face -->
   <circle cx="24" cy="22.5" r="15.5" fill="url(#coinFace3D)" stroke="#B45309" stroke-width="1.2"/>
   <circle cx="24" cy="22.5" r="11.5" fill="url(#coinInner3D)" stroke="#FEF08A" stroke-width="1.1" opacity="0.9"/>
-  <!-- Embossed Star Crest -->
   <polygon points="24,14.5 26.3,19.4 31.6,20.1 27.7,23.8 28.7,29 24,26.5 19.3,29 20.3,23.8 16.4,20.1 21.7,19.4" fill="#FEF9C3" stroke="#92400E" stroke-width="0.8" stroke-linejoin="round"/>
-  <!-- Specular Metallic Sheen -->
   <path d="M14 14 Q20 10 27 11 L15 26 Q11 20 14 14 Z" fill="#FFFFFF" opacity="0.26"/>
 </svg>`;
 
@@ -168,17 +189,19 @@ const PRESETS = {
 };
 
 // ============================================================================
-// Crash-Free Ambient Audio Engine (Zero Recursive Calls)
+// Studio Audio Engine — Separate Soft BGM Bus (0.14) + Loud Crisp SFX Bus (0.95)
+// Realistic filtered-noise mud squelch, crisp footsteps, dizzy bonk, cozy Rhodes
 // ============================================================================
-class AmbientAudio {
+class StudioAudio {
   constructor() {
     this.musicOn = true;
     this.sfxOn = true;
     this.ctx = null;
-    this.dryBus = null;
-    this.wetInput = null;
+    this.sfxBus = null;
+    this.bgmBus = null;
+    this.noiseBuffer = null;
     this.bgmTimer = null;
-    this.chordIdx = 0;
+    this.bgmStep = 0;
   }
 
   initContext() {
@@ -188,30 +211,30 @@ class AmbientAudio {
     this.ctx = new AC();
 
     const comp = this.ctx.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.ratio.value = 4;
     comp.connect(this.ctx.destination);
 
-    this.dryBus = this.ctx.createGain();
-    this.dryBus.gain.value = 0.72;
-    this.dryBus.connect(comp);
+    // Loud, punchy SFX bus
+    this.sfxBus = this.ctx.createGain();
+    this.sfxBus.gain.value = 0.95;
+    this.sfxBus.connect(comp);
 
-    this.wetInput = this.ctx.createGain();
-    this.wetInput.gain.value = 0.4;
+    // Whisper-soft, warm BGM bus (never overpowers SFX!)
+    this.bgmBus = this.ctx.createGain();
+    this.bgmBus.gain.value = 0.14;
+    const bgmFilter = this.ctx.createBiquadFilter();
+    bgmFilter.type = "lowpass";
+    bgmFilter.frequency.value = 1450;
+    this.bgmBus.connect(bgmFilter);
+    bgmFilter.connect(comp);
 
-    const delay = this.ctx.createDelay(1.0);
-    delay.delayTime.value = 0.42;
-
-    const echoFilter = this.ctx.createBiquadFilter();
-    echoFilter.type = "lowpass";
-    echoFilter.frequency.value = 1200;
-
-    const feedback = this.ctx.createGain();
-    feedback.gain.value = 0.34;
-
-    this.wetInput.connect(delay);
-    delay.connect(echoFilter);
-    echoFilter.connect(feedback);
-    feedback.connect(delay);
-    echoFilter.connect(comp);
+    // Reusable 0.5s white noise buffer for realistic foley (mud squelch & clicks)
+    const sampleRate = this.ctx.sampleRate;
+    const len = Math.floor(sampleRate * 0.5);
+    this.noiseBuffer = this.ctx.createBuffer(1, len, sampleRate);
+    const data = this.noiseBuffer.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
 
     return this.ctx;
   }
@@ -221,118 +244,95 @@ class AmbientAudio {
     if (!ctx) return;
     if (ctx.state === "suspended") {
       ctx.resume()
-        .then(() => {
-          if (this.musicOn && !this.bgmTimer) this.startAmbient();
-        })
+        .then(() => { if (this.musicOn && !this.bgmTimer) this.startBGM(); })
         .catch(() => {});
     } else if (this.musicOn && !this.bgmTimer) {
-      this.startAmbient();
+      this.startBGM();
     }
   }
 
-  playPad(freq, dur, { vol = 0.06, attack = 0.9, delay = 0, detune = 0, wet = true } = {}) {
+  ready() {
+    if (!this.ctx) this.initContext();
+    if (!this.ctx) return false;
+    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    return this.ctx.state === "running";
+  }
+
+  // Warm Rhodes-like Electric Piano Key (gentle plucked bell + warm body)
+  playRhodes(freq, dur, vol = 0.35, delay = 0) {
     if (!this.ctx || this.ctx.state !== "running") return;
     try {
       const t = this.ctx.currentTime + delay;
-      const osc = this.ctx.createOscillator();
-      const filter = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(vol * 0.28, t + 0.22);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      g.connect(this.bgmBus);
 
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, t);
-      osc.detune.setValueAtTime(detune, t);
+      // Fundamental warm sine
+      const osc1 = this.ctx.createOscillator();
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, t);
+      osc1.connect(g);
+      osc1.start(t);
+      osc1.stop(t + dur + 0.03);
 
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(920, t);
-
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + attack);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.dryBus);
-      if (wet) gain.connect(this.wetInput);
-
-      osc.start(t);
-      osc.stop(t + dur + 0.08);
+      // Delicate bell tine (2nd harmonic, short decay)
+      const osc2 = this.ctx.createOscillator();
+      const g2 = this.ctx.createGain();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, t);
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.linearRampToValueAtTime(vol * 0.22, t + 0.01);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      osc2.connect(g2);
+      g2.connect(this.bgmBus);
+      osc2.start(t);
+      osc2.stop(t + 0.28);
     } catch (_) {}
   }
 
-  playTone(freq, dur, { type = "sine", vol = 0.14, delay = 0, slideTo = null, cutoff = 2200, wet = true } = {}) {
-    if (!this.ctx) this.initContext();
-    if (!this.ctx) return;
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume().catch(() => {});
-    }
-    if (this.ctx.state !== "running") return;
-    try {
-      const t = this.ctx.currentTime + delay;
-      const osc = this.ctx.createOscillator();
-      const filter = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
-
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t);
-      if (slideTo !== null) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
-      }
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(cutoff, t);
-
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.dryBus);
-      if (wet) gain.connect(this.wetInput);
-
-      osc.start(t);
-      osc.stop(t + dur + 0.05);
-    } catch (_) {}
-  }
-
-  startAmbient() {
+  // Calm, cozy Lo-Fi Rhodes Loop (Quiet & musical in the background)
+  startBGM() {
     if (this.bgmTimer || !this.musicOn) return;
-    const progression = [
-      { chord: [130.81, 196.00, 246.94, 293.66], sparkle: [523.25, 587.33] },
-      { chord: [110.00, 164.81, 246.94, 261.63], sparkle: [493.88, 659.25] },
-      { chord: [174.61, 220.00, 261.63, 329.63], sparkle: [523.25, 659.25] },
-      { chord: [146.83, 196.00, 246.94, 329.63], sparkle: [587.33, 493.88] },
+    const sequence = [
+      // Bar 1: Fmaj7
+      { notes: [174.61, 261.63, 329.63, 440.0], vol: 0.28 },
+      { notes: [523.25], vol: 0.2 },
+      { notes: [392.0], vol: 0.16 },
+      { notes: [440.0], vol: 0.18 },
+      // Bar 2: Em7
+      { notes: [164.81, 246.94, 293.66, 392.0], vol: 0.28 },
+      { notes: [493.88], vol: 0.2 },
+      { notes: [392.0], vol: 0.16 },
+      { notes: [329.63], vol: 0.18 },
+      // Bar 3: Dm9
+      { notes: [146.83, 220.0, 261.63, 329.63], vol: 0.28 },
+      { notes: [440.0], vol: 0.2 },
+      { notes: [392.0], vol: 0.16 },
+      { notes: [329.63], vol: 0.18 },
+      // Bar 4: Cmaj7
+      { notes: [130.81, 196.0, 246.94, 329.63], vol: 0.28 },
+      { notes: [392.0], vol: 0.2 },
+      { notes: [493.88], vol: 0.18 },
+      { notes: [523.25], vol: 0.15 },
     ];
 
-    const swell = () => {
+    const tick = () => {
       if (!this.musicOn || !this.ctx || this.ctx.state !== "running") return;
-      const bar = progression[this.chordIdx % progression.length];
-      bar.chord.forEach((f, idx) => {
-        this.playPad(f, 4.4, {
-          vol: idx === 0 ? 0.08 : 0.04,
-          attack: 1.15,
-          detune: idx % 2 === 0 ? -4 : 4,
-          wet: true,
-        });
+      const step = sequence[this.bgmStep % sequence.length];
+      step.notes.forEach((f, idx) => {
+        this.playRhodes(f, step.notes.length > 1 ? 1.65 : 0.85, step.vol, idx * 0.028);
       });
-
-      const sparkNote = bar.sparkle[this.chordIdx % bar.sparkle.length];
-      this.playTone(sparkNote, 1.3, {
-        type: "sine",
-        vol: 0.04,
-        delay: 1.4,
-        cutoff: 1550,
-        wet: true,
-      });
-      this.chordIdx++;
+      this.bgmStep++;
     };
 
-    // Assign timer BEFORE calling swell() so re-entrancy is impossible
-    this.bgmTimer = setInterval(swell, 3900);
-    swell();
+    this.bgmTimer = setInterval(tick, 480);
+    tick();
   }
 
-  stopAmbient() {
+  stopBGM() {
     if (this.bgmTimer) {
       clearInterval(this.bgmTimer);
       this.bgmTimer = null;
@@ -343,9 +343,9 @@ class AmbientAudio {
     this.musicOn = !this.musicOn;
     if (this.musicOn) {
       this.unlock();
-      if (!this.bgmTimer) this.startAmbient();
+      if (!this.bgmTimer) this.startBGM();
     } else {
-      this.stopAmbient();
+      this.stopBGM();
     }
     return this.musicOn;
   }
@@ -356,53 +356,116 @@ class AmbientAudio {
     return this.sfxOn;
   }
 
+  // Helper for crisp SFX oscillators routed to loud sfxBus
+  sfxTone(freq, dur, { type = "sine", vol = 0.42, delay = 0, slideTo = null } = {}) {
+    if (!this.sfxOn || !this.ready()) return;
+    try {
+      const t = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(25, slideTo), t + dur);
+
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      osc.connect(g);
+      g.connect(this.sfxBus);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+
+  // Helper for filtered noise bursts (tactile footsteps & realistic wet mud!)
+  sfxNoise(dur, { startFreq = 900, endFreq = 300, Q = 2.5, vol = 0.38, delay = 0 } = {}) {
+    if (!this.sfxOn || !this.ready() || !this.noiseBuffer) return;
+    try {
+      const t = this.ctx.currentTime + delay;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = Q;
+      filter.frequency.setValueAtTime(startFreq, t);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(80, endFreq), t + dur);
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(this.sfxBus);
+      src.start(t);
+      src.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+
   click() {
-    if (!this.sfxOn) return;
-    this.playTone(460, 0.038, { type: "sine", vol: 0.11, slideTo: 310, cutoff: 1500, wet: false });
+    this.sfxTone(740, 0.04, { type: "sine", vol: 0.25, slideTo: 520 });
   }
 
   paint(tool) {
-    if (!this.sfxOn) return;
-    const f = { C: 660, "~": 210, "#": 155, S: 520, ".": 340 }[tool] || 400;
-    this.playTone(f, 0.06, { type: "sine", vol: 0.12, slideTo: f * 0.85, cutoff: 1400, wet: false });
+    const f = { C: 840, "~": 260, "#": 190, S: 620, ".": 440 }[tool] || 500;
+    this.sfxTone(f, 0.06, { type: "triangle", vol: 0.3, slideTo: f * 1.1 });
   }
 
+  // Loud, tactile robot servo footstep vs wet mud squelch!
   step(isMud) {
     if (!this.sfxOn) return;
     if (isMud) {
-      this.playTone(125, 0.13, { type: "triangle", vol: 0.22, slideTo: 58, cutoff: 420, wet: false });
+      // Wet squishy mud splat + low thump
+      this.sfxNoise(0.16, { startFreq: 1100, endFreq: 240, Q: 4.5, vol: 0.65 });
+      this.sfxTone(170, 0.14, { type: "triangle", vol: 0.48, slideTo: 65 });
+      this.sfxTone(260, 0.09, { type: "sine", vol: 0.22, delay: 0.04, slideTo: 120 });
     } else {
-      this.playTone(230, 0.045, { type: "sine", vol: 0.13, slideTo: 140, cutoff: 1100, wet: false });
+      // Crisp, clean robotic mechanical step
+      this.sfxNoise(0.032, { startFreq: 1800, endFreq: 900, Q: 2, vol: 0.26 });
+      this.sfxTone(310, 0.055, { type: "sine", vol: 0.34, slideTo: 165 });
     }
   }
 
-  bump() {
+  // Comical wall bonk + dizzy starry warble!
+  dizzyBonk() {
     if (!this.sfxOn) return;
-    this.playTone(105, 0.09, { type: "triangle", vol: 0.2, slideTo: 52, cutoff: 380, wet: false });
+    // Solid impact thud
+    this.sfxTone(150, 0.12, { type: "triangle", vol: 0.58, slideTo: 52 });
+    this.sfxNoise(0.07, { startFreq: 650, endFreq: 180, Q: 1.5, vol: 0.35 });
+    // Cute dizzy star twinkles
+    [660, 520, 740, 580].forEach((f, i) => {
+      this.sfxTone(f, 0.085, { type: "sine", vol: 0.22, delay: 0.09 + i * 0.075, slideTo: f * 0.92 });
+    });
   }
 
+  // Punchy, super-satisfying coin pickup chime (ascending combo!)
   coin(combo = 1) {
     if (!this.sfxOn) return;
-    const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
-    const f = notes[Math.min(notes.length - 1, Math.max(0, combo - 1))];
-    this.playTone(f, 0.45, { type: "sine", vol: 0.16, delay: 0, cutoff: 2600, wet: true });
-    this.playTone(f * 1.5, 0.55, { type: "sine", vol: 0.1, delay: 0.06, cutoff: 2600, wet: true });
+    const base = [880, 987.77, 1108.73, 1174.66, 1318.51][Math.min(4, Math.max(0, combo - 1))];
+    this.sfxTone(base, 0.13, { type: "sine", vol: 0.48, delay: 0 });
+    this.sfxTone(base * 1.5, 0.28, { type: "triangle", vol: 0.44, delay: 0.06 });
+    this.sfxTone(base * 2, 0.22, { type: "sine", vol: 0.2, delay: 0.07 });
   }
 
+  // Bright, clean victory fanfare
   win() {
     if (!this.sfxOn) return;
-    [392.0, 493.88, 587.33, 783.99].forEach((f, i) => {
-      this.playTone(f, 0.9, { type: "sine", vol: 0.12, delay: i * 0.09, cutoff: 2200, wet: true });
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, i) => {
+      this.sfxTone(f, i === 3 ? 0.55 : 0.22, { type: "triangle", vol: 0.42, delay: i * 0.085 });
+      this.sfxTone(f * 2, 0.25, { type: "sine", vol: 0.16, delay: i * 0.085 });
     });
   }
 
   err() {
-    if (!this.sfxOn) return;
-    this.playTone(210, 0.12, { type: "triangle", vol: 0.16, slideTo: 155, cutoff: 700, wet: false });
+    this.sfxTone(240, 0.13, { type: "triangle", vol: 0.38, slideTo: 165 });
   }
 }
 
-const audio = new AmbientAudio();
+const audio = new StudioAudio();
 
 const firstInteraction = () => {
   audio.unlock();
@@ -413,16 +476,17 @@ document.addEventListener("pointerdown", firstInteraction);
 document.addEventListener("keydown", firstInteraction);
 
 // ============================================================================
-// State & Smooth Playback Control (With Pause / Resume)
+// State & Smooth Playback Control
 // ============================================================================
 let baseGrid = [];
 let cellElements = [];
 let cellMetrics = [];
 let robotPos = { row: 0, col: 0 };
-let bfsBotPos = { row: 0, col: 0 };
+let altBotPos = { row: 0, col: 0 };
 let collectedCoins = new Set();
 let ucsPathCoords = [];
 let bfsPathCoords = [];
+let youPathCoords = [];
 let manualTrail = [];
 let actionHistory = [];
 let stepsTaken = 0;
@@ -438,6 +502,9 @@ let isVictory = false;
 let lastManualRun = null;
 let animToken = 0;
 let pauseResolvers = [];
+let dizzyTimer = null;
+let primaryMudSteps = 0;
+let altMudSteps = 0;
 
 // DOM Cache
 const gridStageEl = document.getElementById("grid-stage");
@@ -446,7 +513,7 @@ const pathSvgEl = document.getElementById("path-svg");
 const pathLabelsEl = document.getElementById("path-labels-layer");
 const fxLayerEl = document.getElementById("fx-layer");
 const robotUcsEl = document.getElementById("robot-ucs");
-const robotBfsEl = document.getElementById("robot-bfs");
+const robotAltEl = document.getElementById("robot-bfs");
 const colLabelsEl = document.getElementById("col-labels");
 const rowLabelsEl = document.getElementById("row-labels");
 const liveDotEl = document.getElementById("live-dot");
@@ -507,7 +574,7 @@ function initDOM() {
   }
 
   robotUcsEl.innerHTML = buildRoverSVG("#3D52D5", "YOU", "you");
-  robotBfsEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
+  robotAltEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
 
   const endPaint = () => { isPainting = false; };
   window.addEventListener("mouseup", endPaint);
@@ -516,7 +583,7 @@ function initDOM() {
   const ro = new ResizeObserver(() => {
     measureGrid();
     placeActor(robotUcsEl, robotPos, true);
-    placeActor(robotBfsEl, bfsBotPos, true);
+    placeActor(robotAltEl, altBotPos, true);
     redrawPaths();
   });
   ro.observe(gridStageEl);
@@ -542,10 +609,39 @@ function measureGrid() {
 function setPrimaryRoverLook(mode) {
   if (mode === "BFS") {
     robotUcsEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
-  } else if (mode === "UCS" || mode === "RACE") {
+  } else if (mode === "UCS" || mode === "RACE" || mode === "VS_YOU") {
     robotUcsEl.innerHTML = buildRoverSVG("#0D9468", "UCS", "ucs");
   } else {
     robotUcsEl.innerHTML = buildRoverSVG("#3D52D5", "YOU", "you");
+  }
+}
+
+function setAltRoverLook(mode) {
+  if (mode === "YOU") {
+    robotAltEl.innerHTML = buildRoverSVG("#3D52D5", "YOU", "you");
+  } else {
+    robotAltEl.innerHTML = buildRoverSVG("#D9385E", "BFS", "bfs");
+  }
+}
+
+function setMudVisual(actorEl, stepsLeft) {
+  actorEl.classList.toggle("is-muddy", stepsLeft >= 2);
+  actorEl.classList.toggle("is-muddy-light", stepsLeft === 1);
+}
+
+function handleRobotMudStep(actorEl, isPrimary, r, c, isMud, emitFx = true) {
+  if (isMud) {
+    if (isPrimary) primaryMudSteps = 3; else altMudSteps = 3;
+    setMudVisual(actorEl, 3);
+    if (emitFx) spawnMudSplash(r, c);
+  } else {
+    let left = isPrimary ? primaryMudSteps : altMudSteps;
+    if (left > 0) {
+      if (emitFx) spawnMudFootprint(r, c);
+      left--;
+      if (isPrimary) primaryMudSteps = left; else altMudSteps = left;
+      setMudVisual(actorEl, left);
+    }
   }
 }
 
@@ -562,22 +658,34 @@ function placeActor(actorEl, pos, instant = false, dr = 0, dc = 0, offsetX = 0, 
   actorEl.style.transform = `translate3d(${m.left + offsetX}px, ${m.top + offsetY}px, 0)`;
 
   const optics = actorEl.querySelector(".bot-optics");
-  if (optics) {
-    optics.style.transform = `translate(${dc * 3}px, ${dr * 2}px)`;
-  }
+  if (optics) optics.style.transform = `translate(${dc * 3}px, ${dr * 2}px)`;
   const svg = actorEl.querySelector(".bot-svg");
-  if (svg) {
+  if (svg && !actorEl.classList.contains("is-dizzy")) {
     svg.style.transform = `rotate(${dc * 4}deg)`;
   }
 }
 
-function bumpActor(dr, dc) {
+function triggerWallDizzy(dr, dc) {
   if (!cellMetrics.length) return;
   const m = cellMetrics[robotPos.row][robotPos.col];
+
+  // Physical impact bounce into wall
   robotUcsEl.classList.remove("instant");
-  robotUcsEl.style.transitionDuration = "85ms";
-  robotUcsEl.style.transform = `translate3d(${m.left + dc * 6}px, ${m.top + dr * 6}px, 0)`;
-  setTimeout(() => placeActor(robotUcsEl, robotPos, false, dr, dc), 95);
+  robotUcsEl.style.transitionDuration = "80ms";
+  robotUcsEl.style.transform = `translate3d(${m.left + dc * 7}px, ${m.top + dr * 7}px, 0)`;
+
+  // Restart dizzy stars & X-eyes cleanly
+  robotUcsEl.classList.remove("is-dizzy");
+  void robotUcsEl.offsetWidth;
+  robotUcsEl.classList.add("is-dizzy");
+
+  setTimeout(() => placeActor(robotUcsEl, robotPos, false, 0, 0), 90);
+
+  if (dizzyTimer) clearTimeout(dizzyTimer);
+  dizzyTimer = setTimeout(() => {
+    robotUcsEl.classList.remove("is-dizzy");
+    dizzyTimer = null;
+  }, 760);
 }
 
 function buildRoundedSvgPath(coords, offset = 0, radius = 12) {
@@ -589,14 +697,10 @@ function buildRoundedSvgPath(coords, offset = 0, radius = 12) {
 
   let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
   for (let i = 1; i < pts.length - 1; i++) {
-    const prev = pts[i - 1];
-    const curr = pts[i];
-    const next = pts[i + 1];
-
+    const prev = pts[i - 1], curr = pts[i], next = pts[i + 1];
     const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
     const v2x = next.x - curr.x, v2y = next.y - curr.y;
-    const len1 = Math.hypot(v1x, v1y);
-    const len2 = Math.hypot(v2x, v2y);
+    const len1 = Math.hypot(v1x, v1y), len2 = Math.hypot(v2x, v2y);
 
     if (len1 < 1 || len2 < 1) {
       d += ` L ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
@@ -604,11 +708,8 @@ function buildRoundedSvgPath(coords, offset = 0, radius = 12) {
     }
 
     const r = Math.min(radius, len1 / 2.2, len2 / 2.2);
-    const p1x = curr.x + (v1x / len1) * r;
-    const p1y = curr.y + (v1y / len1) * r;
-    const p2x = curr.x + (v2x / len2) * r;
-    const p2y = curr.y + (v2y / len2) * r;
-
+    const p1x = curr.x + (v1x / len1) * r, p1y = curr.y + (v1y / len1) * r;
+    const p2x = curr.x + (v2x / len2) * r, p2y = curr.y + (v2y / len2) * r;
     d += ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${curr.x.toFixed(1)} ${curr.y.toFixed(1)} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
   }
 
@@ -620,7 +721,6 @@ function buildRoundedSvgPath(coords, offset = 0, radius = 12) {
 function redrawPaths() {
   if (!cellMetrics.length) return;
   pathSvgEl.innerHTML = "";
-  const both = bfsPathCoords.length > 1 && ucsPathCoords.length > 1;
 
   const drawPath = (coords, cls, off) => {
     if (coords.length < 2) return;
@@ -630,10 +730,21 @@ function redrawPaths() {
     pathSvgEl.appendChild(p);
   };
 
-  drawPath(bfsPathCoords, "beam-bfs", both ? -3.5 : 0);
-  drawPath(ucsPathCoords, "beam-ucs", both ? 3.5 : 0);
-  if (!both && bfsPathCoords.length === 0 && ucsPathCoords.length === 0) {
-    drawPath(manualTrail, "beam-manual", 0);
+  const dualBfs = bfsPathCoords.length > 1 && ucsPathCoords.length > 1;
+  const dualYou = youPathCoords.length > 1 && ucsPathCoords.length > 1;
+
+  if (dualYou) {
+    drawPath(youPathCoords, "beam-you", -3.5);
+    drawPath(ucsPathCoords, "beam-ucs", 3.5);
+  } else if (dualBfs) {
+    drawPath(bfsPathCoords, "beam-bfs", -3.5);
+    drawPath(ucsPathCoords, "beam-ucs", 3.5);
+  } else {
+    drawPath(bfsPathCoords, "beam-bfs", 0);
+    drawPath(ucsPathCoords, "beam-ucs", 0);
+    if (bfsPathCoords.length === 0 && ucsPathCoords.length === 0 && youPathCoords.length === 0) {
+      drawPath(manualTrail, "beam-manual", 0);
+    }
   }
 }
 
@@ -663,8 +774,46 @@ function spawnBurst(r, c, color, count = 10) {
     p.style.setProperty("--tx", `${Math.cos(a) * d}px`);
     p.style.setProperty("--ty", `${Math.sin(a) * d}px`);
     fxLayerEl.appendChild(p);
-    setTimeout(() => p.remove(), 580);
+    setTimeout(() => p.remove(), 550);
   }
+}
+
+function spawnMudSplash(r, c) {
+  if (!cellMetrics.length) return;
+  const m = cellMetrics[r][c];
+
+  // Expanding mud ripple
+  const ring = document.createElement("span");
+  ring.className = "mud-ring";
+  ring.style.left = `${m.cx}px`;
+  ring.style.top = `${m.cy + 8}px`;
+  fxLayerEl.appendChild(ring);
+  setTimeout(() => ring.remove(), 500);
+
+  // Flying brown mud droplets
+  for (let i = 0; i < 8; i++) {
+    const drop = document.createElement("span");
+    drop.className = "mud-drop";
+    const angle = -Math.PI + (Math.PI * (i + 0.5)) / 8 + (Math.random() - 0.5) * 0.25;
+    const dist = 14 + Math.random() * 16;
+    drop.style.left = `${m.cx}px`;
+    drop.style.top = `${m.cy + 10}px`;
+    drop.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+    drop.style.setProperty("--ty", `${Math.sin(angle) * dist - 6}px`);
+    fxLayerEl.appendChild(drop);
+    setTimeout(() => drop.remove(), 580);
+  }
+}
+
+function spawnMudFootprint(r, c) {
+  if (!cellMetrics.length) return;
+  const m = cellMetrics[r][c];
+  const mark = document.createElement("span");
+  mark.className = "mud-track-mark";
+  mark.style.left = `${m.cx}px`;
+  mark.style.top = `${m.cy + 12}px`;
+  fxLayerEl.appendChild(mark);
+  setTimeout(() => mark.remove(), 2250);
 }
 
 function spawnTag(r, c, text, kind) {
@@ -699,6 +848,17 @@ function countCoins(g) {
 function setStatus(msg, type = "info") {
   statusTextEl.textContent = msg;
   statusBannerEl.className = `toast ${type}`;
+}
+
+function configureScoreboardRow1(type, name, steps, cost, nodes) {
+  const row1 = document.getElementById("cmp-row-1");
+  const dot1 = document.getElementById("cmp-r1-dot");
+  row1.className = `sb-row sb-${type}`;
+  dot1.className = `sb-dot ${type}`;
+  document.getElementById("cmp-r1-name").textContent = name;
+  document.getElementById("cmp-r1-steps").textContent = steps;
+  document.getElementById("cmp-r1-cost").textContent = cost;
+  document.getElementById("cmp-r1-exp").textContent = nodes;
 }
 
 function updateRunButtonUI() {
@@ -740,7 +900,7 @@ function updateHUD() {
 
   moveCountPillEl.textContent = `${actionHistory.length} MOVES`;
   if (actionHistory.length === 0) {
-    pathStripEl.textContent = "Use Arrow Keys / WASD for manual control, or launch an AI solver →";
+    pathStripEl.textContent = "Use Arrow Keys / WASD for manual play, or launch an AI solver →";
   } else {
     pathStripEl.textContent = actionHistory.map((a) => DIR_ARROW[a] || a).join(" ");
     pathStripEl.scrollLeft = pathStripEl.scrollWidth;
@@ -762,7 +922,7 @@ function renderFullGrid() {
         el.innerHTML = `<div class="prism-wrap">${PRISM_SVG}</div>`;
       } else if (val === "S") {
         el.classList.add("has-item");
-        el.innerHTML = `<div class="origin-mark">ORIGIN</div>`;
+        el.innerHTML = `<div class="origin-mark">START</div>`;
       } else if (val === "~") {
         el.innerHTML = `${MUD_TOPO_SVG}<span class="mud-tag">3×</span>`;
       } else {
@@ -775,7 +935,7 @@ function renderFullGrid() {
   updateHUD();
 }
 
-function resetBoard(msg = "Ready. Select Slow pace to trace every single step clearly.", keepManual = false) {
+function resetBoard(msg = "Ready! Play manually with Arrow Keys, then Compare vs UCS.", keepManual = false) {
   animToken++;
   isBusy = false;
   isPaused = false;
@@ -783,14 +943,22 @@ function resetBoard(msg = "Ready. Select Slow pace to trace every single step cl
   isVictory = false;
   if (!keepManual) lastManualRun = null;
 
+  if (dizzyTimer) { clearTimeout(dizzyTimer); dizzyTimer = null; }
+  primaryMudSteps = 0;
+  altMudSteps = 0;
+  robotUcsEl.classList.remove("is-dizzy", "is-muddy", "is-muddy-light");
+  robotAltEl.classList.remove("is-dizzy", "is-muddy", "is-muddy-light");
+
   victoryOverlayEl.classList.add("hidden");
-  robotBfsEl.classList.add("hidden");
+  robotAltEl.classList.add("hidden");
   pathLabelsEl.innerHTML = "";
+  fxLayerEl.innerHTML = "";
   robotPos = findStart(baseGrid);
-  bfsBotPos = { ...robotPos };
+  altBotPos = { ...robotPos };
   collectedCoins.clear();
   ucsPathCoords = [];
   bfsPathCoords = [];
+  youPathCoords = [];
   manualTrail = [[robotPos.row, robotPos.col]];
   actionHistory = [];
   stepsTaken = 0;
@@ -819,12 +987,12 @@ function applyToolToCell(r, c) {
     baseGrid[old.row][old.col] = ".";
     baseGrid[r][c] = "S";
     audio.paint("S");
-    resetBoard("Origin position updated.");
+    resetBoard("Start position updated.");
     return;
   }
   if (cur === "S") {
     audio.err();
-    setStatus("Select the 'Origin' brush to relocate the starting point.", "error");
+    setStatus("Select the 'Start' brush to relocate the starting point.", "error");
     return;
   }
   if (selectedTool === "C" && cur !== "C" && countCoins(baseGrid) >= MAX_COINS) {
@@ -843,8 +1011,8 @@ function moveManual(dr, dc, forcedDir = null) {
   const nr = robotPos.row + dr;
   const nc = robotPos.col + dc;
   if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || baseGrid[nr][nc] === "#") {
-    audio.bump();
-    bumpActor(dr, dc);
+    audio.dizzyBonk();
+    triggerWallDizzy(dr, dc);
     return;
   }
 
@@ -857,6 +1025,7 @@ function moveManual(dr, dc, forcedDir = null) {
   manualTrail.push([nr, nc]);
   modeBadgeEl.textContent = "MANUAL";
 
+  handleRobotMudStep(robotUcsEl, true, nr, nc, isMud, true);
   if (isMud) spawnTag(nr, nc, "-3 MUD", "mud");
 
   const key = `${nr},${nc}`;
@@ -877,13 +1046,18 @@ function moveManual(dr, dc, forcedDir = null) {
   const total = countCoins(baseGrid);
   if (total > 0 && collectedCoins.size === total) {
     isVictory = true;
-    lastManualRun = { steps: stepsTaken, cost: totalCost };
+    lastManualRun = {
+      path: manualTrail.map((p) => [...p]),
+      actions: [...actionHistory],
+      steps: stepsTaken,
+      cost: totalCost,
+    };
     audio.win();
     spawnBurst(nr, nc, "#0D9468", 16);
     vicStepsEl.textContent = String(stepsTaken);
     vicCostEl.textContent = String(totalCost);
     victoryOverlayEl.classList.remove("hidden");
-    setStatus(`Cleared in ${stepsTaken} steps (Cost ${totalCost}). Movement locked — compare with AI!`, "success");
+    setStatus(`Cleared in ${stepsTaken} steps (Cost ${totalCost}). Click Compare vs UCS to race your route!`, "success");
     syncControls();
   }
 }
@@ -916,7 +1090,6 @@ async function animateWave(visited, waveClass, token) {
     for (const [r, c] of unique) cellElements[r][c].classList.add(waveClass);
     return;
   }
-
   for (let i = 0; i < unique.length; i++) {
     if (token !== animToken) return;
     const [r, c] = unique[i];
@@ -983,6 +1156,8 @@ async function runSingleSolver(algo) {
         const isMud = baseGrid[r][c] === "~";
         totalCost += isMud ? 3 : 1;
         actionHistory.push(data.actions[i - 1]);
+        handleRobotMudStep(robotUcsEl, true, r, c, isMud, speedMs > 0);
+
         const key = `${r},${c}`;
         const gotCoin = baseGrid[r][c] === "C" && !collectedCoins.has(key);
         if (gotCoin) {
@@ -1024,21 +1199,168 @@ async function runSingleSolver(algo) {
   }
 }
 
-async function runRaceMode(keepManual = false) {
+// ============================================================================
+// Dedicated YOUR Solution vs Optimal UCS Comparison Race!
+// ============================================================================
+async function runUserVsUcsCompare() {
+  if (!lastManualRun || !lastManualRun.path || lastManualRun.path.length < 2) {
+    runRaceMode();
+    return;
+  }
+
+  const userRun = {
+    path: lastManualRun.path.map((p) => [...p]),
+    steps: lastManualRun.steps,
+    cost: lastManualRun.cost,
+  };
+
+  resetBoard("Comparing YOUR manual route (Blue) vs Optimal UCS (Green)...", true);
+  manualTrail = [];
+  setPrimaryRoverLook("VS_YOU");
+  setAltRoverLook("YOU");
+  robotAltEl.classList.remove("hidden");
+  altBotPos = { ...robotPos };
+  placeActor(robotUcsEl, robotPos, true, 0, 0, 4, 3);
+  placeActor(robotAltEl, altBotPos, true, 0, 0, -4, -3);
+
+  const token = ++animToken;
+  isBusy = true;
+  modeBadgeEl.textContent = "YOU vs UCS";
+  syncControls();
+
+  try {
+    const ucsRes = await fetch("/api/solve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ grid: baseGrid, algorithm: "UCS" }),
+    });
+    const ucsData = await ucsRes.json();
+    if (token !== animToken) return;
+
+    if (!ucsRes.ok || !ucsData.found) {
+      audio.err();
+      setStatus(ucsData.error || "UCS comparison failed.", "error");
+      return;
+    }
+
+    comparePanelEl.classList.remove("hidden");
+    configureScoreboardRow1("you", "YOU", userRun.steps, userRun.cost, "Manual");
+    document.getElementById("cmp-ucs-steps").textContent = ucsData.actions.length;
+    document.getElementById("cmp-ucs-cost").textContent = ucsData.total_cost;
+    document.getElementById("cmp-ucs-exp").textContent = ucsData.expanded_count;
+
+    expandedCount = ucsData.expanded_count;
+    const maxLen = Math.max(userRun.path.length, ucsData.path.length);
+
+    for (let i = 0; i < maxLen; i++) {
+      if (token !== animToken) return;
+
+      // Replay YOUR Robot (Blue)
+      if (i < userRun.path.length) {
+        const [yr, yc] = userRun.path[i];
+        const ydr = i > 0 ? yr - altBotPos.row : 0;
+        const ydc = i > 0 ? yc - altBotPos.col : 0;
+        altBotPos = { row: yr, col: yc };
+        youPathCoords.push([yr, yc]);
+        if (i > 0) {
+          const yMud = baseGrid[yr][yc] === "~";
+          handleRobotMudStep(robotAltEl, false, yr, yc, yMud, speedMs > 0);
+          if (speedMs > 0 && yMud) spawnTag(yr, yc, "YOU -3", "mud");
+        }
+        if (speedMs > 0 || i === userRun.path.length - 1) {
+          placeActor(robotAltEl, altBotPos, speedMs === 0, ydr, ydc, -4, -3);
+        }
+      }
+
+      // Advance Optimal UCS Robot (Emerald)
+      if (i < ucsData.path.length) {
+        const [ur, uc] = ucsData.path[i];
+        const udr = i > 0 ? ur - robotPos.row : 0;
+        const udc = i > 0 ? uc - robotPos.col : 0;
+        robotPos = { row: ur, col: uc };
+        ucsPathCoords.push([ur, uc]);
+
+        if (i > 0) {
+          stepsTaken = i;
+          const isMud = baseGrid[ur][uc] === "~";
+          totalCost += isMud ? 3 : 1;
+          actionHistory.push(ucsData.actions[i - 1]);
+          handleRobotMudStep(robotUcsEl, true, ur, uc, isMud, speedMs > 0);
+
+          const key = `${ur},${uc}`;
+          const gotCoin = baseGrid[ur][uc] === "C" && !collectedCoins.has(key);
+          if (gotCoin) {
+            collectedCoins.add(key);
+            cellElements[ur][uc].classList.add("collected");
+          }
+          if (speedMs > 0) {
+            if (gotCoin) {
+              audio.coin(collectedCoins.size);
+              spawnBurst(ur, uc, "#EAB338", 10);
+            } else {
+              audio.step(isMud);
+            }
+          }
+        }
+        if (speedMs > 0 || i === ucsData.path.length - 1) {
+          placeActor(robotUcsEl, robotPos, speedMs === 0, udr, udc, 4, 3);
+        }
+      }
+
+      if (speedMs > 0 || i === maxLen - 1) {
+        redrawPaths();
+        updateHUD();
+        await waitPace(1.0, token);
+      }
+    }
+
+    if (token !== animToken) return;
+
+    const youMid = userRun.path[Math.floor(userRun.path.length / 2)];
+    const ucsMid = ucsData.path[Math.floor(ucsData.path.length / 2)];
+    const overlap = youMid && ucsMid && youMid[0] === ucsMid[0] && youMid[1] === ucsMid[1];
+
+    placeOnBoardPathLabel(userRun.path, `YOU • Cost ${userRun.cost}`, "you", overlap ? -18 : 0);
+    placeOnBoardPathLabel(ucsData.path, `UCS • Cost ${ucsData.total_cost}`, "ucs", overlap ? 18 : 0);
+
+    const diff = userRun.cost - ucsData.total_cost;
+    const verdictEl = document.getElementById("cmp-verdict");
+    if (diff === 0) {
+      verdictEl.textContent = `🏆 Perfect! Your solution matched optimal UCS (Cost ${ucsData.total_cost})!`;
+    } else {
+      verdictEl.textContent = `🤖 UCS saved ${diff} cost over your run (UCS: ${ucsData.total_cost} vs You: ${userRun.cost})`;
+    }
+
+    isVictory = true;
+    audio.win();
+    spawnBurst(robotPos.row, robotPos.col, "#0D9468", 16);
+    setStatus(`Comparison done — YOU (Blue): Cost ${userRun.cost} vs UCS (Green): Cost ${ucsData.total_cost}.`, "success");
+  } catch (_) {
+    audio.err();
+    setStatus("Cannot connect to Python Flask server.", "error");
+  } finally {
+    if (token === animToken) { isBusy = false; isPaused = false; syncControls(); }
+  }
+}
+
+// ============================================================================
+// BFS vs UCS Head-to-Head Mode (Available anytime from Strategy panel)
+// ============================================================================
+async function runRaceMode() {
   if (countCoins(baseGrid) === 0) {
     audio.err();
     setStatus("Place at least 1 coin to race BFS vs UCS.", "error");
     return;
   }
 
-  const manualSnap = keepManual ? lastManualRun : null;
-  resetBoard("Racing BFS (Rose) vs UCS (Emerald) — click Pause anytime to inspect.", keepManual);
+  resetBoard("Racing BFS (Rose) vs UCS (Emerald) — click Pause anytime to inspect.");
   manualTrail = [];
   setPrimaryRoverLook("UCS");
-  robotBfsEl.classList.remove("hidden");
-  bfsBotPos = { ...robotPos };
+  setAltRoverLook("BFS");
+  robotAltEl.classList.remove("hidden");
+  altBotPos = { ...robotPos };
   placeActor(robotUcsEl, robotPos, true, 0, 0, 4, 3);
-  placeActor(robotBfsEl, bfsBotPos, true, 0, 0, -4, -3);
+  placeActor(robotAltEl, altBotPos, true, 0, 0, -4, -3);
 
   const token = ++animToken;
   isBusy = true;
@@ -1070,10 +1392,13 @@ async function runRaceMode(keepManual = false) {
     }
 
     comparePanelEl.classList.remove("hidden");
-    document.getElementById("cmp-bfs-steps").textContent = bfsData.found ? bfsData.actions.length : "—";
-    document.getElementById("cmp-bfs-cost").textContent = bfsData.found ? bfsData.total_cost : "—";
-    document.getElementById("cmp-bfs-exp").textContent = bfsData.expanded_count;
-
+    configureScoreboardRow1(
+      "bfs",
+      "BFS",
+      bfsData.found ? bfsData.actions.length : "—",
+      bfsData.found ? bfsData.total_cost : "—",
+      bfsData.expanded_count
+    );
     document.getElementById("cmp-ucs-steps").textContent = ucsData.found ? ucsData.actions.length : "—";
     document.getElementById("cmp-ucs-cost").textContent = ucsData.found ? ucsData.total_cost : "—";
     document.getElementById("cmp-ucs-exp").textContent = ucsData.expanded_count;
@@ -1094,15 +1419,17 @@ async function runRaceMode(keepManual = false) {
 
       if (i < bfsData.path.length) {
         const [br, bc] = bfsData.path[i];
-        const bdr = i > 0 ? br - bfsBotPos.row : 0;
-        const bdc = i > 0 ? bc - bfsBotPos.col : 0;
-        bfsBotPos = { row: br, col: bc };
+        const bdr = i > 0 ? br - altBotPos.row : 0;
+        const bdc = i > 0 ? bc - altBotPos.col : 0;
+        altBotPos = { row: br, col: bc };
         bfsPathCoords.push([br, bc]);
-        if (i > 0 && speedMs > 0 && baseGrid[br][bc] === "~") {
-          spawnTag(br, bc, "BFS -3", "mud");
+        if (i > 0) {
+          const bMud = baseGrid[br][bc] === "~";
+          handleRobotMudStep(robotAltEl, false, br, bc, bMud, speedMs > 0);
+          if (speedMs > 0 && bMud) spawnTag(br, bc, "BFS -3", "mud");
         }
         if (speedMs > 0 || i === bfsData.path.length - 1) {
-          placeActor(robotBfsEl, bfsBotPos, speedMs === 0, bdr, bdc, -4, -3);
+          placeActor(robotAltEl, altBotPos, speedMs === 0, bdr, bdc, -4, -3);
         }
       }
 
@@ -1118,6 +1445,8 @@ async function runRaceMode(keepManual = false) {
           const isMud = baseGrid[ur][uc] === "~";
           totalCost += isMud ? 3 : 1;
           actionHistory.push(ucsData.actions[i - 1]);
+          handleRobotMudStep(robotUcsEl, true, ur, uc, isMud, speedMs > 0);
+
           const key = `${ur},${uc}`;
           const gotCoin = baseGrid[ur][uc] === "C" && !collectedCoins.has(key);
           if (gotCoin) {
@@ -1154,15 +1483,9 @@ async function runRaceMode(keepManual = false) {
     placeOnBoardPathLabel(ucsData.path, `UCS • Cost ${ucsData.total_cost}`, "ucs", overlap ? 18 : 0);
 
     const saved = bfsData.total_cost - ucsData.total_cost;
-    let verdict = saved > 0
+    verdictEl.textContent = saved > 0
       ? `UCS wins — saved ${saved} cost by avoiding mud`
       : "Tie — both strategies found equal optimal cost";
-    if (manualSnap) {
-      verdict = manualSnap.cost === ucsData.total_cost
-        ? `Optimal! Your manual cost (${manualSnap.cost}) matched UCS`
-        : `UCS optimal cost: ${ucsData.total_cost} (Your run: ${manualSnap.cost})`;
-    }
-    verdictEl.textContent = verdict;
 
     isVictory = true;
     audio.win();
@@ -1272,7 +1595,7 @@ themeToggleBtn.addEventListener("click", () => {
 
 runBtn.addEventListener("click", () => {
   runBtn.blur();
-  if (selectedMode === "RACE") runRaceMode(false);
+  if (selectedMode === "RACE") runRaceMode();
   else runSingleSolver(selectedMode);
 });
 
@@ -1290,8 +1613,7 @@ resetBtn.addEventListener("click", () => { resetBtn.blur(); audio.click(); reset
 
 vicRaceBtn.addEventListener("click", () => {
   vicRaceBtn.blur();
-  document.querySelector('[data-mode="RACE"]').click();
-  runRaceMode(true);
+  runUserVsUcsCompare();
 });
 vicReplayBtn.addEventListener("click", () => { vicReplayBtn.blur(); audio.click(); resetBoard(); });
 vicCloseBtn.addEventListener("click", () => { vicCloseBtn.blur(); audio.click(); victoryOverlayEl.classList.add("hidden"); });

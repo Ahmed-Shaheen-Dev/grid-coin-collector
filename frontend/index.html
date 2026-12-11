@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grid Coin Collector — Architectural Pathfinding Studio</title>
+  <title>Grid Coin Collector — AI Pathfinding Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -34,12 +34,12 @@
       </nav>
 
       <div class="top-actions">
-        <button id="music-toggle" class="pill-btn active" title="Toggle Ambient Music">
+        <button id="music-toggle" class="pill-btn active" title="Toggle Background Music">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          <span>Ambient</span>
+          <span>Music</span>
         </button>
-        <button id="sfx-toggle" class="pill-btn active" title="Toggle Tactile Sound Effects">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <button id="sfx-toggle" class="pill-btn active" title="Toggle Sound Effects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <span>SFX</span>
         </button>
         <button id="theme-toggle" class="pill-btn icon-only" title="Switch Light / Dark Theme" aria-label="Switch Theme">☾</button>
@@ -48,7 +48,7 @@
 
     <!-- Main 2-Column Workspace -->
     <main class="main-layout">
-      <!-- Left: Tactile Diorama Board -->
+      <!-- Left: Tactile Game Board -->
       <section class="board-card">
         <div class="board-top">
           <div class="board-title-group">
@@ -57,8 +57,8 @@
           </div>
           <div class="mini-legend">
             <span><i class="lg lg-floor"></i>Floor (1)</span>
-            <span><i class="lg lg-mud">3×</i>Rough (3)</span>
-            <span><i class="lg lg-wall"></i>Obstacle</span>
+            <span><i class="lg lg-mud">3×</i>Mud (3)</span>
+            <span><i class="lg lg-wall"></i>Wall</span>
           </div>
         </div>
 
@@ -73,22 +73,22 @@
                 <div id="path-labels-layer" class="path-labels-layer" aria-hidden="true"></div>
                 <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
-                <!-- Precision Autonomous Rover Discs -->
+                <!-- Primary & Comparison Robot Actors -->
                 <div id="robot-ucs" class="rover-actor" aria-hidden="true"></div>
                 <div id="robot-bfs" class="rover-actor hidden" aria-hidden="true"></div>
 
-                <!-- Stage Cleared Modal -->
+                <!-- Stage Cleared Modal (Compares YOUR Run vs UCS!) -->
                 <div id="victory-overlay" class="victory-overlay hidden" role="dialog" aria-label="Stage Cleared">
                   <div class="victory-box">
                     <button id="vic-close-btn" class="vic-x" aria-label="Close">×</button>
-                    <span class="vic-tag">MISSION COMPLETE</span>
-                    <h2>All Targets Collected</h2>
+                    <span class="vic-tag">STAGE CLEARED</span>
+                    <h2>All Coins Collected!</h2>
                     <div class="vic-nums">
-                      <div><span>STEPS</span><strong id="vic-steps">0</strong></div>
-                      <div><span>TOTAL COST</span><strong id="vic-cost">0</strong></div>
+                      <div><span>YOUR STEPS</span><strong id="vic-steps">0</strong></div>
+                      <div><span>YOUR COST</span><strong id="vic-cost">0</strong></div>
                     </div>
                     <div class="vic-btns">
-                      <button id="vic-race-btn" class="btn btn-race">Compare vs AI</button>
+                      <button id="vic-race-btn" class="btn btn-race">Compare vs UCS</button>
                       <button id="vic-replay-btn" class="btn btn-soft">Replay</button>
                     </div>
                   </div>
@@ -98,19 +98,19 @@
           </div>
         </div>
 
-        <!-- Bottom Dock: Terrain Sculpting + Move Timeline -->
+        <!-- Bottom Dock: Terrain Editor + Move Log -->
         <div class="board-dock">
           <div class="editor-dock" role="toolbar" aria-label="Terrain Editor">
             <span class="dock-label">Draw</span>
-            <button class="brush active" data-tool="C"><i class="dot dot-coin"></i>Target <em id="coin-count-inline">2/5</em></button>
+            <button class="brush active" data-tool="C"><i class="dot dot-coin"></i>Coin <em id="coin-count-inline">2/5</em></button>
             <button class="brush" data-tool="~"><i class="dot dot-mud"></i>Mud 3×</button>
             <button class="brush" data-tool="#"><i class="dot dot-wall"></i>Wall</button>
-            <button class="brush" data-tool="S"><i class="dot dot-start"></i>Origin</button>
+            <button class="brush" data-tool="S"><i class="dot dot-start"></i>Start</button>
             <button class="brush" data-tool="."><i class="dot dot-erase"></i>Clear</button>
           </div>
           <div class="move-log">
             <span id="move-count-pill" class="move-badge">0 MOVES</span>
-            <div id="path-strip" class="move-track">Use Arrow Keys / WASD for manual control, or launch an AI solver →</div>
+            <div id="path-strip" class="move-track">Use Arrow Keys / WASD for manual play, or launch an AI solver →</div>
           </div>
         </div>
       </section>
@@ -148,13 +148,13 @@
                 <span class="mc-pill race">BFS vs UCS</span>
                 <span class="mc-check">Select</span>
               </div>
-              <strong>Simultaneous Dual-Rover Race</strong>
-              <p>Watch both algorithms compete live on the exact same map.</p>
+              <strong>Simultaneous Dual-Robot Race</strong>
+              <p>Watch BFS and UCS compete live on the exact same map.</p>
             </button>
           </div>
         </div>
 
-        <!-- 2. Execution & True Slow Playback -->
+        <!-- 2. Execution & Playback Pace -->
         <div class="card">
           <div class="card-head">
             <h2>Playback Pace</h2>
@@ -176,7 +176,7 @@
           </div>
         </div>
 
-        <!-- 3. Telemetry & Scoreboard -->
+        <!-- 3. Telemetry & Dynamic Scoreboard (YOU vs UCS or BFS vs UCS) -->
         <div class="card results-card">
           <div class="card-head">
             <h2>Telemetry</h2>
@@ -185,7 +185,7 @@
 
           <div class="kpi-row">
             <div class="kpi">
-              <span>Targets</span>
+              <span>Coins</span>
               <strong id="stat-coins">0/2</strong>
             </div>
             <div class="kpi">
@@ -204,16 +204,16 @@
 
           <div id="compare-panel" class="scoreboard hidden">
             <div class="sb-row sb-head">
-              <span>Strategy</span><span>Steps</span><span>Cost</span><span>Nodes</span>
+              <span>Runner</span><span>Steps</span><span>Cost</span><span>Nodes</span>
             </div>
-            <div class="sb-row sb-bfs">
-              <span class="sb-label"><i class="sb-dot bfs"></i>BFS</span>
-              <strong id="cmp-bfs-steps">-</strong>
-              <strong id="cmp-bfs-cost">-</strong>
-              <span id="cmp-bfs-exp">-</span>
+            <div id="cmp-row-1" class="sb-row sb-bfs">
+              <span class="sb-label"><i id="cmp-r1-dot" class="sb-dot bfs"></i><em id="cmp-r1-name">BFS</em></span>
+              <strong id="cmp-r1-steps">-</strong>
+              <strong id="cmp-r1-cost">-</strong>
+              <span id="cmp-r1-exp">-</span>
             </div>
             <div class="sb-row sb-ucs">
-              <span class="sb-label"><i class="sb-dot ucs"></i>UCS</span>
+              <span class="sb-label"><i class="sb-dot ucs"></i><em>UCS</em></span>
               <strong id="cmp-ucs-steps">-</strong>
               <strong id="cmp-ucs-cost">-</strong>
               <span id="cmp-ucs-exp">-</span>
@@ -223,7 +223,7 @@
 
           <div id="status-banner" class="toast info">
             <span class="toast-dot"></span>
-            <span id="status-text">Ready. Select Slow pace to trace every single step clearly.</span>
+            <span id="status-text">Ready! Play manually with Arrow Keys, then Compare vs UCS.</span>
           </div>
         </div>
       </aside>
