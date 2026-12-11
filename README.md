@@ -1,5 +1,7 @@
 ﻿# Grid Coin Collector
 
+**Live Demo:** [grid-coin-collector.onrender.com](https://grid-coin-collector.onrender.com) *(hosted on Render free tier; first load after inactivity may take ~30-50s)*
+
 An interactive pathfinding workbench and state-space search visualizer comparing **Breadth-First Search (BFS)** and **Uniform Cost Search (UCS)** on a weighted 8x8 grid.
 
 Built with a decoupled **Python / Flask** backend for search execution and a zero-dependency **HTML5 / CSS3 / JavaScript** frontend for real-time visualization, manual play, and head-to-head algorithm comparison.
