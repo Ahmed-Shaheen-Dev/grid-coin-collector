@@ -2,46 +2,116 @@
 const MAX_COINS = 5;
 const DIR_ARROW = { UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→" };
 
-// Precision Industrial Autonomous Rover Disc (Braun / Monument Valley Aesthetic)
+// Realistic 3D-Shaded Autonomous Explorer Robot SVG (Unique gradient IDs per bot)
 function buildRoverSVG(accentColor, badgeText, badgeClass) {
+  const id = badgeClass;
   return `
     <span class="rover-tag ${badgeClass}">${badgeText}</span>
-    <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none">
-      <circle cx="32" cy="34" r="24" fill="#0F172A" opacity="0.16"/>
-      <circle cx="32" cy="32" r="23" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
-      <circle cx="32" cy="32" r="18.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-      <g class="rover-dial">
-        <circle cx="32" cy="32" r="14" fill="#121620"/>
-        <path d="M23.5 24.5 A11.5 11.5 0 0 1 40.5 24.5" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round"/>
-        <polygon points="32,14 35.5,20 28.5,20" fill="${accentColor}"/>
-        <circle cx="32" cy="32" r="4.8" fill="${accentColor}"/>
-        <circle cx="32" cy="32" r="2" fill="#FFFFFF"/>
+    <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" class="bot-svg" style="transition: transform 0.16s ease-out;">
+      <defs>
+        <linearGradient id="metal_${id}" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="45%" stop-color="#E2E8F0"/>
+          <stop offset="100%" stop-color="#94A3B8"/>
+        </linearGradient>
+        <linearGradient id="darkMetal_${id}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#475569"/>
+          <stop offset="100%" stop-color="#1E293B"/>
+        </linearGradient>
+        <linearGradient id="visor_${id}" x1="16" y1="14" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1E293B"/>
+          <stop offset="50%" stop-color="#0F172A"/>
+          <stop offset="100%" stop-color="#020617"/>
+        </linearGradient>
+        <radialGradient id="core_${id}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="45%" stop-color="${accentColor}"/>
+          <stop offset="100%" stop-color="${accentColor}" stop-opacity="0.25"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Soft Ground Cast Shadow -->
+      <ellipse cx="32" cy="57.5" rx="19" ry="4" fill="#0F172A" opacity="0.22"/>
+
+      <!-- Sensor Antenna -->
+      <line x1="43" y1="7" x2="41" y2="14" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="43.3" cy="6.2" r="2.4" fill="${accentColor}"/>
+
+      <!-- Left & Right Motorized Treads -->
+      <rect x="8.5" y="37" width="8.5" height="19" rx="4" fill="url(#darkMetal_${id})" stroke="#0F172A" stroke-width="1.3"/>
+      <line x1="9.5" y1="42" x2="16" y2="42" stroke="#64748B" stroke-width="1.2"/>
+      <line x1="9.5" y1="46.5" x2="16" y2="46.5" stroke="#64748B" stroke-width="1.2"/>
+      <line x1="9.5" y1="51" x2="16" y2="51" stroke="#64748B" stroke-width="1.2"/>
+
+      <rect x="47" y="37" width="8.5" height="19" rx="4" fill="url(#darkMetal_${id})" stroke="#0F172A" stroke-width="1.3"/>
+      <line x1="48" y1="42" x2="54.5" y2="42" stroke="#64748B" stroke-width="1.2"/>
+      <line x1="48" y1="46.5" x2="54.5" y2="46.5" stroke="#64748B" stroke-width="1.2"/>
+      <line x1="48" y1="51" x2="54.5" y2="51" stroke="#64748B" stroke-width="1.2"/>
+
+      <!-- Lower Chassis / Torso -->
+      <rect x="17" y="35" width="30" height="19" rx="6" fill="url(#metal_${id})" stroke="#334155" stroke-width="1.5"/>
+      <rect x="21" y="38.5" width="22" height="11.5" rx="3.5" fill="#1E293B"/>
+      <!-- Glowing Chest Core & Vent Lines -->
+      <circle cx="32" cy="44.2" r="4.2" fill="url(#core_${id})"/>
+      <rect x="23" y="42.5" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
+      <rect x="23" y="45" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
+      <rect x="37.5" y="42.5" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
+      <rect x="37.5" y="45" width="3.5" height="1.4" rx="0.7" fill="#64748B"/>
+
+      <!-- Neck Collar -->
+      <rect x="26" y="31" width="12" height="4.5" rx="1.5" fill="#334155"/>
+
+      <!-- Sculpted Metallic Head Shell -->
+      <rect x="13" y="11" width="38" height="22" rx="9.5" fill="url(#metal_${id})" stroke="#334155" stroke-width="1.6"/>
+      <!-- Side Ear Audio Modules -->
+      <rect x="10" y="17.5" width="3.5" height="9" rx="1.7" fill="${accentColor}"/>
+      <rect x="50.5" y="17.5" width="3.5" height="9" rx="1.7" fill="${accentColor}"/>
+
+      <!-- Glossy Dark Obsidian Glass Visor -->
+      <rect x="17.5" y="15" width="29" height="14" rx="6" fill="url(#visor_${id})" stroke="#475569" stroke-width="1"/>
+      <!-- Realistic Glass Reflection Streak -->
+      <path d="M21 16.5 L28 16.5 L23 27.5 L19.5 27.5 Z" fill="#FFFFFF" opacity="0.14"/>
+
+      <!-- Expressive Optical Camera Lenses (Track Movement Direction) -->
+      <g class="bot-optics" style="transition: transform 0.14s ease-out;">
+        <circle cx="25.5" cy="22" r="3.8" fill="${accentColor}" opacity="0.28"/>
+        <circle cx="25.5" cy="22" r="2.7" fill="${accentColor}"/>
+        <circle cx="26.3" cy="21.1" r="1" fill="#FFFFFF"/>
+
+        <circle cx="38.5" cy="22" r="3.8" fill="${accentColor}" opacity="0.28"/>
+        <circle cx="38.5" cy="22" r="2.7" fill="${accentColor}"/>
+        <circle cx="39.3" cy="21.1" r="1" fill="#FFFFFF"/>
       </g>
     </svg>`;
 }
 
-// Faceted Golden Geometric Prism Target (No cartoonish $ coins)
+// Realistic 3D-Shaded Metallic Gold Coin SVG
 const PRISM_SVG = `
 <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
   <defs>
-    <linearGradient id="prismTop" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FEF3C7"/>
-      <stop offset="50%" stop-color="#F59E0B"/>
+    <linearGradient id="coinFace3D" x1="8" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="35%" stop-color="#FACC15"/>
+      <stop offset="75%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="coinInner3D" x1="36" y1="34" x2="12" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
       <stop offset="100%" stop-color="#B45309"/>
     </linearGradient>
-    <linearGradient id="prismInner" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="100%" stop-color="#FBBF24"/>
-    </linearGradient>
   </defs>
-  <ellipse cx="24" cy="41.5" rx="10" ry="2.2" fill="#0F172A" opacity="0.15"/>
-  <polygon points="24,6 40,22 24,38 8,22" fill="url(#prismTop)" stroke="#92400E" stroke-width="1.5" stroke-linejoin="round"/>
-  <polygon points="24,12 34,22 24,32 14,22" fill="url(#prismInner)" opacity="0.88"/>
-  <line x1="24" y1="6" x2="24" y2="38" stroke="#FFFFFF" stroke-width="1" opacity="0.45"/>
-  <line x1="8" y1="22" x2="40" y2="22" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
+  <ellipse cx="24" cy="41.5" rx="13" ry="3" fill="#0F172A" opacity="0.2"/>
+  <!-- 3D Coin Thickness Rim -->
+  <circle cx="24" cy="25" r="15.5" fill="#92400E"/>
+  <!-- Main Gold Face -->
+  <circle cx="24" cy="22.5" r="15.5" fill="url(#coinFace3D)" stroke="#B45309" stroke-width="1.2"/>
+  <circle cx="24" cy="22.5" r="11.5" fill="url(#coinInner3D)" stroke="#FEF08A" stroke-width="1.1" opacity="0.9"/>
+  <!-- Embossed Star Crest -->
+  <polygon points="24,14.5 26.3,19.4 31.6,20.1 27.7,23.8 28.7,29 24,26.5 19.3,29 20.3,23.8 16.4,20.1 21.7,19.4" fill="#FEF9C3" stroke="#92400E" stroke-width="0.8" stroke-linejoin="round"/>
+  <!-- Specular Metallic Sheen -->
+  <path d="M14 14 Q20 10 27 11 L15 26 Q11 20 14 14 Z" fill="#FFFFFF" opacity="0.26"/>
 </svg>`;
 
-// Subtle Topographic Contour SVG for Rough Mud Terrain
 const MUD_TOPO_SVG = `
 <svg class="mud-topo" viewBox="0 0 60 60" fill="none">
   <path d="M-4 18 C 12 10, 26 26, 44 16 C 52 12, 58 14, 64 18" stroke="var(--mud-stroke)" stroke-width="1.4"/>
@@ -98,8 +168,7 @@ const PRESETS = {
 };
 
 // ============================================================================
-// Lush Ambient Soundscape Engine (Warm Pad Swells + Stereo Delay Echo + Foley)
-// Zero harsh arcade beeps — serene, atmospheric, Monument Valley inspired
+// Crash-Free Ambient Audio Engine (Zero Recursive Calls)
 // ============================================================================
 class AmbientAudio {
   constructor() {
@@ -112,67 +181,69 @@ class AmbientAudio {
     this.chordIdx = 0;
   }
 
-  unlock() {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      this.ctx = new AC();
+  initContext() {
+    if (this.ctx) return this.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    this.ctx = new AC();
 
-      const comp = this.ctx.createDynamicsCompressor();
-      comp.connect(this.ctx.destination);
+    const comp = this.ctx.createDynamicsCompressor();
+    comp.connect(this.ctx.destination);
 
-      this.dryBus = this.ctx.createGain();
-      this.dryBus.gain.value = 0.72;
-      this.dryBus.connect(comp);
+    this.dryBus = this.ctx.createGain();
+    this.dryBus.gain.value = 0.72;
+    this.dryBus.connect(comp);
 
-      // Warm stereo-like feedback echo bus for dreamy spatial tail
-      this.wetInput = this.ctx.createGain();
-      this.wetInput.gain.value = 0.42;
+    this.wetInput = this.ctx.createGain();
+    this.wetInput.gain.value = 0.4;
 
-      const delay = this.ctx.createDelay(1.0);
-      delay.delayTime.value = 0.42;
+    const delay = this.ctx.createDelay(1.0);
+    delay.delayTime.value = 0.42;
 
-      const echoFilter = this.ctx.createBiquadFilter();
-      echoFilter.type = "lowpass";
-      echoFilter.frequency.value = 1250;
+    const echoFilter = this.ctx.createBiquadFilter();
+    echoFilter.type = "lowpass";
+    echoFilter.frequency.value = 1200;
 
-      const feedback = this.ctx.createGain();
-      feedback.gain.value = 0.36;
+    const feedback = this.ctx.createGain();
+    feedback.gain.value = 0.34;
 
-      this.wetInput.connect(delay);
-      delay.connect(echoFilter);
-      echoFilter.connect(feedback);
-      feedback.connect(delay);
-      echoFilter.connect(comp);
-    }
+    this.wetInput.connect(delay);
+    delay.connect(echoFilter);
+    echoFilter.connect(feedback);
+    feedback.connect(delay);
+    echoFilter.connect(comp);
 
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume().then(() => {
-        if (this.musicOn && !this.bgmTimer) this.startAmbient();
-      });
-    } else if (this.musicOn && !this.bgmTimer) {
-      this.startAmbient();
-    }
     return this.ctx;
   }
 
-  // Warm lush synth voice with gentle lowpass filtering and optional reverb send
-  playPad(freq, dur, { vol = 0.06, attack = 0.9, delay = 0, detune = 0, wet = true } = {}) {
-    try {
-      const ctx = this.unlock();
-      if (!ctx) return;
-      const t = ctx.currentTime + delay;
+  unlock() {
+    const ctx = this.initContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      ctx.resume()
+        .then(() => {
+          if (this.musicOn && !this.bgmTimer) this.startAmbient();
+        })
+        .catch(() => {});
+    } else if (this.musicOn && !this.bgmTimer) {
+      this.startAmbient();
+    }
+  }
 
-      const osc = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
+  playPad(freq, dur, { vol = 0.06, attack = 0.9, delay = 0, detune = 0, wet = true } = {}) {
+    if (!this.ctx || this.ctx.state !== "running") return;
+    try {
+      const t = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
 
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, t);
       osc.detune.setValueAtTime(detune, t);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(950, t);
+      filter.frequency.setValueAtTime(920, t);
 
       gain.gain.setValueAtTime(0.0001, t);
       gain.gain.linearRampToValueAtTime(vol, t + attack);
@@ -188,16 +259,18 @@ class AmbientAudio {
     } catch (_) {}
   }
 
-  // Crisp bell / tactile tone for interactive feedback
   playTone(freq, dur, { type = "sine", vol = 0.14, delay = 0, slideTo = null, cutoff = 2200, wet = true } = {}) {
+    if (!this.ctx) this.initContext();
+    if (!this.ctx) return;
+    if (this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.ctx.state !== "running") return;
     try {
-      const ctx = this.unlock();
-      if (!ctx) return;
-      const t = ctx.currentTime + delay;
-
-      const osc = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
+      const t = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
 
       osc.type = type;
       osc.frequency.setValueAtTime(freq, t);
@@ -222,15 +295,13 @@ class AmbientAudio {
     } catch (_) {}
   }
 
-  // Slow, hypnotic 4-chord ambient progression (no rigid beeps!)
   startAmbient() {
     if (this.bgmTimer || !this.musicOn) return;
-
     const progression = [
-      { chord: [130.81, 196.00, 246.94, 293.66], sparkle: [523.25, 587.33] }, // Cmaj9
-      { chord: [110.00, 164.81, 246.94, 261.63], sparkle: [493.88, 659.25] }, // Am9
-      { chord: [174.61, 220.00, 261.63, 329.63], sparkle: [523.25, 659.25] }, // Fmaj7
-      { chord: [146.83, 196.00, 246.94, 329.63], sparkle: [587.33, 493.88] }, // G6/D
+      { chord: [130.81, 196.00, 246.94, 293.66], sparkle: [523.25, 587.33] },
+      { chord: [110.00, 164.81, 246.94, 261.63], sparkle: [493.88, 659.25] },
+      { chord: [174.61, 220.00, 261.63, 329.63], sparkle: [523.25, 659.25] },
+      { chord: [146.83, 196.00, 246.94, 329.63], sparkle: [587.33, 493.88] },
     ];
 
     const swell = () => {
@@ -238,28 +309,27 @@ class AmbientAudio {
       const bar = progression[this.chordIdx % progression.length];
       bar.chord.forEach((f, idx) => {
         this.playPad(f, 4.4, {
-          vol: idx === 0 ? 0.085 : 0.042,
+          vol: idx === 0 ? 0.08 : 0.04,
           attack: 1.15,
           detune: idx % 2 === 0 ? -4 : 4,
           wet: true,
         });
       });
 
-      // One delicate distant piano/celesta droplet halfway through the swell
       const sparkNote = bar.sparkle[this.chordIdx % bar.sparkle.length];
-      this.playTone(sparkNote, 1.35, {
+      this.playTone(sparkNote, 1.3, {
         type: "sine",
-        vol: 0.045,
+        vol: 0.04,
         delay: 1.4,
-        cutoff: 1600,
+        cutoff: 1550,
         wet: true,
       });
-
       this.chordIdx++;
     };
 
-    swell();
+    // Assign timer BEFORE calling swell() so re-entrancy is impossible
     this.bgmTimer = setInterval(swell, 3900);
+    swell();
   }
 
   stopAmbient() {
@@ -273,7 +343,7 @@ class AmbientAudio {
     this.musicOn = !this.musicOn;
     if (this.musicOn) {
       this.unlock();
-      this.startAmbient();
+      if (!this.bgmTimer) this.startAmbient();
     } else {
       this.stopAmbient();
     }
@@ -286,7 +356,6 @@ class AmbientAudio {
     return this.sfxOn;
   }
 
-  // Soft mechanical wooden UI click
   click() {
     if (!this.sfxOn) return;
     this.playTone(460, 0.038, { type: "sine", vol: 0.11, slideTo: 310, cutoff: 1500, wet: false });
@@ -298,7 +367,6 @@ class AmbientAudio {
     this.playTone(f, 0.06, { type: "sine", vol: 0.12, slideTo: f * 0.85, cutoff: 1400, wet: false });
   }
 
-  // Tactile soft chess-piece step on ceramic vs cushioned mud thud
   step(isMud) {
     if (!this.sfxOn) return;
     if (isMud) {
@@ -313,7 +381,6 @@ class AmbientAudio {
     this.playTone(105, 0.09, { type: "triangle", vol: 0.2, slideTo: 52, cutoff: 380, wet: false });
   }
 
-  // Shimmering crystal bell chime with harmonic echo
   coin(combo = 1) {
     if (!this.sfxOn) return;
     const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
@@ -322,7 +389,6 @@ class AmbientAudio {
     this.playTone(f * 1.5, 0.55, { type: "sine", vol: 0.1, delay: 0.06, cutoff: 2600, wet: true });
   }
 
-  // Warm luminous completion chord swell
   win() {
     if (!this.sfxOn) return;
     [392.0, 493.88, 587.33, 783.99].forEach((f, i) => {
@@ -488,7 +554,6 @@ function placeActor(actorEl, pos, instant = false, dr = 0, dc = 0, offsetX = 0, 
   const m = cellMetrics[pos.row][pos.col];
   actorEl.classList.toggle("instant", instant);
   if (!instant) {
-    // Sync physical glide duration with playback pace so Slow glides gracefully!
     const glideMs = isBusy ? Math.max(60, Math.min(360, Math.round(speedMs * 0.82))) : 150;
     actorEl.style.transitionDuration = `${glideMs}ms`;
   }
@@ -496,10 +561,13 @@ function placeActor(actorEl, pos, instant = false, dr = 0, dc = 0, offsetX = 0, 
   actorEl.style.height = `${m.h}px`;
   actorEl.style.transform = `translate3d(${m.left + offsetX}px, ${m.top + offsetY}px, 0)`;
 
-  const dial = actorEl.querySelector(".rover-dial");
-  if (dial && (dr !== 0 || dc !== 0)) {
-    const angle = dr === -1 ? 0 : dc === 1 ? 90 : dr === 1 ? 180 : -90;
-    dial.style.transform = `rotate(${angle}deg)`;
+  const optics = actorEl.querySelector(".bot-optics");
+  if (optics) {
+    optics.style.transform = `translate(${dc * 3}px, ${dr * 2}px)`;
+  }
+  const svg = actorEl.querySelector(".bot-svg");
+  if (svg) {
+    svg.style.transform = `rotate(${dc * 4}deg)`;
   }
 }
 
@@ -512,7 +580,6 @@ function bumpActor(dr, dc) {
   setTimeout(() => placeActor(robotUcsEl, robotPos, false, dr, dc), 95);
 }
 
-// Smooth Rounded-Corner SVG Path Builder (Eliminates jagged Atari lines!)
 function buildRoundedSvgPath(coords, offset = 0, radius = 12) {
   if (coords.length < 2) return "";
   const pts = coords.map(([r, c]) => {
@@ -762,7 +829,7 @@ function applyToolToCell(r, c) {
   }
   if (selectedTool === "C" && cur !== "C" && countCoins(baseGrid) >= MAX_COINS) {
     audio.err();
-    setStatus(`Maximum ${MAX_COINS} targets allowed for instant state-space search.`, "error");
+    setStatus(`Maximum ${MAX_COINS} coins allowed for instant state-space search.`, "error");
     return;
   }
   if (cur === selectedTool) return;
@@ -798,7 +865,7 @@ function moveManual(dr, dc, forcedDir = null) {
     cellElements[nr][nc].classList.add("collected");
     audio.coin(collectedCoins.size);
     spawnBurst(nr, nc, "#EAB338", 12);
-    spawnTag(nr, nc, "+1 TARGET", "coin");
+    spawnTag(nr, nc, "+1 COIN", "coin");
   } else {
     audio.step(isMud);
   }
@@ -821,7 +888,6 @@ function moveManual(dr, dc, forcedDir = null) {
   }
 }
 
-// Pause-aware step timer (respects live speed changes & Pause button!)
 async function waitPace(factor, token) {
   if (speedMs === 0) return;
   let elapsed = 0;
@@ -862,7 +928,7 @@ async function animateWave(visited, waveClass, token) {
 async function runSingleSolver(algo) {
   if (countCoins(baseGrid) === 0) {
     audio.err();
-    setStatus("Place at least 1 target prism on the board first.", "error");
+    setStatus("Place at least 1 coin on the board first.", "error");
     return;
   }
 
@@ -897,7 +963,7 @@ async function runSingleSolver(algo) {
 
     if (!data.found) {
       audio.err();
-      setStatus(`${algo}: Targets are walled off — no valid route exists.`, "error");
+      setStatus(`${algo}: Coins are walled off — no valid route exists.`, "error");
       return;
     }
 
@@ -928,7 +994,7 @@ async function runSingleSolver(algo) {
           if (gotCoin) {
             audio.coin(collectedCoins.size);
             spawnBurst(r, c, "#EAB338", 12);
-            spawnTag(r, c, "+1 TARGET", "coin");
+            spawnTag(r, c, "+1 COIN", "coin");
           } else {
             audio.step(isMud);
           }
@@ -961,7 +1027,7 @@ async function runSingleSolver(algo) {
 async function runRaceMode(keepManual = false) {
   if (countCoins(baseGrid) === 0) {
     audio.err();
-    setStatus("Place at least 1 target prism to race BFS vs UCS.", "error");
+    setStatus("Place at least 1 coin to race BFS vs UCS.", "error");
     return;
   }
 
@@ -1014,7 +1080,7 @@ async function runRaceMode(keepManual = false) {
 
     const verdictEl = document.getElementById("cmp-verdict");
     if (!bfsData.found || !ucsData.found) {
-      verdictEl.textContent = "Targets are unreachable — blocked by walls.";
+      verdictEl.textContent = "Coins are unreachable — blocked by walls.";
       audio.err();
       setStatus("No valid path exists.", "error");
       return;
@@ -1139,9 +1205,7 @@ async function requestHint() {
   }
 }
 
-// ============================================================================
 // Event Wiring
-// ============================================================================
 document.querySelectorAll("[data-preset]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.blur();
